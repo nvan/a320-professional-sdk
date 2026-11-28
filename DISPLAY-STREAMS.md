@@ -150,7 +150,9 @@ DSC-31-40 "Indications on PFD" (A318/A319/A320/A321 FCOM, 15 FEB 2019, EIS2).
 ### 4.2 Flags (P26–P29)
 
 `flags.X` true: the flag is shown. `flagsFlashOff.X` true: shown, but in the off phase of its 9 s flashing (EIS2;
-then steady). The windshear items are messages (not flashing).
+then steady). The windshear items are messages (not flashing). The ROW / ROP messages (Runway Overrun Prevention, an
+aircraft option: `rops.installed`) flash 9 s, then stay steady; they are drawn centered in the sphere below the
+aircraft symbol.
 
 | Field | Type | Meaning (PFD element) |
 |---|---|---|
@@ -170,6 +172,11 @@ then steady). The windshear items are messages (not flashing).
 | `{flags\|flagsFlashOff}.windshear` | bool | Red "WINDSHEAR": FAC reactive windshear warning (15 s at least) |
 | `{flags\|flagsFlashOff}.wsAheadWarning` | bool | Red "W/S AHEAD": predictive windshear warning |
 | `{flags\|flagsFlashOff}.wsAheadCaution` | bool | Amber "W/S AHEAD": predictive windshear caution |
+| `{flags\|flagsFlashOff}.ifWetRwyTooShort` | bool | Amber "IF WET: RWY TOO SHORT": ROW, the wet landing distance beyond the LDA (below 400 ft) |
+| `{flags\|flagsFlashOff}.rwyTooShort` | bool | Red "RWY TOO SHORT": ROW, the dry landing distance beyond the LDA (replaces IF WET) |
+| `{flags\|flagsFlashOff}.maxBraking` | bool | Red "MAX BRAKING": ROP, the predicted stop point beyond the end of the runway |
+| `{flags\|flagsFlashOff}.maxReverse` | bool | Red "MAX REVERSE": ROP, shown with MAX BRAKING (below it) |
+| `{flags\|flagsFlashOff}.rwyTooShortAmber` | bool | ROW / ROP Step 2+ (`rops.standard` 1): amber "RWY TOO SHORT", the selected runway condition's landing distance beyond the LDA between 400 and 200 ft (below 200 ft the red `rwyTooShort`); flashes 9 s, then steady |
 
 ### 4.3 Attitude (P3–P4)
 
@@ -193,6 +200,12 @@ then steady). The windshear items are messages (not flashing).
 | `speed.trend.shown` / `speed.trend.kt` | bool / float | kt | Yellow speed trend arrow: the speed in 10 s minus the present speed |
 | `speed.vmax.shown` / `speed.vmax.kt` | bool / float | kt | Red and black VMAX strip: `kt` is its lower end |
 | `speed.mach.shown` / `speed.mach.hundredths` | bool / int | 0–99 | Green Mach number below the scale (above M 0.5): `.67` = 67 |
+| `speed.mach.backupThousandthsDigit` | int | 0–9 | With `speed.backup`: the backup Mach's third digit, drawn under two amber dashes (`.780`) |
+| `speed.backup` | bool | | DBUS (digital backup speed, an equipment item): `casKt` and the Mach are the backup speed; white BKUP SPD flag on the speed scale, amber dashes over the last digit of the scale labels and of the Mach |
+| `speed.buss.shown` | bool | | BUSS (A320ceo backup speed scale, an equipment item; all three ADRs OFF): the speed scale is the BUSS, without numbers: red with white FAST, amber, green, amber, red with white SLOW (the red areas end in chevrons), the green target triangle, the fixed yellow speed line; `casKt` and the FAC speeds unused, no V/S |
+| `speed.buss.ratio` | float | V / VS1G | Where the yellow line is on the BUSS: the speed ratio of the angle of attack at 1 g in the present configuration |
+| `speed.buss.{redSlowTop\|vls\|amberFastBottom\|redFastBottom}` | float | V / VS1G | BUSS area limits: red SLOW below `redSlowTop`, amber SLOW up to `vls`, green up to `amberFastBottom`, amber FAST up to `redFastBottom`, red FAST above |
+| `speed.buss.target` | float | V / VS1G | BUSS green target triangle (green dot clean, VAPP in approach) |
 | `speed.decel` | bool | | Green "DECEL" below the scale: autobrake deceleration achieved |
 | `speed.target.shown` / `.managed` / `.kt` | bool / bool / float | kt | Speed target triangle (digits above / below the scale when off it): magenta when `managed`, cyan otherwise; a Mach target converted to CAS |
 | `speed.econMargins.shown` / `.lowKt` / `.highKt` | bool / float / float | kt | Magenta ECON speed range marks (P6 (6)) |
@@ -216,6 +229,8 @@ then steady). The windshear items are messages (not flashing).
 |---|---|---|---|
 | `altitude.ft` | float | ft | Altitude on the scale: baro-corrected (QNH) or pressure altitude (STD) |
 | `altitude.negative` | bool | | "NEG" in the altitude window |
+| `altitude.gps` | bool | | DBUS or BUSS: `ft` is the GPS altitude; white GPS ALT flag under the altitude scale (no baro reference; DBUS on a gray box, BUSS plain with a white GPS right of the window), amber dashes over the last two altitude digits |
+| `altitude.gpsBussLabels` | bool | | With `altitude.gps`, the BUSS look: GPS ALT as plain white text centered under the altitude scale (no gray box) and a white GPS right of the altitude window |
 | `altitude.digitsColor` | enum | `green` (`amber` reserved: below MDA, not computed yet) | Altitude window digits |
 | `altitude.window.color` | enum | `yellow`, `amber` | Window outline: yellow; amber = altitude alert deviation |
 | `altitude.window.pulseDim` | bool | | Altitude alert "approaching": the yellow outline pulses, now in its dim phase |
@@ -319,7 +334,7 @@ engagement status). Lines `line1` (top) to `line3`. Every cell
 (Rows with `a` / `.b` list several fields of one item: `landingSystem.loc.shown`, `landingSystem.loc.flashOff`,
 `landingSystem.loc.dots`.)
 
-339 fields in format 1.
+349 fields in format 1.
 
 ## 5. What the PFD shows that the stream does not carry
 
