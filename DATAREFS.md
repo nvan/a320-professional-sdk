@@ -1,6 +1,6 @@
 # Datarefs
 
-Every dataref of NVAN A320 Professional (4422), grouped by panel or system. Generated from Systems' catalog;
+Every dataref of NVAN A320 Professional (4425), grouped by panel or system. Generated from Systems' catalog;
 a running Systems lists the same at `http://<address>:8080/api` and over the WebSocket (`{"op":"catalog"}`).
 
 Access: **read** (only Systems writes it), **write** (a plugin or client may write it), **momentary** (a
@@ -108,7 +108,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 - [GPWS](#gpws) (7)
 - [GPWS / RAAS](#gpws--raas) (9)
 - [Ground / Calls](#ground--calls) (5)
-- [Ground / EXTERNAL POWER panel](#ground--external-power-panel) (4)
+- [Ground / EXTERNAL POWER panel](#ground--external-power-panel) (7)
 - [Ground / Refuel panel 800VU](#ground--refuel-panel-800vu) (23)
 - [Ground / Water and waste](#ground--water-and-waste) (3)
 - [Ground services](#ground-services) (68)
@@ -3356,7 +3356,10 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `ground.extPwrPanel.adiruAvncs` | bool | light | read | `0` | ADIRU and AVNCS VENT light (amber, 108VU; 2019 DSC-34-NAV-10-20, DSC-21-30-60): an ADIRU on battery or the avionics ventilation warning, on the ground |
 | `ground.extPwrPanel.apuFire` | bool | light | read | `0` | APU FIRE light (red, 108VU; DSC-26-20-20 P5): an APU fire warning (or its TEST) on the ground, out once extinguished |
 | `ground.extPwrPanel.apuShutOff` | bool | service | momentary | `0` | APU SHUT OFF pb (108VU, guarded; ground crew): APU emergency shutdown, APU LP fuel valve closed while held, the external horn of an APU fire silenced (1 = pressed) |
+| `ground.extPwrPanel.extPwrAvail` | bool | light | read | `0` | EXT PWR AVAIL light (amber, 108VU; DSC-24-20 P8): GPU plugged in and within the GPCU limits, EXT PWR ON or not |
+| `ground.extPwrPanel.extPwrNotInUse` | bool | light | read | `0` | EXT PWR NOT IN USE light (white, 108VU; DSC-24-20 P8): GPU plugged in but not supplying the aircraft (EXT PWR contactor open, MAINT BUS switch not ON) |
 | `ground.extPwrPanel.horn` | bool | light | read | `0` | External horn (nose gear bay): an ADIRU on battery on the ground (after 15 s), the avionics ventilation low pressure on the ground with the engines stopped (after 30 s), the cockpit MECH call, an APU fire on the ground |
+| `ground.extPwrPanel.lightTest` | bool | service | momentary | `0` | LIGHT TEST pb (108VU; ground crew; ASM 33-14-01): lights NOT IN USE, COCKPIT CALL, APU FIRE and ADIRU & AVNCS VENT, GPU plugged in (1 = pressed) |
 
 ## Ground / Refuel panel 800VU
 
