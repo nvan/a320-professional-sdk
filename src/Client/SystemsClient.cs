@@ -14,7 +14,7 @@ namespace NVAN.A320.Sdk.Client;
 /// <b>Connection.</b> The client connects on <see cref="Start"/> (or on the first operation that needs Systems) and
 /// keeps reconnecting forever, whatever the start order, when Systems restarts or the network fails (0.5 s after a
 /// failure, doubling up to 5 s). After every (re)connection it sends every subscription again (Systems then sends the
-/// current value of everything subscribed) and delivers pending pushbutton releases (see <see cref="PressAsync"/>).
+/// current value of everything subscribed).
 /// </para>
 /// <para>
 /// <b>Requests</b> (<see cref="SetAsync(string, double, CancellationToken)"/>, <see cref="GetAsync"/>...) wait for a
@@ -33,6 +33,7 @@ public sealed class SystemsClient : IAsyncDisposable, IDisposable
 
     /// <summary>Default (and minimum) time a pushbutton is held by <see cref="PressAsync"/>.</summary>
     public static readonly TimeSpan DefaultPressTime = TimeSpan.FromMilliseconds(100);
+
 
     private const int MaxMessageBytes = 16 * 1024 * 1024;
     private static readonly TimeSpan ReconnectMinDelay = TimeSpan.FromSeconds(0.5);
@@ -558,14 +559,29 @@ public sealed class SystemsClient : IAsyncDisposable, IDisposable
     /// </summary>
     /// <remarks>
     /// For a latching pushbutton (e.g. <c>overhead.elec.bat1.pressed</c>) write the wanted state with
-    /// <see cref="SetAsync(string, bool, CancellationToken)"/>.
+    /// <see cref="SetAsync(string, bool, CancellationToken)"/>. Signals are not pressed: send them with <see cref="SignalAsync"/>.
     /// </remarks>
-    /// <exception cref="SystemsApiException">Unknown dataref, read-only, or not a bool / int dataref.</exception>
+    /// <exception cref="SystemsApiException">Unknown dataref, read-only, a signal, or not a bool / int dataref.</exception>
     public Task PressAsync(string path, TimeSpan? hold = null, CancellationToken cancellationToken = default)
     {
         ArgumentException.ThrowIfNullOrEmpty(path);
         var ms = (int)Math.Clamp((hold ?? DefaultPressTime).TotalMilliseconds, DefaultPressTime.TotalMilliseconds, 10_000);
         return RequestAsync(id => Protocol.Press(id, path, ms), cancellationToken);
+    }
+
+    /// <summary>
+    /// Sends a signal (a dataref of type <see cref="DatarefType.Signal"/>, e.g. <c>perf.calc.takeoff.compute</c>): an
+    /// action with no value. Systems keeps it pending until it has processed it; sending it again before that counts once.
+    /// Returns once Systems has accepted it.
+    /// </summary>
+    /// <remarks>
+    /// Pushbuttons are datarefs, not signals: press them with <see cref="PressAsync"/>.
+    /// </remarks>
+    /// <exception cref="SystemsApiException">Unknown dataref, or not a signal.</exception>
+    public Task SignalAsync(string path, CancellationToken cancellationToken = default)
+    {
+        ArgumentException.ThrowIfNullOrEmpty(path);
+        return RequestAsync(id => Protocol.Signal(id, path), cancellationToken);
     }
 
     // ---- Disposal --------------------------------------------------------------------------------------------------

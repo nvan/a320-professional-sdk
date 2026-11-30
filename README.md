@@ -3,7 +3,7 @@
 Connect your own software and hardware to **NVAN A320 Professional**. Every cockpit control, light, display and
 aircraft state is a **dataref** served by the *Systems* program. There are two ways in, both by dataref path:
 
-- **Datarefs:** a program talks to Systems directly over its WebSocket API to read, write, press and follow datarefs.
+- **Datarefs:** a program talks to Systems directly over its WebSocket API to read, write, press and follow datarefs and to send signals.
 - **Hardware plugin:** a native library loaded by the *Hardware* program drives your own device (I/O card, panel,
   button box). The plugin itself reads, writes, presses and follows datarefs; it lets its user choose them in its own
   settings or configuration window, from the dataref catalog.
@@ -31,7 +31,7 @@ One short file each, nothing to install, no SDK library: read them first to see 
 
 The Python and Node.js ones follow BAT 1, read the FCU ALT window once, switch BAT 1 on and press MASTER WARN; the page
 shows BAT 1 with a button to toggle it and one to press MASTER WARN. They use the WebSocket API at
-`ws://<address>:8080/api/ws` (JSON: `subscribe`, `get`, `set`, `press`); the full list of messages is in the
+`ws://<address>:8080/api/ws` (JSON: `subscribe`, `get`, `set`, `press`, `signal`); the full list of messages is in the
 [Datarefs over WebSocket](#datarefs-over-websocket) section.
 
 ## Datarefs example
@@ -90,13 +90,48 @@ reply. A path ending in `*` means every dataref starting with that prefix.
 | `{"op":"unsubscribe","paths":[...]}` | `{"op":"unsubscribed","count":n}` |
 | `{"op":"get","paths":["glare.fcu.altWindow"]}` | `{"op":"get","tick":123,"count":1,"values":{"glare.fcu.altWindow":"24000"}}` |
 | `{"op":"set","path":"overhead.elec.bat1.pressed","value":1}` | `{"op":"ack","ok":true}` or `{"op":"error","message":"..."}` |
-| `{"op":"press","path":"glare.masterWarn.capt.pressed","ms":100}` | `{"op":"ack","ok":true}`: 1 now, 0 after `ms` (100..10000, default 100) |
+| `{"op":"press","path":"glare.masterWarn.capt.pressed","ms":100}` | `{"op":"ack","ok":true}`: 1 now, 0 after `ms` (100..10000, default 100); a pushbutton dataref, never a signal (an error) |
+| `{"op":"signal","path":"perf.calc.takeoff.compute"}` | `{"op":"ack","ok":true}`: the signal is sent (only for type `signal`, see below; any other dataref: an error) |
 | `{"op":"catalog"}` | `{"op":"catalog","datarefs":[{"path","panel","type","kind","writable","momentary","description"}]}` |
 | `{"op":"info"}` | `{"op":"info","product","version","api":1,"simId","name","instanceId"}` |
 
 After subscribing, Systems sends `{"op":"values","tick":123,"values":{"path":value,...}}` with only the datarefs that
 changed, at most every 30 ms. Bools are 0 / 1, strings are JSON strings. If Systems restarts the connection closes:
 connect and subscribe again.
+
+## Signals
+
+A **signal** (type `signal` in the catalog and in [DATAREFS.md](DATAREFS.md), with no kind) is an action with no value,
+like an X-Plane command: it is listed with the datarefs, but it is **never read or written**. The only way to use it is to
+**send** it: the `signal` op over the WebSocket (`{"op":"signal","path":"..."}`, `SystemsClient.SignalAsync`) or HTTP
+`POST /api/signal` with `{"path":"..."}`. Systems keeps it pending until it has processed it; sending it again before that
+counts once. A `get`, `subscribe` or `set` of a signal is an error, and prefix subscriptions skip signals. Since Plugin
+API 1.1.12.
+
+Signals are for **API actions** (the performance calculators). **Cockpit pushbuttons are never signals**: their `.pressed`
+datarefs keep the press and the release (`press`, or write 1 while held and 0 on release), because the aircraft needs to
+know when a press starts and when it ends. Press and signals are separate: `press` refuses a signal, `signal` refuses
+anything else.
+
+## Performance calculators
+
+The takeoff and landing calculators of the EFB and the IOS, as datarefs (Plugin API 1.1.12; panel "Performance
+calculators (API)" in [DATAREFS.md](DATAREFS.md)): write the inputs `perf.calc.takeoff.*` (airport, runway or manual
+runway data, conditions, CONF, thrust, `towKg`...), send the signal `perf.calc.takeoff.compute`, wait for
+`perf.calc.takeoff.result.count` to change (`result.status` "done"), then read `perf.calc.takeoff.result.*` (V1 / VR / V2,
+green dot, FLEX, THS, N1, distances, maximum weight and limitation, errors and warnings). The same for the landing:
+`perf.calc.landing.*`, `perf.calc.landing.compute`, `perf.calc.landing.result.*` (VLS, VAPP, landing distances). The
+results are the EFB's: the same computation in Systems. HTTP clients can use `POST /api/performance/compute` (JSON) instead.
+
+```csharp
+await client.SetAsync("perf.calc.takeoff.airport", "LEPA");
+await client.SetAsync("perf.calc.takeoff.runway", "24R");
+await client.SetAsync("perf.calc.takeoff.towKg", 66000);
+await client.SignalAsync("perf.calc.takeoff.compute");      // a signal: sent, never written
+```
+
+Over the WebSocket: `{"op":"set","path":"perf.calc.takeoff.towKg","value":66000}`, then
+`{"op":"signal","path":"perf.calc.takeoff.compute"}`.
 
 ## Display streams over WebSocket (the ready-to-draw PFD)
 
@@ -155,6 +190,7 @@ The **Plugin API** has its own version, `MAJOR.MINOR.PATCH`, starting at **1.0.0
 | 1.1.9 | Datarefs: FAC single-channel failures `failures.fctl.fac1` / `fac2` `YawDamper` / `RudTrim` / `RudTrvLim`; FQI degraded mode `fuel.fqiDegraded`, `fuel.fqiDegradedTanks` and its failures `failures.fuel.fqiProbe*` / `fqiCadensicon*`; the refuel / defuel panel 800VU `ground.refuelPanel.*` (switches writable, lights and displays read only); the cockpit printer `pedestal.printer.slew.pressed`, `printer.powered`, `printer.jobCount`; CFDS `failures.cfds.cfdiu`; the older ADIRS panel with the CDU `overhead.adirs.cdu.*` (option `.installed`, DATA / SYS selectors, keys 0–9 / CLR / ENT, display, lights) and `overhead.adirs.ir1` / `ir2` / `ir3.align`; QFE option `efis.qfe.installed`, `glare.efisCapt` / `efisFo.baroQfe`; landing capability `fg.landingInop`, `fg.locCaptureAssist`; GLS option `radio.gls.installed`, `radio.mmr1` / `mmr2.gls`; takeoff runway condition `perf.to.condition` / `depthMm` / `rwycc` / `limiting`; EGPWS obstacles `gpws.obstacleDatabase`, `gpws.obstacles`, `gpws.obstacleAlert` |
 | 1.1.10 | Datarefs: the APU external panel 108VU `ground.extPwrPanel.apuShutOff` (APU SHUT OFF pb, momentary) and `ground.extPwrPanel.apuFire` (APU FIRE light) Datarefs: ROW / ROP (runway overrun prevention) `rops.installed` (the aircraft option, writable), `rops.messages`, `.runway`, `.ldaM`, `.dryLandingM`, `.wetLandingM`, `.ropStopM`, `.lost` and the failure `failures.rops.rowRop`; display stream fields `flags.ifWetRwyTooShort` / `rwyTooShort` / `maxBraking` / `maxReverse` ([DISPLAY-STREAMS.md](DISPLAY-STREAMS.md)). ROW / ROP Step 2+: `rops.standard` (writable: 0 Step 2, 1 Step 2+), `rops.runwayCondition` (0 none, 1 DRY, 2 WET), the runway condition selector `mip.rowRop.runwayCondition` (0 WXR, 1 WET, 2 DRY), the ROW/ROP pushbutton `overhead.rowRop` (`.pressed`, `.off`), `rops.messages` bit 16 (amber RWY TOO SHORT) and the display stream field `flags.rwyTooShortAmber`. A320neo: `aircraft.airframe` (1 A320ceo, 2 A320neo), `aircraft.engineType` 3 (CFM LEAP-1A), `fg.athrMode` 14 (MAN GA SOFT), the centre tank transfer valves `fuel.ctrXfr.left` / `right` and their failures `failures.fuel.ctrXfrL` / `R`, the cockpit foot heaters `overhead.airCond.heaterCapt` / `heaterFo` and `aircond.footCaptTempC` / `footFoTempC`; failures `failures.eng.*` of the LEAP-1A (`fadecBlower`, `fanCowl`, `fuelLeak`, `oilChip`, `oilFilterPartly`, `fuelFilterPartly`, `tipCtl`, `ovthrProt`, engines 1 / 2), `failures.bleed.eng1LeakLoopB` / `hpValve1Open` / `engAntiIce1Mon` / `engAntiIce1Regul` (and engine 2), `failures.antiIce.iceDetector1` / `2` Datarefs: A320neo equipment items (writable options): `fmgc.fls.installed`, `dbus.installed`, `atsaw.installed`, `wxr.hazard.installed`, `oxygen.secondBottle.installed`, `ddrmi.installed`. FLS: `fmgc.fls.capability`, `.anchor`, `.slopeDeg`, `.courseDeg`, `radio.mmr1.flsLoc` / `flsGs` (and `mmr2`), failures `failures.radio.fls1` / `fls2`. DBUS (digital backup speed / altitude): `mip.bkupSpdAlt.capt` / `fo` (`.pressed`, `.on`), `dbus.speedKt`, `dbus.fault`, failure `failures.nav.bkupSpd`; display stream fields `speed.backup`, `speed.mach.backupThousandthsDigit`, `altitude.gps` ([DISPLAY-STREAMS.md](DISPLAY-STREAMS.md)). ATSAW (ADS-B IN): `mip.trafficSelector.capt` / `fo` (`.knob`, `.pull`, `.push`), `atsaw.trafCapt` / `trafFo`, `atsaw.fltIdCapt` / `fltIdFo`, `atsaw.highlightCapt` / `highlightFo`, `atsaw.selected`, `atsaw.trafficCount`, `atsaw.active`, failure `failures.nav.adsBTraf`. Second cockpit oxygen bottle: `oxygen.crewBottle2Psi`, failure `failures.oxy.crewRegulator2`. `pedestal.wxr.mode` 2 is WX+T+HZD with the hazard prediction. OANS (the airport moving map on the ND, an aircraft option fitted by default): `oans.installed` (writable), `oans.capt.range` / `oans.fo.range` (the ZOOM range, NM), `oans.capt.shown` / `oans.fo.shown`, `oans.airport`, `oans.state`; the EFIS range `glare.efisCapt` / `efisFo.ndRange` -1 .. -5 = the ZOOM ranges (0..5 unchanged: classic rotary hardware keeps working), `.ndRangeEncoder` (the OANS panel's endless range knob) and the range lights `.ndRangeLight10` .. `.ndRangeLight320` / `.ndRangeLightZoom`; the OANS cursor control devices `ccd.capt` / `ccd.fo` `.moveX` / `.moveY` (movement counters), `.validate` / `.escape` (momentary), `.cursorX` / `.cursorY` / `.menu`; failure `failures.nav.arptNav`, C/Bs `cb.121vu.2fx` / `37wt` / `38wt`. BUSS (the A320ceo backup speed scale with all three ADRs OFF, an equipment item fitted on the ceo; the DBUS replaces it): `buss.installed` (writable), `buss.active`, `buss.captZone` / `buss.foZone`; display stream fields `speed.buss.shown`, `.ratio`, `.redSlowTop`, `.vls`, `.amberFastBottom`, `.redFastBottom`, `.target`, `altitude.gpsBussLabels` ([DISPLAY-STREAMS.md](DISPLAY-STREAMS.md)). The backup speed is one equipment choice: `backupSpeed.type` (writable: 0 none, 1 BUSS, 2 reversible BUSS with the BKUP SPD/ALT pbs, 3 DBUS; the DBUS locked on the A320neo), with `buss.installed`, `buss.reversible.installed` and `dbus.installed` as writable views. Failure `failures.wxr.stab` (weather radar antenna stabilization, WXR STAB on the ND) |
 | 1.1.11 | Datarefs: the external power panel 108VU lights `ground.extPwrPanel.extPwrAvail` (EXT PWR AVAIL, amber: the GPU plugged in and within limits) and `ground.extPwrPanel.extPwrNotInUse` (EXT PWR NOT IN USE, white: the GPU plugged in but not supplying the aircraft), and its LIGHT TEST pushbutton `ground.extPwrPanel.lightTest` (momentary) |
+| 1.1.12 | Signals: type `signal`, an action with no value, listed with the datarefs but never read or written; sent with the WebSocket `signal` op or HTTP `POST /api/signal` ("Signals" above). The performance calculators as datarefs: inputs `perf.calc.takeoff.*` / `perf.calc.landing.*`, signals `perf.calc.takeoff.compute` / `perf.calc.landing.compute`, results `perf.calc.takeoff.result.*` (with `greenDotKt`, the green dot for the takeoff weight) / `perf.calc.landing.result.*`. HTTP compute reply: `takeoff.greenDotKt` ISIS BARO option `isis.hpaOnly` (writable: hPa only). Cockpit foot heating as one choice `footHeating.type` (writable: 0 none, 1 pedal foot warmer, 2 AIR COND foot heaters; the warmer refused while `atsaw.installed`), with the writable views `aircond.footHeaters.installed` and `footWarmer.installed`; the FOOT WARMER switches `mip.footWarmer.capt` / `fo` and outputs `footWarmer.captPlateTempC` / `foPlateTempC`, `footWarmer.captHeating` / `foHeating`; `overhead.airCond.heaterCapt` / `heaterFo` are 3-position switches (0 OFF, 1 LO, 2 HI); C/B `cb.122vu.1dr.fitted`. `overhead.rowRop` moved to the panel "Overhead / SURV 21VU". `fwc.aural.voice` 69 = AUTOBRAKE OFF. |
 
 Each plugin declares the **minimum** Plugin API it needs (and a maximum only after a drastic change). It works on every
 product version that provides that API or later within the same MAJOR. NVAN may also mark specific versions compatible

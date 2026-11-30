@@ -17,6 +17,10 @@ public enum DatarefType
 
     /// <summary>Text with a fixed display format (transponder "0456", frequency "121.800", FCU windows...).</summary>
     String,
+
+    /// <summary>An action with no value (Plugin API 1.1.12): never read or written, only sent with
+    /// <see cref="SystemsClient.SignalAsync"/>. It has no kind.</summary>
+    Signal,
 }
 
 /// <summary>What a dataref represents in the cockpit or in the simulation.</summary>
@@ -67,12 +71,16 @@ public enum DatarefKind
 public sealed record DatarefInfo(
     string Path, string Panel, DatarefType Type, DatarefKind Kind, bool Writable, bool Momentary, string Description)
 {
+    /// <summary>A signal (<see cref="DatarefType.Signal"/>): sent with <see cref="SystemsClient.SignalAsync"/>, never read or written.</summary>
+    public bool Signal => Type == DatarefType.Signal;
+
     internal static DatarefType ParseType(string? text) => text switch
     {
         "bool" => DatarefType.Bool,
         "int" => DatarefType.Int,
         "float" => DatarefType.Float,
         "string" => DatarefType.String,
+        "signal" => DatarefType.Signal,
         _ => DatarefType.Unknown,
     };
 

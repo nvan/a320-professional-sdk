@@ -45,6 +45,9 @@ internal static class Protocol
     public static byte[] Press(long id, string path, int ms) =>
         Request("press", id, w => { w.WriteString("path", path); w.WriteNumber("ms", ms); });
 
+    public static byte[] Signal(long id, string path) =>
+        Request("signal", id, w => w.WriteString("path", path));
+
     // Op and id of any message from Systems (id is the number this client sent; anything else is not ours).
     public static (string? Op, long? Id) Head(JsonElement root)
     {

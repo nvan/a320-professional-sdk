@@ -1,11 +1,12 @@
 # Datarefs
 
-Every dataref of NVAN A320 Professional (4425), grouped by panel or system. Generated from Systems' catalog;
+Every dataref of NVAN A320 Professional (4554), grouped by panel or system. Generated from Systems' catalog;
 a running Systems lists the same at `http://<address>:8080/api` and over the WebSocket (`{"op":"catalog"}`).
 
 Access: **read** (only Systems writes it), **write** (a plugin or client may write it), **momentary** (a
-pushbutton or key: write 1 while pressed, 0 on release, or use `press`). Types: `bool` (0 / 1), `int`, `float`,
-`string`. Sample value: the format of a value (e.g. frequencies and window texts): the first example of the description
+pushbutton or key: write 1 while pressed, 0 on release, or use `press`), **signal** (no value: sent with the `signal` op over the
+WebSocket or `POST /api/signal`; never read or written; for API actions such as the performance calculators, never
+cockpit pushbuttons). Types: `bool` (0 / 1), `int`, `float`, `string`, `signal` (an action with no value, no kind). Sample value: the format of a value (e.g. frequencies and window texts): the first example of the description
 for texts, else what a running Systems reported when the list was made (cold and dark aircraft on the ground).
 
 ## Contents
@@ -17,7 +18,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 - [Air systems (indications)](#air-systems-indications) (23)
 - [Aircraft](#aircraft) (12)
 - [Aircraft (sound sources)](#aircraft-sound-sources) (22)
-- [Aircraft options](#aircraft-options) (17)
+- [Aircraft options](#aircraft-options) (22)
 - [APU (indications)](#apu-indications) (14)
 - [ATSU](#atsu) (7)
 - [Audio management (AMU)](#audio-management-amu) (70)
@@ -27,7 +28,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 - [Circuit breakers / 105VU](#circuit-breakers--105vu) (16)
 - [Circuit breakers / 106VU](#circuit-breakers--106vu) (14)
 - [Circuit breakers / 121VU](#circuit-breakers--121vu) (188)
-- [Circuit breakers / 122VU](#circuit-breakers--122vu) (139)
+- [Circuit breakers / 122VU](#circuit-breakers--122vu) (140)
 - [Circuit breakers / 123VU](#circuit-breakers--123vu) (36)
 - [Circuit breakers / 124VU](#circuit-breakers--124vu) (6)
 - [Circuit breakers / 125VU](#circuit-breakers--125vu) (4)
@@ -45,6 +46,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 - [Electrical (parameters)](#electrical-parameters) (26)
 - [Electrical contactors](#electrical-contactors) (22)
 - [Engines (parameters)](#engines-parameters) (12)
+- [Equipment](#equipment) (4)
 - [FADEC (parameters)](#fadec-parameters) (6)
 - [Failures / ADIRS](#failures--adirs) (46)
 - [Failures / Air conditioning](#failures--air-conditioning) (21)
@@ -84,7 +86,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 - [Failures / Surveillance](#failures--surveillance) (9)
 - [Failures / Ventilation](#failures--ventilation) (13)
 - [Failures / Water / waste](#failures--water--waste) (4)
-- [Failures / Weather radar](#failures--weather-radar) (6)
+- [Failures / Weather radar](#failures--weather-radar) (7)
 - [FG (indications)](#fg-indications) (48)
 - [Fire protection (indications)](#fire-protection-indications) (16)
 - [Flight controls / State (read-only)](#flight-controls--state-read-only) (47)
@@ -128,6 +130,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 - [Main instrument panel / BKUP SPD/ALT](#main-instrument-panel--bkup-spdalt) (4)
 - [Main instrument panel / DCDU 1](#main-instrument-panel--dcdu-1) (39)
 - [Main instrument panel / DCDU 2](#main-instrument-panel--dcdu-2) (39)
+- [Main instrument panel / FOOT WARMER](#main-instrument-panel--foot-warmer) (2)
 - [Main instrument panel / TRAFFIC SELECTOR](#main-instrument-panel--traffic-selector) (6)
 - [MIP / CAPT](#mip--capt) (8)
 - [MIP / CAPT TERR ON ND 403VU](#mip--capt-terr-on-nd-403vu) (2)
@@ -136,7 +139,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 - [MIP / F/O](#mip--fo) (8)
 - [MIP / ISIS](#mip--isis) (7)
 - [MIP / L/G lever, BRAKES indicator 400VU](#mip--lg-lever-brakes-indicator-400vu) (6)
-- [MIP / LDG GEAR, AUTO BRK 402VU](#mip--ldg-gear-auto-brk-402vu) (21)
+- [MIP / LDG GEAR, AUTO BRK 402VU](#mip--ldg-gear-auto-brk-402vu) (22)
 - [MIP / Loudspeakers](#mip--loudspeakers) (2)
 - [Navigation](#navigation) (5)
 - [OANS](#oans) (6)
@@ -172,6 +175,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 - [Overhead / READING LT](#overhead--reading-lt) (2)
 - [Overhead / RMP 3](#overhead--rmp-3) (32)
 - [Overhead / SIGNS 25VU](#overhead--signs-25vu) (4)
+- [Overhead / SURV 21VU](#overhead--surv-21vu) (2)
 - [Overhead / VENTILATION 22VU](#overhead--ventilation-22vu) (8)
 - [Oxygen](#oxygen) (6)
 - [Oxygen / crew mask stowage boxes](#oxygen--crew-mask-stowage-boxes) (21)
@@ -196,13 +200,14 @@ for texts, else what a running Systems reported when the list was made (cold and
 - [Pedestal / THRUST LEVERS](#pedestal--thrust-levers) (4)
 - [Pedestal / WEATHER RADAR](#pedestal--weather-radar) (7)
 - [Performance](#performance) (30)
+- [Performance calculators (API)](#performance-calculators-api) (112)
 - [Radio (receivers)](#radio-receivers) (50)
 - [Radio (simulator)](#radio-simulator) (4)
 - [Radio (transmission)](#radio-transmission) (10)
 - [Rain removal](#rain-removal) (12)
 - [Recorders](#recorders) (5)
 - [Relays (read-only discretes)](#relays-read-only-discretes) (33)
-- [ROPS](#rops) (7)
+- [ROPS](#rops) (8)
 - [Sidesticks](#sidesticks) (4)
 - [Simulator](#simulator) (3)
 - [Surveillance](#surveillance) (15)
@@ -325,11 +330,11 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `aircond.pack1.bypassValve` | float | output | read | `1` | PACK 1 bypass (temperature control) valve position (0 cold, closed .. 1 hot, open) |
 | `aircond.pack1.flowRatio` | float | output | read | `0` | PACK 1 flow as a fraction of the nominal flow (0.5675 kg/s = 1; LO 0.8, NORM 1.0, HI 1.2, single pack or APU bleed 1.2) |
 | `aircond.pack1.flowValve` | float | output | read | `0` | PACK 1 flow control valve position (0 closed .. 1 open; 2 s travel) |
-| `aircond.pack1.ramInlet` | float | output | read | `0.84` | PACK 1 ram air inlet flap position (0 closed .. 1 open) |
+| `aircond.pack1.ramInlet` | float | output | read | `0.94` | PACK 1 ram air inlet flap position (0 closed .. 1 open) |
 | `aircond.pack2.bypassValve` | float | output | read | `1` | PACK 2 bypass (temperature control) valve position (0 cold, closed .. 1 hot, open) |
 | `aircond.pack2.flowRatio` | float | output | read | `0` | PACK 2 flow as a fraction of the nominal flow (0.5675 kg/s = 1; LO 0.8, NORM 1.0, HI 1.2, single pack or APU bleed 1.2) |
 | `aircond.pack2.flowValve` | float | output | read | `0` | PACK 2 flow control valve position (0 closed .. 1 open; 2 s travel) |
-| `aircond.pack2.ramInlet` | float | output | read | `0.84` | PACK 2 ram air inlet flap position (0 closed .. 1 open) |
+| `aircond.pack2.ramInlet` | float | output | read | `0.94` | PACK 2 ram air inlet flap position (0 closed .. 1 open) |
 | `aircond.ramAirValve` | float | output | read | `0` | Emergency RAM AIR inlet position (0 closed .. 1 open) |
 | `bleed.eng1.hpValve` | float | output | read | `0` | ENG 1 HP valve position (0 closed .. 1 open) |
 | `bleed.eng1.prv` | float | output | read | `0` | ENG 1 bleed valve (pressure regulating valve) position (0 closed .. 1 open) |
@@ -340,11 +345,11 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `press.safetyValve` | float | output | read | `0` | Cabin safety valves position (the most open of the two; 0 closed .. 1 open) |
 | `press.safetyValve1` | float | output | read | `0` | Cabin safety valve 1 position (0 closed .. 1 open; opens at 8.6 psi or -1 psi ΔP; held open by failure PRESS.SAFETY_VALVE1_OPEN) |
 | `press.safetyValve2` | float | output | read | `0` | Cabin safety valve 2 position (0 closed .. 1 open; opens at 8.6 psi or -1 psi ΔP; held open by failure PRESS.SAFETY_VALVE2_OPEN) |
-| `vent.aircondInletValve` | float | output | read | `0.18` | Avionics ventilation air conditioning inlet valve position (air conditioning air to the avionics bay; 0 closed .. 1 open) |
-| `vent.extractValve` | float | output | read | `0.15` | Avionics ventilation skin air outlet (extract) valve position (0 closed .. 1 open; 0.15 partially open) |
+| `vent.aircondInletValve` | float | output | read | `0.08` | Avionics ventilation air conditioning inlet valve position (air conditioning air to the avionics bay; 0 closed .. 1 open) |
+| `vent.extractValve` | float | output | read | `0.08` | Avionics ventilation skin air outlet (extract) valve position (0 closed .. 1 open; 0.15 partially open) |
 | `vent.inletValve` | float | output | read | `0` | Avionics ventilation skin air inlet valve position (0 closed .. 1 open) |
 | `vent.skinExchInletBypassValve` | float | output | read | `0` | Avionics ventilation skin exchange inlet bypass valve position (to the cargo underfloor; 0 closed .. 1 open) |
-| `vent.skinExchIsolationValve` | float | output | read | `0.18` | Avionics ventilation skin exchange isolation valve position (skin heat exchanger connected; 0 closed .. 1 open) |
+| `vent.skinExchIsolationValve` | float | output | read | `0.08` | Avionics ventilation skin exchange isolation valve position (skin heat exchanger connected; 0 closed .. 1 open) |
 | `vent.skinExchOutletBypassValve` | float | output | read | `0` | Avionics ventilation skin exchange outlet bypass valve position (from the avionics bay; 0 closed .. 1 open) |
 
 ## Air systems (indications)
@@ -384,7 +389,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `aircraft.catalogRevision` | int | output | read | `0` | Raised by every new catalog of installed variants and liveries from the simulator (the IOS fetches it again) |
 | `aircraft.changing` | bool | output | read | `0` | An aircraft variant / livery change is under way (until the simulator shows it loaded or refuses it) |
 | `aircraft.draims` | bool | output | read | `0` | Cockpit radio / audio equipment of the loaded variant: 1 = DRAIMS (aural alerts in the headsets too; Displays shows the DRAIMS panels), 0 = classic RMPs, ACPs and ATC/TCAS panel (aural alerts on the loudspeakers only) |
-| `aircraft.engineType` | int | output | read | `1` | Engine type of the loaded variant (1 = CFM56-5B, 2 = IAE V2500-A5, 3 = CFM LEAP-1A), from the simulator model |
+| `aircraft.engineType` | int | output | read | `2` | Engine type of the loaded variant (1 = CFM56-5B, 2 = IAE V2500-A5, 3 = CFM LEAP-1A), from the simulator model |
 | `aircraft.livery` | string | output | read | `""` | Livery the simulator has loaded (its folder in the aircraft's liveries/; empty: the variant's own paint) |
 | `aircraft.liveryName` | string | output | read | `""` | Name of the loaded livery (its nvan-livery.json name, else the folder name; Default: the variant's own paint) |
 | `aircraft.registration` | string | output | read | `""` | Registration of the loaded model (its .model.json next to the .acf; empty: not given) |
@@ -423,16 +428,20 @@ for texts, else what a running Systems reported when the list was made (cold and
 
 | Dataref | Type | Kind | Access | Sample value | Description |
 | --- | --- | --- | --- | --- | --- |
+| `aircond.footHeaters.installed` | bool | service | write | `0` | Cockpit foot heaters installed (footHeating.type 2; the A320neo's default, an option of the ceo; one foot heating: fitting them removes the foot warmer): HEATER CAPT / F/O HI/LO/OFF switches on the AIR COND panel, C/B CKPT FOOT HEATERS 1HE |
 | `atsaw.installed` | bool | service | write | `0` | ATSAW (ADS-B IN) installed (equipment item; the A320neo's): traffic track, flight ID and labels on the ND, MCDU TRAFFIC pages, TRAFFIC SELECTORs |
-| `backupSpeed.type` | int | service | write | `0` | Backup speed fitted, one choice (equipment piece): 0 none, 1 BUSS (all ADRs OFF), 2 reversible BUSS (BKUP SPD/ALT pbs), 3 DBUS. A320ceo: any (BUSS by default); A320neo: DBUS, locked (a write of another value is refused). buss.installed / buss.reversible.installed / dbus.installed are its views |
-| `buss.installed` | bool | service | write | `0` | Backup speed scale (BUSS) installed (backupSpeed.type 1; the ceo's default, unavailable on the A320neo; one backup speed: fitting it removes the others): with all three ADRs OFF, the AOA-based speed scale and the GPS altitude on both PFDs |
+| `backupSpeed.type` | int | service | write | `1` | Backup speed fitted, one choice (equipment piece): 0 none, 1 BUSS (all ADRs OFF), 2 reversible BUSS (BKUP SPD/ALT pbs), 3 DBUS. A320ceo: any (BUSS by default); A320neo: DBUS, locked (a write of another value is refused). buss.installed / buss.reversible.installed / dbus.installed are its views |
+| `buss.installed` | bool | service | write | `1` | Backup speed scale (BUSS) installed (backupSpeed.type 1; the ceo's default, unavailable on the A320neo; one backup speed: fitting it removes the others): with all three ADRs OFF, the AOA-based speed scale and the GPS altitude on both PFDs |
 | `buss.reversible.installed` | bool | service | write | `0` | Reversible BUSS installed (backupSpeed.type 2; ceo only; one backup speed: fitting it removes the others): each BKUP SPD/ALT pb shows the AOA-based speed scale and the GPS altitude on its PFD, the ADRs kept |
 | `dbus.installed` | bool | service | write | `0` | Digital backup speed / altitude installed (equipment item; the A320neo's): BKUP SPD/ALT pushbuttons, backup speed and GPS altitude on the PFD |
-| `ddrmi.installed` | bool | service | write | `0` | DDRMI installed (equipment item; fitted on the ceo, not on the A320neo): without it the instrument panel has a blanking plate |
+| `ddrmi.installed` | bool | service | write | `1` | DDRMI installed (equipment item; fitted on the ceo, not on the A320neo): without it the instrument panel has a blanking plate |
 | `ddrmi.vorOnly` | bool | service | write | `0` | DDRMI type (aircraft option saved in systems.json): 0 = VOR/ADF (selectors for each pointer), 1 = VOR-only (both pointers always VOR 1 / VOR 2, no selectors) |
 | `efis.qfe.installed` | bool | service | write | `0` | QFE BARO setting option (aircraft option saved in systems.json, off by default): the BARO knob push alternates QNH and QFE; PFD "QFE" and heights above the field; FMGC and EGPWS QFE pin program |
 | `elec.acEssFeedAuto` | bool | service | write | `1` | AC ESS FEED auto switching (aircraft option saved in systems.json): 1 = installed (AC BUS 2 supplies the AC ESS BUS automatically when AC BUS 1 is lost), 0 = not installed (the crew selects AC ESS FEED ALTN) |
 | `fmgc.fls.installed` | bool | service | write | `0` | FLS function in the FMS installed (equipment item; the A320neo's, off on the ceo): F-LOC / F-G/S on the FLS beam of a non-precision approach |
+| `footHeating.type` | int | service | write | `0` | Cockpit foot heating fitted, one choice (equipment piece): 0 none, 1 pedal foot warmer (FOOT WARMER switches on 301VU / 500VU), 2 cockpit foot heaters (HEATER CAPT / F/O on the AIR COND panel). A320ceo: none by default; A320neo: the heaters by default. The foot warmer is refused while ATSAW is fitted (the TRAFFIC SELECTOR's place); fitting ATSAW with the warmer chosen gives the heaters. footWarmer.installed / aircond.footHeaters.installed are its views |
+| `footWarmer.installed` | bool | service | write | `0` | Pedal foot warmer installed (footHeating.type 1; not on our ceo or neo; one foot heating: fitting it removes the foot heaters): FOOT WARMER ON/OFF switches on 301VU / 500VU in the TRAFFIC SELECTORs' place, so not with ATSAW (a write of 1 with atsaw.installed is refused; fitting ATSAW gives the foot heaters), C/B FOOT WARMER 1DR |
+| `isis.hpaOnly` | bool | service | write | `0` | ISIS BARO (aircraft option): 0 hPa/inHg (default: hPa and inHg values, the BARO knob steps 0.01 inHg), 1 hPa only (the hPa value in the same place, no inHg, the BARO knob steps 1 hPa) |
 | `oans.installed` | bool | service | write | `1` | OANS (On-board Airport Navigation System: the airport moving map on the ND, EFIS range selector ZOOM, the cursor control devices) installed (aircraft option saved in systems.json, on by default) |
 | `overhead.adirs.cdu.installed` | bool | service | write | `0` | ADIRS panel variant (aircraft option saved in systems.json): 0 = the panel without CDU (2019 FCOM: IR pbs FAULT/OFF), 1 = the older panel with the ADIRS CDU (2006 FCOM 1.34.10: display, DATA and SYS selectors, keyboard, IR lights FAULT/ALIGN) |
 | `oxygen.secondBottle.installed` | bool | service | write | `0` | Fixed second cockpit oxygen bottle installed (equipment item; the A320neo's): CAPT and F/O bottles, two pressures on the SD DOOR/OXY page |
@@ -859,8 +868,9 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `cb.122vu.1dn1` | bool | switch | write | `0` | C/B 1DN1 ANTI ICE ENG 1 (122VU X10, monitored): 1 = out (pulled or tripped) |
 | `cb.122vu.1dn2` | bool | switch | write | `0` | C/B 1DN2 ANTI ICE ENG 2 (122VU W10, monitored): 1 = out (pulled or tripped) |
 | `cb.122vu.1dr` | bool | switch | write | `0` | C/B 1DR ANTI ICE FOOT WARMER (122VU X15, monitored): 1 = out (pulled or tripped) |
+| `cb.122vu.1dr.fitted` | int | output | read | `0` | C/B 1DR ANTI ICE FOOT WARMER (122VU X15) of optional equipment (fit=footWarmer): 1 = fitted, 0 = not fitted (blanking plug at its position), 2 = not fitted (dummy C/B, no function) |
 | `cb.122vu.1he` | bool | switch | write | `0` | C/B 1HE AIR COND CKPT FOOT HEATERS (122VU V23, monitored): 1 = out (pulled or tripped) |
-| `cb.122vu.1he.fitted` | int | output | read | `0` | C/B 1HE AIR COND CKPT FOOT HEATERS (122VU V23) of optional equipment (fit=neo): 1 = fitted, 0 = not fitted (blanking plug at its position), 2 = not fitted (dummy C/B, no function) |
+| `cb.122vu.1he.fitted` | int | output | read | `0` | C/B 1HE AIR COND CKPT FOOT HEATERS (122VU V23) of optional equipment (fit=footHeaters): 1 = fitted, 0 = not fitted (blanking plug at its position), 2 = not fitted (dummy C/B, no function) |
 | `cb.122vu.1hg` | bool | switch | write | `0` | C/B 1HG AIR COND RECIRC FAN L SPLY (122VU X18, monitored): 1 = out (pulled or tripped) |
 | `cb.122vu.1hh` | bool | switch | write | `0` | C/B 1HH AIR COND PACK TEMP CTL SYS1 1 115VAC (122VU X22, monitored): 1 = out (pulled or tripped) |
 | `cb.122vu.1hk` | bool | switch | write | `0` | C/B 1HK AIR COND ZONE TEMP CTL 115VAC SYS1 (122VU V17, monitored): 1 = out (pulled or tripped) |
@@ -1313,7 +1323,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 
 | Dataref | Type | Kind | Access | Sample value | Description |
 | --- | --- | --- | --- | --- | --- |
-| `efb.settingsRevision` | int | output | read | `0` | Revision of the EFB settings kept by Systems (GET /api/efb/settings): raised by every change, the EFBs fetch them again |
+| `efb.settingsRevision` | int | output | read | `1` | Revision of the EFB settings kept by Systems (GET /api/efb/settings): raised by every change, the EFBs fetch them again |
 
 ## EIS (parameters)
 
@@ -1338,8 +1348,8 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `elec.essTr.amps` | float | output | read | `0` | ESS TR current (A, ELEC page) |
 | `elec.essTr.inputPowered` | bool | output | read | `0` | ESS TR input supplied: from the AC ESS BUS (not while the AC ESS BUS is on the static inverter) or the EMER GEN (elec.contactor.emerGenLine); the ESS TR feeds DC ESS when elec.contactor.essTr is closed. The aircraft has no separate ESS TR input contactor (C/B 4PE) |
 | `elec.essTr.volts` | float | output | read | `0` | ESS TR voltage (V, ELEC page) |
-| `elec.extPwr.hz` | float | output | read | `0` | EXT PWR frequency (Hz, ELEC page) |
-| `elec.extPwr.volts` | float | output | read | `0` | EXT PWR voltage (V, ELEC page) |
+| `elec.extPwr.hz` | float | output | read | `400` | EXT PWR frequency (Hz, ELEC page) |
+| `elec.extPwr.volts` | float | output | read | `115` | EXT PWR voltage (V, ELEC page) |
 | `elec.gen1.hz` | float | output | read | `0` | GEN 1 frequency (Hz, ELEC page) |
 | `elec.gen1.loadPercent` | float | output | read | `0` | GEN 1 load (%, ELEC page) |
 | `elec.gen1.volts` | float | output | read | `0` | GEN 1 voltage (V, ELEC page) |
@@ -1388,14 +1398,23 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `engine1.fuelFlowKgH` | float | output | read | `0` | Engine 1 fuel flow (kg/h) |
 | `engine1.nacelleTempC` | float | output | read | `0` | Engine 1 nacelle temperature (°C; ESTIMATED first-order model, as on the ENG SD page) |
 | `engine1.oilPressurePsi` | float | output | read | `0` | Engine 1 oil pressure (psi) |
-| `engine1.oilQuantityQt` | float | output | read | `17` | Engine 1 oil quantity (qt) |
+| `engine1.oilQuantityQt` | float | output | read | `17.015` | Engine 1 oil quantity (qt) |
 | `engine1.oilTempC` | float | output | read | `0` | Engine 1 oil temperature (°C) |
 | `engine2.egtC` | float | output | read | `15` | Engine 2 EGT (°C) |
 | `engine2.fuelFlowKgH` | float | output | read | `0` | Engine 2 fuel flow (kg/h) |
 | `engine2.nacelleTempC` | float | output | read | `0` | Engine 2 nacelle temperature (°C; ESTIMATED first-order model, as on the ENG SD page) |
 | `engine2.oilPressurePsi` | float | output | read | `0` | Engine 2 oil pressure (psi) |
-| `engine2.oilQuantityQt` | float | output | read | `17` | Engine 2 oil quantity (qt) |
+| `engine2.oilQuantityQt` | float | output | read | `17.015` | Engine 2 oil quantity (qt) |
 | `engine2.oilTempC` | float | output | read | `0` | Engine 2 oil temperature (°C) |
+
+## Equipment
+
+| Dataref | Type | Kind | Access | Sample value | Description |
+| --- | --- | --- | --- | --- | --- |
+| `footWarmer.captHeating` | bool | output | read | `0` | captain pedal foot warmer heating now (thermostat at 20 °C; fitted, switch ON, C/B 1DR supplied) |
+| `footWarmer.captPlateTempC` | float | output | read | `15` | captain rudder pedal heating plate temperature (°C): the cockpit air, about 20 °C with the foot warmer ON |
+| `footWarmer.foHeating` | bool | output | read | `0` | first officer pedal foot warmer heating now (thermostat at 20 °C; fitted, switch ON, C/B 1DR supplied) |
+| `footWarmer.foPlateTempC` | float | output | read | `15` | first officer rudder pedal heating plate temperature (°C): the cockpit air, about 20 °C with the foot warmer ON |
 
 ## FADEC (parameters)
 
@@ -3319,10 +3338,10 @@ for texts, else what a running Systems reported when the list was made (cold and
 | --- | --- | --- | --- | --- | --- |
 | `gpws.alert` | bool | output | read | `0` | A GPWS aural alert is active |
 | `gpws.obstacleAlert` | bool | output | read | `0` | The predictive alert (gpws.tad) is an obstacle's: OBSTACLE AHEAD (PULL UP), OBST AHEAD on the NDs |
-| `gpws.obstacleDatabase` | string | output | read | `"MISSING (/home/maduranma/Projects/nvan/a320-professional/a320-professional/.claude/worktrees/agent-a42f1becc73489a90/tests/SystemsTests/bin/Debug/net10.0/obstacles)"` | Obstacle database (OpenStreetMap, ODbL): folder and state (READY, MISSING: none installed, no obstacle function; OFF: option off) |
-| `gpws.obstacles` | int | output | read | `0` | Obstacles in the loaded obstacle database |
+| `gpws.obstacleDatabase` | string | output | read | `"READY (/home/maduranma/Projects/nvan/a320-professional/a320-professional/src/Systems/bin/Debug/net10.0/obstacles)"` | Obstacle database (OpenStreetMap, ODbL): folder and state (READY, MISSING: none installed, no obstacle function; OFF: option off) |
+| `gpws.obstacles` | int | output | read | `1102701` | Obstacles in the loaded obstacle database |
 | `gpws.tad` | int | output | read | `0` | Predictive terrain alert: 0 none, 1 caution (TERRAIN AHEAD), 2 warning (PULL UP) |
-| `gpws.terrainDatabase` | string | output | read | `"MISSING (/home/maduranma/Projects/nvan/a320-professional/a320-professional/.claude/worktrees/agent-a42f1becc73489a90/tests/SystemsTests/bin/Debug/net10.0/terrain)"` | Terrain database: folder and state (READY, MISSING: no terrain data installed → TERR FAULT) |
+| `gpws.terrainDatabase` | string | output | read | `"READY (/home/maduranma/Projects/nvan/a320-professional/a320-professional/src/Systems/bin/Debug/net10.0/terrain)"` | Terrain database: folder and state (READY, MISSING: no terrain data installed → TERR FAULT) |
 | `gpws.terrainTiles` | int | output | read | `0` | Terrain database tiles (1°) loaded around the aircraft |
 
 ## GPWS / RAAS
@@ -3356,8 +3375,8 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `ground.extPwrPanel.adiruAvncs` | bool | light | read | `0` | ADIRU and AVNCS VENT light (amber, 108VU; 2019 DSC-34-NAV-10-20, DSC-21-30-60): an ADIRU on battery or the avionics ventilation warning, on the ground |
 | `ground.extPwrPanel.apuFire` | bool | light | read | `0` | APU FIRE light (red, 108VU; DSC-26-20-20 P5): an APU fire warning (or its TEST) on the ground, out once extinguished |
 | `ground.extPwrPanel.apuShutOff` | bool | service | momentary | `0` | APU SHUT OFF pb (108VU, guarded; ground crew): APU emergency shutdown, APU LP fuel valve closed while held, the external horn of an APU fire silenced (1 = pressed) |
-| `ground.extPwrPanel.extPwrAvail` | bool | light | read | `0` | EXT PWR AVAIL light (amber, 108VU; DSC-24-20 P8): GPU plugged in and within the GPCU limits, EXT PWR ON or not |
-| `ground.extPwrPanel.extPwrNotInUse` | bool | light | read | `0` | EXT PWR NOT IN USE light (white, 108VU; DSC-24-20 P8): GPU plugged in but not supplying the aircraft (EXT PWR contactor open, MAINT BUS switch not ON) |
+| `ground.extPwrPanel.extPwrAvail` | bool | light | read | `1` | EXT PWR AVAIL light (amber, 108VU; DSC-24-20 P8): GPU plugged in and within the GPCU limits, EXT PWR ON or not |
+| `ground.extPwrPanel.extPwrNotInUse` | bool | light | read | `1` | EXT PWR NOT IN USE light (white, 108VU; DSC-24-20 P8): GPU plugged in but not supplying the aircraft (EXT PWR contactor open, MAINT BUS switch not ON) |
 | `ground.extPwrPanel.horn` | bool | light | read | `0` | External horn (nose gear bay): an ADIRU on battery on the ground (after 15 s), the avionics ventilation low pressure on the ground with the engines stopped (after 30 s), the cockpit MECH call, an APU fire on the ground |
 | `ground.extPwrPanel.lightTest` | bool | service | momentary | `0` | LIGHT TEST pb (108VU; ground crew; ASM 33-14-01): lights NOT IN USE, COCKPIT CALL, APU FIRE and ADIRU & AVNCS VENT, GPU plugged in (1 = pressed) |
 
@@ -3408,8 +3427,8 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `ground.gate.autoDoors` | bool | service | write | `0` | Systems option: automatic doors and jetway with the beacon (BEACON OFF while parked: L1, FWD / AFT / BULK cargo doors open, jetway called; BEACON ON: every door closed, jetway retracted). Saved in systems.json |
 | `ground.gate.jetway` | int | output | read | `0` | Automatic doors with the beacon: last jetway request sent to the simulator (0 none, 1 dock, 2 retract) |
 | `ground.gate.status` | int | output | read | `0` | Automatic doors with the beacon: 0 idle, 1 beacon off, waiting for the aircraft to be parked (engines spooled down, PARK BRK set), 2 arrival doors opened, 3 doors closed for departure |
-| `ground.gpu.autoConnect` | bool | output | read | `0` | Systems option: the ground crew connects the GPU when the parking brake is set on ground with the engines spooled down and the BEACON off, and removes it when the brake is released |
-| `ground.gpu.connected` | bool | service | write | `0` | Ground power unit plugged in |
+| `ground.gpu.autoConnect` | bool | output | read | `1` | Systems option: the ground crew connects the GPU when the parking brake is set on ground with the engines spooled down and the BEACON off, and removes it when the brake is released |
+| `ground.gpu.connected` | bool | service | write | `1` | Ground power unit plugged in |
 | `ground.gpu.refused` | int | output | read | `0` | Last GPU connection refused by the ground crew while its reason lasts: 0 none, 1 airborne, 2 moving, 3 engines running, 4 BEACON on |
 | `ground.gpu.withEnginesRunning` | bool | service | write | `0` | Systems option: the ground crew connects the GPU even with the engines running (not standard practice; still refused airborne or moving). Saved in systems.json |
 | `ground.hpAir.connected` | bool | service | write | `0` | HP ground air cart connected and supplying (GND HP connection, engine start air) |
@@ -3694,20 +3713,20 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `load.boarding` | bool | output | read | `0` | Boarding / loading in progress |
 | `load.cgOutOfLimits` | bool | output | read | `0` | ZFW or GW CG outside the airframe's CG envelope (17–40 % MAC on both; flat envelope, ESTIMATED) |
 | `load.fuelKg` | float | output | read | `12494` | Fuel on board (kg, the fuel system's tanks) |
-| `load.gwCgMac` | float | output | read | `25.954` | Gross weight CG (% MAC, with the fuel) |
-| `load.gwKg` | float | output | read | `54994` | Gross weight (kg: ZFW + fuel) |
+| `load.gwCgMac` | float | output | read | `25.958` | Gross weight CG (% MAC, with the fuel) |
+| `load.gwKg` | float | output | read | `55194` | Gross weight (kg: ZFW + fuel) |
 | `load.hold.aftKg` | float | output | read | `0` | Load in the aft hold (kg, cargo + bags) |
 | `load.hold.bulkKg` | float | output | read | `0` | Load in the bulk hold (kg, cargo + bags) |
 | `load.hold.fwdKg` | float | output | read | `0` | Load in the fwd hold (kg, cargo + bags) |
-| `load.overMtow` | bool | output | read | `0` | Gross weight above the MTOW (73500 kg) |
-| `load.overMzfw` | bool | output | read | `0` | Zero fuel weight above the MZFW (61000 kg): cargo is limited to it, passengers are not |
+| `load.overMtow` | bool | output | read | `0` | Gross weight above the airframe's MTOW (A320ceo 73500 kg, A320neo 77000 kg) |
+| `load.overMzfw` | bool | output | read | `0` | Zero fuel weight above the airframe's MZFW (A320ceo 61000 kg, A320neo 64300 kg): cargo is limited to it, passengers are not |
 | `load.pax.oa` | int | output | read | `0` | Passengers on board in cabin zone OA |
 | `load.pax.ob` | int | output | read | `0` | Passengers on board in cabin zone OB |
 | `load.pax.oc` | int | output | read | `0` | Passengers on board in cabin zone OC |
 | `load.paxTotal` | int | output | read | `0` | Passengers on board |
 | `load.payloadKg` | float | output | read | `0` | Total traffic load (kg: passengers, bags and cargo) |
 | `load.zfwCgMac` | float | output | read | `27.0` | Zero fuel weight CG (% MAC) |
-| `load.zfwKg` | float | output | read | `42500` | Zero fuel weight (kg: OEW 42500 CFM / 42700 IAE + traffic load) |
+| `load.zfwKg` | float | output | read | `42700` | Zero fuel weight (kg: OEW 42500 CFM / 42700 IAE + traffic load) |
 
 ## Main instrument panel / BKUP SPD/ALT
 
@@ -3805,6 +3824,13 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `mip.dcdu2.line09.color` | string | output | read | `"WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW"` | DCDU 2 screen line 9: one color letter per character (W C G A M Y R), upper case large, lower case small |
 | `mip.dcdu2.line09.reverse` | string | output | read | `"                              "` | DCDU 2 screen line 9: 'R' under the characters shown in reverse video (filled box of their color, black text) |
 | `mip.dcdu2.line09.text` | string | output | read | `"                              "` | DCDU 2 screen line 9: its 30 monospace characters (blank while dark), for hardware that shows text |
+
+## Main instrument panel / FOOT WARMER
+
+| Dataref | Type | Kind | Access | Sample value | Description |
+| --- | --- | --- | --- | --- | --- |
+| `mip.footWarmer.capt` | bool | switch | write | `0` | captain FOOT WARMER switch on 301VU (1 = ON, 0 = OFF; footWarmer.installed): heats the captain's rudder pedal plates |
+| `mip.footWarmer.fo` | bool | switch | write | `0` | first officer FOOT WARMER switch on 500VU (1 = ON, 0 = OFF; footWarmer.installed): heats the first officer's rudder pedal plates |
 
 ## Main instrument panel / TRAFFIC SELECTOR
 
@@ -3954,15 +3980,15 @@ for texts, else what a running Systems reported when the list was made (cold and
 
 | Dataref | Type | Kind | Access | Sample value | Description |
 | --- | --- | --- | --- | --- | --- |
-| `ccd.capt.cursorX` | float | output | read | `500` | Captain OANS cursor position on the ND, horizontal (ND units 0..1000 from the left) |
-| `ccd.capt.cursorY` | float | output | read | `500` | Captain OANS cursor position on the ND, vertical (ND units 0..1000 from the top) |
+| `ccd.capt.cursorX` | float | output | read | `700` | Captain OANS cursor position on the ND, horizontal (ND units 0..1000 from the left) |
+| `ccd.capt.cursorY` | float | output | read | `300` | Captain OANS cursor position on the ND, vertical (ND units 0..1000 from the top) |
 | `ccd.capt.escape` | bool | pushbutton | momentary | `0` | Captain OANS cursor control device ESCAPE key (momentary) |
 | `ccd.capt.menu` | int | output | read | `0` | Captain OANS dialog open on the ND (0 none, 1 context menu, 2 MAP DATA, 3 ARPT SEL, 4 STATUS) |
 | `ccd.capt.moveX` | int | encoder | write | `0` | Captain OANS cursor control device, horizontal movement counter: the cursor moves by its change (ND units at 1:1, + right; a mouse / trackball client adds its deltas) |
 | `ccd.capt.moveY` | int | encoder | write | `0` | Captain OANS cursor control device, vertical movement counter: the cursor moves by its change (ND units at 1:1, + down) |
 | `ccd.capt.validate` | bool | pushbutton | momentary | `0` | Captain OANS cursor control device VALIDATION pushbutton (momentary: pressed and released without moving = a click; held while the cursor moves = the map moves) |
-| `ccd.fo.cursorX` | float | output | read | `500` | First officer OANS cursor position on the ND, horizontal (ND units 0..1000 from the left) |
-| `ccd.fo.cursorY` | float | output | read | `500` | First officer OANS cursor position on the ND, vertical (ND units 0..1000 from the top) |
+| `ccd.fo.cursorX` | float | output | read | `700` | First officer OANS cursor position on the ND, horizontal (ND units 0..1000 from the left) |
+| `ccd.fo.cursorY` | float | output | read | `300` | First officer OANS cursor position on the ND, vertical (ND units 0..1000 from the top) |
 | `ccd.fo.escape` | bool | pushbutton | momentary | `0` | First officer OANS cursor control device ESCAPE key (momentary) |
 | `ccd.fo.menu` | int | output | read | `0` | First officer OANS dialog open on the ND (0 none, 1 context menu, 2 MAP DATA, 3 ARPT SEL, 4 STATUS) |
 | `ccd.fo.moveX` | int | encoder | write | `0` | First officer OANS cursor control device, horizontal movement counter: the cursor moves by its change (ND units at 1:1, + right; a mouse / trackball client adds its deltas) |
@@ -4188,7 +4214,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `overhead.elec.busTie.pressed` | bool | pushbutton | write | `1` | BUS TIE pushbutton (1 = in) |
 | `overhead.elec.commercial.off` | bool | light | read | `0` | COMMERCIAL OFF light |
 | `overhead.elec.commercial.pressed` | bool | pushbutton | write | `1` | COMMERCIAL pushbutton (1 = in) |
-| `overhead.elec.extPwr.avail` | bool | light | read | `0` | EXT PWR AVAIL light |
+| `overhead.elec.extPwr.avail` | bool | light | read | `1` | EXT PWR AVAIL light |
 | `overhead.elec.extPwr.on` | bool | light | read | `0` | EXT PWR ON light |
 | `overhead.elec.extPwr.pressed` | bool | pushbutton | momentary | `0` | EXT PWR pushbutton (momentary: 1 while held) |
 | `overhead.elec.galyCab.fault` | bool | light | read | `0` | GALY & CAB FAULT light |
@@ -4357,8 +4383,6 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `overhead.gpws.terr.fault` | bool | light | read | `0` | GPWS TERR FAULT light |
 | `overhead.gpws.terr.off` | bool | light | read | `0` | GPWS TERR OFF light |
 | `overhead.gpws.terr.pressed` | bool | pushbutton | write | `1` | GPWS TERR pushbutton (1 = in) |
-| `overhead.rowRop.off` | bool | light | read | `0` | ROW/ROP OFF light |
-| `overhead.rowRop.pressed` | bool | pushbutton | write | `1` | ROW/ROP pushbutton (1 = in) |
 
 ## Overhead / HYD 40VU
 
@@ -4490,6 +4514,13 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `overhead.signs.emerExitLtOff` | bool | light | read | `0` | EMER EXIT LT OFF light (amber) |
 | `overhead.signs.noSmoking` | int | switch | write | `0` | NO SMOKING switch (0 = OFF, 1 = AUTO, 2 = ON) |
 | `overhead.signs.seatBelts` | int | switch | write | `0` | SEAT BELTS switch (0 = OFF, 1 = AUTO, 2 = ON; the photographed panel has OFF / ON only) |
+
+## Overhead / SURV 21VU
+
+| Dataref | Type | Kind | Access | Sample value | Description |
+| --- | --- | --- | --- | --- | --- |
+| `overhead.rowRop.off` | bool | light | read | `0` | ROW/ROP OFF light |
+| `overhead.rowRop.pressed` | bool | pushbutton | write | `1` | ROW/ROP pushbutton (1 = in) |
 
 ## Overhead / VENTILATION 22VU
 
@@ -5414,6 +5445,123 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `perf.wx.valid` | bool | output | read | `0` | Simulator weather available |
 | `perf.wx.windDirDeg` | float | output | read | `0` | Wind direction at the aircraft (° magnetic, from) |
 | `perf.wx.windKt` | float | output | read | `0` | Wind speed at the aircraft (kt) |
+
+## Performance calculators (API)
+
+| Dataref | Type | Kind | Access | Sample value | Description |
+| --- | --- | --- | --- | --- | --- |
+| `perf.calc.landing.airport` | string | service | write | `"LEBL"` | Landing calculator input: airport ICAO code ("LEBL") |
+| `perf.calc.landing.braking` | string | service | write | `"medium"` | Landing calculator input: "manual" (max manual), "low", "medium" (autobrake) |
+| `perf.calc.landing.cgMac` | float | service | write | `0` | Landing calculator input: CG (% MAC; 0 = unknown, the 25 % basis) |
+| `perf.calc.landing.compute` | signal |  | signal |  | Landing calculator: compute with the inputs now (signal: send it with the signal op) |
+| `perf.calc.landing.condition` | string | service | write | `"dry"` | Landing calculator input: runway condition (as the takeoff's) |
+| `perf.calc.landing.conf` | string | service | write | `"full"` | Landing calculator input: "full" or "3" |
+| `perf.calc.landing.depthMm` | float | service | write | `0` | Landing calculator input: contaminant depth (mm; 0 = the condition's default) |
+| `perf.calc.landing.failures` | string | service | write | `"greenYellow,antiskid"` | Landing calculator input: QRH landing failure codes, comma separated ("greenYellow,antiskid"; "" none) |
+| `perf.calc.landing.fuelKg` | float | service | write | `0` | Landing calculator input: landing fuel (kg; 0 = 3 000) |
+| `perf.calc.landing.lwKg` | float | service | write | `0` | Landing calculator input: landing weight (kg; 0 = zfwKg + fuelKg) |
+| `perf.calc.landing.manualElevationFt` | float | service | write | `0` | Landing calculator input: manual runway elevation (ft) |
+| `perf.calc.landing.manualHeadingDeg` | float | service | write | `0` | Landing calculator input: manual runway heading (° magnetic) |
+| `perf.calc.landing.manualLdaM` | float | service | write | `0` | Landing calculator input: runway data by hand, LDA (m; 0 = use the database) |
+| `perf.calc.landing.manualLengthM` | float | service | write | `0` | Landing calculator input: manual runway length (m; 0 = the LDA) |
+| `perf.calc.landing.manualSlopePct` | float | service | write | `0` | Landing calculator input: manual runway slope (%, + uphill) |
+| `perf.calc.landing.oatC` | float | service | write | `15` | Landing calculator input: OAT (°C) |
+| `perf.calc.landing.qnhHpa` | float | service | write | `1013.25` | Landing calculator input: QNH (hPa) |
+| `perf.calc.landing.result.actualM` | float | output | read |  | Landing calculator: in-flight landing distance, threshold to stop (m) |
+| `perf.calc.landing.result.airborneM` | float | output | read |  | Landing calculator: threshold to touchdown (m) |
+| `perf.calc.landing.result.airport` | string | output | read | `""` | Landing calculator: airport of the result ("" manual runway data) |
+| `perf.calc.landing.result.count` | int | output | read | `0` | Landing calculator: results published since Systems started (+1 each, also with errors) |
+| `perf.calc.landing.result.crosswindKt` | float | output | read |  | Landing calculator: crosswind component (kt, + from the right) |
+| `perf.calc.landing.result.crosswindLimitKt` | float | output | read |  | Landing calculator: maximum crosswind of the code (kt) |
+| `perf.calc.landing.result.errors` | string | output | read | `""` | Landing calculator: error codes, comma separated (HTTP API codes) |
+| `perf.calc.landing.result.factoredM` | float | output | read |  | Landing calculator: in-flight landing distance × 1.15 (m) |
+| `perf.calc.landing.result.groundSpeedKt` | float | output | read |  | Landing calculator: ground speed at VAPP over the threshold (kt) |
+| `perf.calc.landing.result.headwindKt` | float | output | read |  | Landing calculator: headwind component (kt, − tailwind) |
+| `perf.calc.landing.result.ldaM` | float | output | read |  | Landing calculator: landing distance available (m) |
+| `perf.calc.landing.result.ldgConf` | string | output | read | `"FULL"` | Landing calculator: landing CONF used "FULL", "3" ("1" with a failure) |
+| `perf.calc.landing.result.lwKg` | float | output | read |  | Landing calculator: landing weight computed for (kg) |
+| `perf.calc.landing.result.marginM` | float | output | read |  | Landing calculator: LDA − factored distance (m) |
+| `perf.calc.landing.result.message` | string | output | read | `""` | Landing calculator: why not computed, or the first error's text ("" none) |
+| `perf.calc.landing.result.rldM` | float | output | read |  | Landing calculator: dispatch required landing distance (m; NaN no FCOM column) |
+| `perf.calc.landing.result.rldMarginM` | float | output | read |  | Landing calculator: LDA − RLD (m) |
+| `perf.calc.landing.result.runway` | string | output | read | `""` | Landing calculator: runway of the result |
+| `perf.calc.landing.result.runwayLevel` | string | output | read | `"DRY"` | Landing calculator: landing performance level of the code ("DRY", "GOOD", ...) |
+| `perf.calc.landing.result.rwycc` | int | output | read | `0` | Landing calculator: runway condition code used (6 … 1; 0 beyond the matrix) |
+| `perf.calc.landing.result.status` | string | output | read | `" never computed, "` | Landing calculator: "" never computed, "computing", "done", "noRunway", "badRequest" (an input not accepted: message), "unavailable" |
+| `perf.calc.landing.result.valid` | bool | output | read | `0` | Landing calculator: a valid result (no error) |
+| `perf.calc.landing.result.vappKt` | int | output | read | `0` | Landing calculator: VAPP (kt; 0 unless valid or N/A) |
+| `perf.calc.landing.result.vlsKt` | int | output | read | `0` | Landing calculator: VLS (kt; with a failure VREF; 0 unless valid) |
+| `perf.calc.landing.result.warnings` | string | output | read | `"rldAboveLda,crosswindHigh"` | Landing calculator: warning codes, comma separated ("rldAboveLda,crosswindHigh") |
+| `perf.calc.landing.reversers` | bool | service | write | `1` | Landing calculator input: thrust reversers used |
+| `perf.calc.landing.runway` | string | service | write | `"24R"` | Landing calculator input: runway designator ("24R"), or of the manual runway data |
+| `perf.calc.landing.rwycc` | int | service | write | `0` | Landing calculator input: reported runway condition code 1 … 6 (0 = from the condition) |
+| `perf.calc.landing.windDirDeg` | float | service | write | `0` | Landing calculator input: wind direction (° magnetic, from) |
+| `perf.calc.landing.windKt` | float | service | write | `0` | Landing calculator input: wind speed (kt) |
+| `perf.calc.landing.zfwKg` | float | service | write | `0` | Landing calculator input: ZFW (kg), with fuelKg when lwKg is 0 |
+| `perf.calc.takeoff.airport` | string | service | write | `"LEPA"` | Takeoff calculator input: airport ICAO code whose runways are looked up ("LEPA") |
+| `perf.calc.takeoff.antiIce` | string | service | write | `"off"` | Takeoff calculator input: anti-ice "off", "engine", "engineWing" |
+| `perf.calc.takeoff.cgMac` | float | service | write | `0` | Takeoff calculator input: takeoff CG (% MAC; 0 = 28 %) |
+| `perf.calc.takeoff.compute` | signal |  | signal |  | Takeoff calculator: compute with the inputs now (signal: send it with the signal op) |
+| `perf.calc.takeoff.condition` | string | service | write | `"dry"` | Takeoff calculator input: runway condition "dry", "wet", "standingWater", "slush", "wetSnow", "drySnow", "compactedSnow", "ice" |
+| `perf.calc.takeoff.conf` | string | service | write | `"opt"` | Takeoff calculator input: CONF "opt", "1+f", "2", "3" |
+| `perf.calc.takeoff.depthMm` | float | service | write | `0` | Takeoff calculator input: contaminant depth (mm; 0 = the condition's default) |
+| `perf.calc.takeoff.engine` | string | service | write | `"aircraft"` | Takeoff calculator input: engine "aircraft" (the loaded aircraft's), "cfm", "iae", "leap" |
+| `perf.calc.takeoff.lineUp` | string | service | write | `"90"` | Takeoff calculator input: line-up allowance "90", "180" or "none" ("" = "90") |
+| `perf.calc.takeoff.manualAsdaM` | float | service | write | `0` | Takeoff calculator input: manual ASDA (m; 0 = the TORA) |
+| `perf.calc.takeoff.manualElevationFt` | float | service | write | `0` | Takeoff calculator input: manual runway elevation (ft) |
+| `perf.calc.takeoff.manualHeadingDeg` | float | service | write | `0` | Takeoff calculator input: manual runway heading (° magnetic) |
+| `perf.calc.takeoff.manualSlopePct` | float | service | write | `0` | Takeoff calculator input: manual runway slope (%, + uphill) |
+| `perf.calc.takeoff.manualTodaM` | float | service | write | `0` | Takeoff calculator input: manual TODA (m; 0 = the TORA) |
+| `perf.calc.takeoff.manualToraM` | float | service | write | `0` | Takeoff calculator input: runway data by hand instead of the database, TORA (m; 0 = use the database) |
+| `perf.calc.takeoff.oatC` | float | service | write | `15` | Takeoff calculator input: OAT (°C) |
+| `perf.calc.takeoff.packs` | bool | service | write | `1` | Takeoff calculator input: packs on |
+| `perf.calc.takeoff.qnhHpa` | float | service | write | `1013.25` | Takeoff calculator input: QNH (hPa) |
+| `perf.calc.takeoff.result.airport` | string | output | read | `""` | Takeoff calculator: airport of the result ("" manual runway data) |
+| `perf.calc.takeoff.result.asdAvailableM` | float | output | read |  | Takeoff calculator: accelerate-stop distance available (m) |
+| `perf.calc.takeoff.result.asdRequiredM` | float | output | read |  | Takeoff calculator: accelerate-stop distance required (m) |
+| `perf.calc.takeoff.result.cgMac` | float | output | read |  | Takeoff calculator: takeoff CG computed for (% MAC) |
+| `perf.calc.takeoff.result.conf` | string | output | read | `"1+f"` | Takeoff calculator: CONF retained "1+f", "2", "3" ("" none) |
+| `perf.calc.takeoff.result.count` | int | output | read | `0` | Takeoff calculator: results published since Systems started (+1 each, also with errors) |
+| `perf.calc.takeoff.result.crosswindKt` | float | output | read |  | Takeoff calculator: crosswind component (kt, + from the right) |
+| `perf.calc.takeoff.result.eprFlex` | float | output | read |  | Takeoff calculator: FLEX EPR (IAE; NaN otherwise) |
+| `perf.calc.takeoff.result.eprToga` | float | output | read |  | Takeoff calculator: TOGA EPR (IAE; NaN on CFM / LEAP) |
+| `perf.calc.takeoff.result.errors` | string | output | read | `"tooHeavy,tailwindTooStrong"` | Takeoff calculator: error codes, comma separated ("tooHeavy,tailwindTooStrong"; HTTP API codes) |
+| `perf.calc.takeoff.result.flexTempC` | int | output | read | `-99` | Takeoff calculator: FLEX temperature (°C; -99 TOGA or none) |
+| `perf.calc.takeoff.result.greenDotKt` | float | output | read |  | Takeoff calculator: green dot speed for the TOW (kt, the FAC's law; NaN unless valid) |
+| `perf.calc.takeoff.result.headwindKt` | float | output | read |  | Takeoff calculator: headwind component (kt, − tailwind) |
+| `perf.calc.takeoff.result.limiting` | string | output | read | `"runwayLength"` | Takeoff calculator: what limits the weight ("runwayLength", "secondSegment", "structural", ...; "" none) |
+| `perf.calc.takeoff.result.maxTowKg` | float | output | read |  | Takeoff calculator: maximum takeoff weight at the OAT (kg; performance or structural) |
+| `perf.calc.takeoff.result.maxTowMarginKg` | float | output | read |  | Takeoff calculator: maximum takeoff weight − TOW (kg; negative: too heavy) |
+| `perf.calc.takeoff.result.message` | string | output | read | `""` | Takeoff calculator: why not computed, or the first error's text ("" none) |
+| `perf.calc.takeoff.result.n1FlexPct` | float | output | read |  | Takeoff calculator: FLEX N1 (%; NaN with TOGA) |
+| `perf.calc.takeoff.result.n1TogaPct` | float | output | read |  | Takeoff calculator: TOGA N1 (%) |
+| `perf.calc.takeoff.result.pressureAltitudeFt` | float | output | read |  | Takeoff calculator: pressure altitude of the runway (ft) |
+| `perf.calc.takeoff.result.runway` | string | output | read | `"24R"` | Takeoff calculator: runway of the result ("24R") |
+| `perf.calc.takeoff.result.runwayCondition` | string | output | read | `"wet"` | Takeoff calculator: runway condition computed ("wet" for 3 mm or less of a fluid contaminant) |
+| `perf.calc.takeoff.result.rwycc` | int | output | read | `0` | Takeoff calculator: ICAO runway condition code (6 … 1; 0 none) |
+| `perf.calc.takeoff.result.status` | string | output | read | `" never computed, "` | Takeoff calculator: "" never computed, "computing", "done", "noRunway", "badRequest" (an input not accepted: message), "unavailable" |
+| `perf.calc.takeoff.result.thrust` | string | output | read | `"flex"` | Takeoff calculator: "flex" or "toga" ("" unless valid) |
+| `perf.calc.takeoff.result.thsDeg` | float | output | read |  | Takeoff calculator: takeoff trim (THS °, + UP) |
+| `perf.calc.takeoff.result.todAvailableM` | float | output | read |  | Takeoff calculator: takeoff distance available (m) |
+| `perf.calc.takeoff.result.todRequiredM` | float | output | read |  | Takeoff calculator: takeoff distance required (m) |
+| `perf.calc.takeoff.result.torAvailableM` | float | output | read |  | Takeoff calculator: takeoff run available (m) |
+| `perf.calc.takeoff.result.torRequiredM` | float | output | read |  | Takeoff calculator: takeoff run required (m) |
+| `perf.calc.takeoff.result.towKg` | float | output | read |  | Takeoff calculator: takeoff weight computed for (kg) |
+| `perf.calc.takeoff.result.v1` | int | output | read | `0` | Takeoff calculator: V1 (kt; 0 unless valid) |
+| `perf.calc.takeoff.result.v1RangeHighKt` | float | output | read |  | Takeoff calculator: top of the V1 range (kt) |
+| `perf.calc.takeoff.result.v1RangeLowKt` | float | output | read |  | Takeoff calculator: bottom of the V1 range (kt) |
+| `perf.calc.takeoff.result.v2` | int | output | read | `0` | Takeoff calculator: V2 (kt; 0 unless valid) |
+| `perf.calc.takeoff.result.valid` | bool | output | read | `0` | Takeoff calculator: a valid solution (no error) |
+| `perf.calc.takeoff.result.vmbeKt` | float | output | read |  | Takeoff calculator: maximum brake energy speed (kt) |
+| `perf.calc.takeoff.result.vmuKt` | float | output | read |  | Takeoff calculator: VMU all engines (kt) |
+| `perf.calc.takeoff.result.vr` | int | output | read | `0` | Takeoff calculator: VR (kt; 0 unless valid) |
+| `perf.calc.takeoff.result.warnings` | string | output | read | `"flexNotPossible,obstaclesIgnored"` | Takeoff calculator: warning codes, comma separated ("flexNotPossible,obstaclesIgnored") |
+| `perf.calc.takeoff.runway` | string | service | write | `"24R"` | Takeoff calculator input: runway designator of that airport ("24R"), or of the manual runway data |
+| `perf.calc.takeoff.shiftM` | float | service | write | `0` | Takeoff calculator input: takeoff shift (intersection, m) |
+| `perf.calc.takeoff.thrust` | string | service | write | `"flex"` | Takeoff calculator input: "flex" (the highest FLEX temperature, TOGA when not possible) or "toga" |
+| `perf.calc.takeoff.towKg` | float | service | write | `0` | Takeoff calculator input: takeoff weight (kg; required) |
+| `perf.calc.takeoff.windDirDeg` | float | service | write | `0` | Takeoff calculator input: wind direction (° magnetic, from) |
+| `perf.calc.takeoff.windKt` | float | service | write | `0` | Takeoff calculator input: wind speed (kt) |
 
 ## Radio (receivers)
 

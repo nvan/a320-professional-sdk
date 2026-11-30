@@ -41,7 +41,7 @@ Client → Systems (any request may carry an `"id"`, echoed in its reply):
 - The reply to `subscribe-display` always arrives before that stream's first `display` message.
 - Closing the connection unsubscribes everything. After a reconnection (Systems restarted: a new `instanceId` in
   `info`, or the socket closed) the client subscribes again and gets a full message: it never needs anything older.
-- The datarefs ops (`subscribe`, `set`, `press`...) work as before on the same connection.
+- The datarefs ops (`subscribe`, `set`, `press`, `signal`...) work as before on the same connection.
 
 Systems → client:
 
