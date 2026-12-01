@@ -272,6 +272,7 @@ aircraft symbol.
 | `heading.trueReference` | bool | | Cyan "TRUE" above the scale (EIS1 "TRU"); every heading and course of the PFD is then true |
 | `heading.track.shown` / `.deg` | bool / float | ° | Green track diamond |
 | `heading.target.shown` / `.deg` | bool / float | ° | Cyan selected heading / track index (FCU), digits at the side when off the scale |
+| `heading.target.horizon` | bool | | With `heading.target.shown`: a second cyan index on the horizon line at `heading.target.deg` (this side's FD pb OFF, FCOM DSC-31-40); a short vertical line above the horizon, placed against `heading.deg` on the horizon's heading marks |
 
 ### 4.8 Guidance (FD, FPV / FPD; DSC-22_30-20)
 
@@ -334,7 +335,7 @@ engagement status). Lines `line1` (top) to `line3`. Every cell
 (Rows with `a` / `.b` list several fields of one item: `landingSystem.loc.shown`, `landingSystem.loc.flashOff`,
 `landingSystem.loc.dots`.)
 
-349 fields in format 1.
+350 fields in format 1.
 
 ## 5. What the PFD shows that the stream does not carry
 
