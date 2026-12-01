@@ -6,6 +6,7 @@
  *   - the light follows the MASTER WARN light (glare.masterWarn.capt.lit).
  * There is no real device: the button is "pressed" every 5 seconds and the light is written to the plugin's log
  * (Hardware's Plugins tab). Replace those two places with your device's I/O.
+ * It also registers a sync callback (Plugin API 1.2.0): write your switches' positions again there.
  */
 #include <stdio.h>
 #include "nvan_hardware_plugin.h"
@@ -50,6 +51,14 @@ static void on_dataref(uint32_t id, int32_t valid, double number, const char *te
     host->log(host->context, NVAN_HW_LOG_INFO, line);
 }
 
+/* Systems (re)connected or restored a state: write the positions of your switches again (this example has none). */
+static void on_sync(void *user, int32_t reason)
+{
+    (void)user;
+    host->log(host->context, NVAN_HW_LOG_INFO,
+              reason == NVAN_HW_SYNC_STATE_RESTORED ? "Sync: state restored" : "Sync: Systems connected");
+}
+
 static void plugin_shutdown(void)
 {
 }
@@ -72,5 +81,6 @@ static const nvan_hw_plugin_api plugin = {
 NVAN_HW_EXPORT const nvan_hw_plugin_api *nvan_hw_plugin_entry(const nvan_hw_host_api *host_api)
 {
     host = host_api;
+    if (NVAN_HW_HOST_HAS_REGISTER_SYNC(host)) host->register_sync(host->context, on_sync, NULL);   /* Hardware with Plugin API 1.2.0 */
     return &plugin;
 }

@@ -54,9 +54,33 @@ public static class Datarefs
     /// and selectors again (a restarted Systems starts from its defaults).</summary>
     public static event Action<bool>? SystemsConnectionChanged;
 
+    /// <summary>Registers <paramref name="callback"/> for "write the physical state of your switches again" (Plugin API
+    /// 1.2.0; opt-in, the plugin thread): <see cref="SyncReason.Connected"/> when Systems (re)connects (right after
+    /// <see cref="SystemsConnectionChanged"/>(true)) and <see cref="SyncReason.StateRestored"/> after Systems restored a
+    /// state (an IOS situation load, preset, reposition or jump). Before a <see cref="SyncReason.StateRestored"/> call
+    /// Hardware has already written again the last value this plugin wrote to each cockpit control position (latching
+    /// pushbuttons, switches, selectors, analog settings), except the controls the IOS asks the user to match (FLAPS,
+    /// L/G, thrust levers, speed brake, parking brake, ENG MASTERs: the restored value stands). Read your inputs again
+    /// and write them if you can (a board whose state you read on request). Returns false on an older Hardware (before
+    /// Plugin API 1.2.0; declare <c>MinPluginApi = "1.2.0"</c> when you rely on it).</summary>
+    public static bool OnSyncRequested(Action<SyncReason> callback) => PluginExports.AddSync(null, callback);
+
+    /// <summary>Whether this Hardware calls sync callbacks (<see cref="OnSyncRequested"/>, Plugin API 1.2.0).</summary>
+    public static bool SyncSupported => PluginExports.HostHasSync;
+
     internal static void RaiseCatalogChanged() => CatalogChanged?.Invoke();
 
     internal static void RaiseSystemsConnectionChanged(bool connected) => SystemsConnectionChanged?.Invoke(connected);
+}
+
+/// <summary>Why a sync callback (<see cref="Datarefs.OnSyncRequested"/>) runs.</summary>
+public enum SyncReason
+{
+    /// <summary>Hardware (re)connected to Systems: a restarted Systems starts from its defaults.</summary>
+    Connected = 1,
+    /// <summary>Systems restored a state (IOS situation, preset, reposition, jump); Hardware wrote your remembered switch
+    /// positions again.</summary>
+    StateRestored = 2,
 }
 
 /// <summary>A dataref's value.</summary>

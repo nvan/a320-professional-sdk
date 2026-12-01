@@ -58,6 +58,9 @@ public sealed class ExamplePanelDevice : HardwareDevice
         _button = button;
         // The light follows its dataref (on the plugin thread). value.Valid is false while there is no data: dark.
         Context.Subscribe(light, value => Context.Log(LogLevel.Info, $"Light {(value.IsOn ? "ON" : "off")}"));
+        // Systems (re)connected or restored a state (Plugin API 1.2.0; false on an older Hardware): write the positions of
+        // your switches again here (this example has none).
+        Context.OnSyncRequested(reason => Context.Log(LogLevel.Info, $"Sync: {reason}"));
         Context.SetStatus(false, "Connecting...");
     }
 

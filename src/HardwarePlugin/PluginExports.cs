@@ -34,10 +34,15 @@ public static unsafe class PluginExports
         public delegate* unmanaged<void*, uint*, NativeDatarefInfo*> Catalog;
         public delegate* unmanaged<void*, int> SystemsConnected;
         public delegate* unmanaged<void*, uint, byte*, byte*, double, double, double, void> RemoteAxis;   // since 2026-11-16 (grown table)
+        public delegate* unmanaged<void*, delegate* unmanaged<void*, int, void>, void*, void> RegisterSync;   // Plugin API 1.2.0 (grown table)
     }
 
-    // The host table of the first ABI 2 Hardware (up to SystemsConnected): 2 × u32 + context + 10 functions.
+    // The host table of the first ABI 2 Hardware (up to SystemsConnected): 2 × u32 + context + 10 functions; with
+    // remote_axis (2026-11-16) 104 bytes; with register_sync (Plugin API 1.2.0) 112 bytes. An older Hardware has a
+    // shorter table: check its size before calling a function added later.
     private const uint HostApiBaseSize = 96;
+    private const uint HostApiRemoteAxisSize = 104;
+    private const uint HostApiRegisterSyncSize = 112;
 
     [StructLayout(LayoutKind.Sequential)]
     private struct PluginApi
@@ -512,19 +517,86 @@ public static unsafe class PluginExports
         get
         {
             var host = _host;
-            return host is not null && host->StructSize >= (uint)sizeof(HostApi) && host->RemoteAxis is not null;
+            return host is not null && host->StructSize >= HostApiRemoteAxisSize && host->RemoteAxis is not null;
         }
     }
 
     internal static bool RemoteAxis(uint device, string name, string function, double value, double min, double max)
     {
         var host = _host;
-        if (host is null || host->StructSize < (uint)sizeof(HostApi) || host->RemoteAxis is null
+        if (host is null || host->StructSize < HostApiRemoteAxisSize || host->RemoteAxis is null
             || string.IsNullOrEmpty(name) || string.IsNullOrEmpty(function)) return false;
         var n = Utf8Z(name);
         var f = Utf8Z(function);
         fixed (byte* nn = n, ff = f) host->RemoteAxis(host->Context, device, nn, ff, value, min, max);
         return true;
+    }
+
+    // ---- Sync (Plugin API 1.2.0: register_sync) ---------------------------------------------------------------------
+
+    private static readonly Lock SyncLock = new();
+    private static readonly List<(DeviceContext? Owner, Action<SyncReason> Callback)> SyncCallbacks = new();
+    private static bool _syncRegistered;
+
+    // Whether this Hardware has register_sync (Plugin API 1.2.0 on).
+    internal static bool HostHasSync
+    {
+        get
+        {
+            var host = _host;
+            return host is not null && host->StructSize >= HostApiRegisterSyncSize && host->RegisterSync is not null;
+        }
+    }
+
+    // Adds a sync callback (any thread); the host callback is registered with the first one (opt-in). False on an
+    // older Hardware.
+    internal static bool AddSync(DeviceContext? owner, Action<SyncReason> callback)
+    {
+        ArgumentNullException.ThrowIfNull(callback);
+        var host = _host;
+        if (host is null || !HostHasSync) return false;
+        lock (SyncLock)
+        {
+            SyncCallbacks.Add((owner, callback));
+            if (_syncRegistered) return true;
+            _syncRegistered = true;
+        }
+        host->RegisterSync(host->Context, &OnSync, null);
+        return true;
+    }
+
+    internal static void RemoveSync(DeviceContext owner)
+    {
+        lock (SyncLock) SyncCallbacks.RemoveAll(c => c.Owner == owner);
+    }
+
+    // Plugin thread: Systems connected (1) or a state restored in Systems (2), after the values of that round.
+    [UnmanagedCallersOnly]
+    private static void OnSync(void* user, int reason)
+    {
+        try
+        {
+            DeliverFirstValues();
+            (DeviceContext? Owner, Action<SyncReason> Callback)[] callbacks;
+            lock (SyncLock) callbacks = SyncCallbacks.ToArray();
+            foreach (var (owner, callback) in callbacks)
+            {
+                if (owner is { Closed: true }) continue;
+                try
+                {
+                    callback((SyncReason)reason);
+                }
+                catch (Exception e)
+                {
+                    var who = owner is not null ? $"[device {owner.Handle}] " : "";
+                    Log(LogLevel.Error, $"{who}The sync callback threw: {e}");
+                }
+            }
+        }
+        catch (Exception e)
+        {
+            Log(LogLevel.Error, $"sync failed: {e}");
+        }
     }
 
     internal static void SetStatus(uint device, bool connected, string text)

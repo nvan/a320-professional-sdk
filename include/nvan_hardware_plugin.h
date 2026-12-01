@@ -39,7 +39,13 @@
  *    on_catalogue_changed -> on_catalog_changed) without bumping the version: names are not part of the binary
  *    interface and the layout is unchanged, so a library built from the older header still loads.
  *    The host table grew on 2026-11-16 (remote_axis, at its end): check NVAN_HW_HOST_HAS_REMOTE_AXIS(host) before
- *    calling it (an older Hardware has a 96-byte table without it).
+ *    calling it (an older Hardware has a 96-byte table without it). It grew again with Plugin API 1.2.0 (register_sync,
+ *    112 bytes): check NVAN_HW_HOST_HAS_REGISTER_SYNC(host). A plugin built with an older header loads unchanged.
+ *  - Sync (Plugin API 1.2.0): register a callback with register_sync() to be told when to write the physical state of
+ *    your switches again: when Systems (re)connects and after Systems restored a state (an IOS situation, preset,
+ *    reposition...). After a restore Hardware has already written again the last value your plugin wrote to each
+ *    cockpit control position (latching pushbuttons, switches, selectors, analog settings), except the controls the
+ *    IOS asks the user to match (FLAPS, L/G, thrust levers, speed brake, parking brake, ENG MASTERs).
  *  - Remote axes: a lever, stick, pedal or tiller the plugin reads may be reported with remote_axis() (raw value and its
  *    range) instead of writing its ctl.axis.* dataref; see remote_axis below.
  */
@@ -91,6 +97,14 @@ extern "C" {
 #define NVAN_HW_KIND_FAILURE 7
 #define NVAN_HW_KIND_OUTPUT 8
 #define NVAN_HW_KIND_GATE 9
+
+/* Sync reasons (register_sync callbacks). */
+#define NVAN_HW_SYNC_CONNECTED 1        /* Systems (re)connected (right after on_systems_changed(1)) */
+#define NVAN_HW_SYNC_STATE_RESTORED 2   /* Systems restored a state; Hardware wrote your remembered positions again */
+
+/* A sync callback (register_sync): called on the plugin thread, after the values of that round were delivered. Write
+ * the current position of your switches and selectors (read them from the hardware again if you can). */
+typedef void (*nvan_hw_sync_fn)(void *user, int32_t reason);
 
 /* One dataref of the catalog. */
 typedef struct nvan_hw_dataref_info {
@@ -161,11 +175,23 @@ typedef struct nvan_hw_host_api {
      * changes (more often is harmless: only changes travel). Do not also write the ctl.axis.* dataref. */
     void (*remote_axis)(void *context, uint32_t device, const char *name, const char *function, double value, double min,
                         double max);
+
+    /* (Plugin API 1.2.0; check NVAN_HW_HOST_HAS_REGISTER_SYNC(host) first.) Registers the plugin's sync callback, called
+     * on the plugin thread with NVAN_HW_SYNC_CONNECTED when Systems (re)connects and NVAN_HW_SYNC_STATE_RESTORED after
+     * Systems restored a state (an IOS situation load, preset, reposition or jump; Hardware first wrote again the last
+     * value the plugin wrote to each cockpit control position, except the controls the user must match). One callback
+     * per plugin: a new call replaces it, callback NULL removes it. `user` is passed back as is. Opt-in: a plugin that
+     * never registers keeps on_systems_changed only. */
+    void (*register_sync)(void *context, nvan_hw_sync_fn callback, void *user);
 } nvan_hw_host_api;
 
 /* Whether the host table has remote_axis (Hardware from 2026-11-16 on). */
 #define NVAN_HW_HOST_HAS_REMOTE_AXIS(host) \
     ((host)->struct_size >= (uint32_t)(offsetof(nvan_hw_host_api, remote_axis) + sizeof(void *)) && (host)->remote_axis != 0)
+
+/* Whether the host table has register_sync (Plugin API 1.2.0 on). */
+#define NVAN_HW_HOST_HAS_REGISTER_SYNC(host) \
+    ((host)->struct_size >= (uint32_t)(offsetof(nvan_hw_host_api, register_sync) + sizeof(void *)) && (host)->register_sync != 0)
 
 /* Provided by the plugin (returned by nvan_hw_plugin_entry). */
 typedef struct nvan_hw_plugin_api {
@@ -235,7 +261,8 @@ typedef struct nvan_hw_plugin_api {
     void (*on_catalog_changed)(void);
 
     /* Optional. Hardware's connection to Systems changed (plugin thread): 1 connected, 0 lost. When it becomes 1,
-     * write the current state of switches and selectors again (a restarted Systems starts from its defaults). */
+     * write the current state of switches and selectors again (a restarted Systems starts from its defaults; or do it in
+     * a register_sync callback, which also runs after a state restore). */
     void (*on_systems_changed)(int32_t connected);
 } nvan_hw_plugin_api;
 

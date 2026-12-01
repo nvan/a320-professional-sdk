@@ -220,6 +220,13 @@ public sealed class DeviceContext
     /// <summary>Whether this Hardware takes remote axes (<see cref="ReportRemoteAxis"/>).</summary>
     public static bool RemoteAxesSupported => PluginExports.HostHasRemoteAxes;
 
+    /// <summary>Registers <paramref name="callback"/> for "write the physical state of this device's switches again"
+    /// (Plugin API 1.2.0, see <see cref="Datarefs.OnSyncRequested"/>): called on the plugin thread when Systems
+    /// (re)connects (<see cref="SyncReason.Connected"/>) and after Systems restored a state
+    /// (<see cref="SyncReason.StateRestored"/>), while this device is open; it ends when the device is disposed.
+    /// Returns false on an older Hardware (then use <see cref="Datarefs.SystemsConnectionChanged"/>).</summary>
+    public bool OnSyncRequested(Action<SyncReason> callback) => !Closed && PluginExports.AddSync(this, callback);
+
     /// <summary>Writes a line to the plugin log, prefixed with the device handle.</summary>
     public void Log(LogLevel level, string message) => PluginExports.Log(level, $"[device {Handle}] {message}");
 
@@ -238,6 +245,7 @@ public sealed class DeviceContext
             subscriptions = _subscriptions.ToArray();
             _subscriptions.Clear();
         }
+        PluginExports.RemoveSync(this);
         foreach (var subscription in subscriptions) subscription.Dispose();
     }
 }
