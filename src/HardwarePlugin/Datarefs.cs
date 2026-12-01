@@ -127,9 +127,10 @@ public enum DatarefKind
     Switch = 1,
     /// <summary>Selector position.</summary>
     Rotary = 2,
-    /// <summary>Incremental knob.</summary>
+    /// <summary>Incremental knob: a click counter (an int, +1 per clockwise click).</summary>
     Encoder = 3,
-    /// <summary>Potentiometer, lever, axis.</summary>
+    /// <summary>An absolute value: potentiometer, lever, axis, or an absolute setting such as a heading or a baro
+    /// reference (e.g. glare.fcu.hdgValue; Encoder before Plugin API 1.1.13).</summary>
     Analog = 4,
     /// <summary>Bulb or korry legend.</summary>
     Light = 5,

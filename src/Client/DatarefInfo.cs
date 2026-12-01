@@ -38,10 +38,13 @@ public enum DatarefKind
     /// <summary>Selector position.</summary>
     Rotary,
 
-    /// <summary>Incremental knob: a counter that goes up one per clockwise click and down one per counter-clockwise click.</summary>
+    /// <summary>Incremental knob: a counter that goes up one per clockwise click and down one per counter-clockwise click.
+    /// Always an int; never an absolute value (those are <see cref="Analog"/>).</summary>
     Encoder,
 
-    /// <summary>Potentiometer, lever or axis.</summary>
+    /// <summary>An absolute value you set: potentiometer, lever or axis position, or an absolute setting such as a heading,
+    /// a baro reference or a fuel quantity (e.g. <c>glare.fcu.hdgValue</c>, <c>glare.efisCapt.baroHpa</c>; Encoder before
+    /// Plugin API 1.1.13).</summary>
     Analog,
 
     /// <summary>Bulb, korry legend, gauge or display window.</summary>

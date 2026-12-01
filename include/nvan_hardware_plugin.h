@@ -83,8 +83,9 @@ extern "C" {
 #define NVAN_HW_KIND_PUSHBUTTON 0
 #define NVAN_HW_KIND_SWITCH 1
 #define NVAN_HW_KIND_ROTARY 2
-#define NVAN_HW_KIND_ENCODER 3
-#define NVAN_HW_KIND_ANALOG 4
+#define NVAN_HW_KIND_ENCODER 3   /* a click counter (int, +1 per clockwise click) */
+#define NVAN_HW_KIND_ANALOG 4    /* an absolute value: lever, axis, or a setting such as a heading or a baro reference
+                                    (glare.fcu.hdgValue, glare.efis*.baroHpa: Encoder before Plugin API 1.1.13) */
 #define NVAN_HW_KIND_LIGHT 5
 #define NVAN_HW_KIND_SERVICE 6
 #define NVAN_HW_KIND_FAILURE 7

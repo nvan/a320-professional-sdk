@@ -1,6 +1,6 @@
 # Datarefs
 
-Every dataref of NVAN A320 Professional (4554), grouped by panel or system. Generated from Systems' catalog;
+Every dataref of NVAN A320 Professional (4854), grouped by panel or system. Generated from Systems' catalog;
 a running Systems lists the same at `http://<address>:8080/api` and over the WebSocket (`{"op":"catalog"}`).
 
 Access: **read** (only Systems writes it), **write** (a plugin or client may write it), **momentary** (a
@@ -33,7 +33,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 - [Circuit breakers / 124VU](#circuit-breakers--124vu) (6)
 - [Circuit breakers / 125VU](#circuit-breakers--125vu) (4)
 - [Circuit breakers / 49VU](#circuit-breakers--49vu) (110)
-- [Controls / Axes (hardware)](#controls--axes-hardware) (23)
+- [Controls / Axes (hardware)](#controls--axes-hardware) (25)
 - [Controls / Brake pedals](#controls--brake-pedals) (2)
 - [Controls / Buttons (hardware)](#controls--buttons-hardware) (19)
 - [Controls / PTT](#controls--ptt) (4)
@@ -93,7 +93,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 - [FMGC (indications)](#fmgc-indications) (39)
 - [FMGS stand-in](#fmgs-stand-in) (3)
 - [Forward entrance](#forward-entrance) (1)
-- [Fuel (indications)](#fuel-indications) (42)
+- [Fuel (indications)](#fuel-indications) (85)
 - [FWC / ALERTS](#fwc--alerts) (2)
 - [FWC / AURAL](#fwc--aural) (10)
 - [Gates](#gates) (11)
@@ -102,9 +102,9 @@ for texts, else what a running Systems reported when the list was made (cold and
 - [Glareshield / ATTENTION GETTERS](#glareshield--attention-getters) (8)
 - [Glareshield / CHART LT](#glareshield--chart-lt) (4)
 - [Glareshield / CHRONO](#glareshield--chrono) (8)
-- [Glareshield / FCU](#glareshield--fcu) (4)
+- [Glareshield / FCU](#glareshield--fcu) (7)
 - [Glareshield / FCU 13VU (AFS control panel)](#glareshield--fcu-13vu-afs-control-panel) (47)
-- [Glareshield / FCU 13VU (EFIS control panels)](#glareshield--fcu-13vu-efis-control-panels) (71)
+- [Glareshield / FCU 13VU (EFIS control panels)](#glareshield--fcu-13vu-efis-control-panels) (73)
 - [Glareshield / INTEG LT](#glareshield--integ-lt) (1)
 - [Glareshield / SIDE STICK PRIORITY](#glareshield--side-stick-priority) (4)
 - [GPWS](#gpws) (7)
@@ -206,10 +206,12 @@ for texts, else what a running Systems reported when the list was made (cold and
 - [Radio (transmission)](#radio-transmission) (10)
 - [Rain removal](#rain-removal) (12)
 - [Recorders](#recorders) (5)
-- [Relays (read-only discretes)](#relays-read-only-discretes) (33)
+- [Relays (read-only discretes)](#relays-read-only-discretes) (35)
 - [ROPS](#rops) (8)
 - [Sidesticks](#sidesticks) (4)
 - [Simulator](#simulator) (3)
+- [State (faults)](#state-faults) (223)
+- [State (values)](#state-values) (25)
 - [Surveillance](#surveillance) (15)
 - [Water / waste](#water--waste) (4)
 - [Weather radar](#weather-radar) (7)
@@ -330,11 +332,11 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `aircond.pack1.bypassValve` | float | output | read | `1` | PACK 1 bypass (temperature control) valve position (0 cold, closed .. 1 hot, open) |
 | `aircond.pack1.flowRatio` | float | output | read | `0` | PACK 1 flow as a fraction of the nominal flow (0.5675 kg/s = 1; LO 0.8, NORM 1.0, HI 1.2, single pack or APU bleed 1.2) |
 | `aircond.pack1.flowValve` | float | output | read | `0` | PACK 1 flow control valve position (0 closed .. 1 open; 2 s travel) |
-| `aircond.pack1.ramInlet` | float | output | read | `0.94` | PACK 1 ram air inlet flap position (0 closed .. 1 open) |
+| `aircond.pack1.ramInlet` | float | output | read | `0.92` | PACK 1 ram air inlet flap position (0 closed .. 1 open) |
 | `aircond.pack2.bypassValve` | float | output | read | `1` | PACK 2 bypass (temperature control) valve position (0 cold, closed .. 1 hot, open) |
 | `aircond.pack2.flowRatio` | float | output | read | `0` | PACK 2 flow as a fraction of the nominal flow (0.5675 kg/s = 1; LO 0.8, NORM 1.0, HI 1.2, single pack or APU bleed 1.2) |
 | `aircond.pack2.flowValve` | float | output | read | `0` | PACK 2 flow control valve position (0 closed .. 1 open; 2 s travel) |
-| `aircond.pack2.ramInlet` | float | output | read | `0.94` | PACK 2 ram air inlet flap position (0 closed .. 1 open) |
+| `aircond.pack2.ramInlet` | float | output | read | `0.92` | PACK 2 ram air inlet flap position (0 closed .. 1 open) |
 | `aircond.ramAirValve` | float | output | read | `0` | Emergency RAM AIR inlet position (0 closed .. 1 open) |
 | `bleed.eng1.hpValve` | float | output | read | `0` | ENG 1 HP valve position (0 closed .. 1 open) |
 | `bleed.eng1.prv` | float | output | read | `0` | ENG 1 bleed valve (pressure regulating valve) position (0 closed .. 1 open) |
@@ -345,11 +347,11 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `press.safetyValve` | float | output | read | `0` | Cabin safety valves position (the most open of the two; 0 closed .. 1 open) |
 | `press.safetyValve1` | float | output | read | `0` | Cabin safety valve 1 position (0 closed .. 1 open; opens at 8.6 psi or -1 psi ΔP; held open by failure PRESS.SAFETY_VALVE1_OPEN) |
 | `press.safetyValve2` | float | output | read | `0` | Cabin safety valve 2 position (0 closed .. 1 open; opens at 8.6 psi or -1 psi ΔP; held open by failure PRESS.SAFETY_VALVE2_OPEN) |
-| `vent.aircondInletValve` | float | output | read | `0.08` | Avionics ventilation air conditioning inlet valve position (air conditioning air to the avionics bay; 0 closed .. 1 open) |
-| `vent.extractValve` | float | output | read | `0.08` | Avionics ventilation skin air outlet (extract) valve position (0 closed .. 1 open; 0.15 partially open) |
+| `vent.aircondInletValve` | float | output | read | `0.1` | Avionics ventilation air conditioning inlet valve position (air conditioning air to the avionics bay; 0 closed .. 1 open) |
+| `vent.extractValve` | float | output | read | `0.1` | Avionics ventilation skin air outlet (extract) valve position (0 closed .. 1 open; 0.15 partially open) |
 | `vent.inletValve` | float | output | read | `0` | Avionics ventilation skin air inlet valve position (0 closed .. 1 open) |
 | `vent.skinExchInletBypassValve` | float | output | read | `0` | Avionics ventilation skin exchange inlet bypass valve position (to the cargo underfloor; 0 closed .. 1 open) |
-| `vent.skinExchIsolationValve` | float | output | read | `0.08` | Avionics ventilation skin exchange isolation valve position (skin heat exchanger connected; 0 closed .. 1 open) |
+| `vent.skinExchIsolationValve` | float | output | read | `0.1` | Avionics ventilation skin exchange isolation valve position (skin heat exchanger connected; 0 closed .. 1 open) |
 | `vent.skinExchOutletBypassValve` | float | output | read | `0` | Avionics ventilation skin exchange outlet bypass valve position (from the avionics bay; 0 closed .. 1 open) |
 
 ## Air systems (indications)
@@ -1168,6 +1170,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 | --- | --- | --- | --- | --- | --- |
 | `ctl.axis.captBrakeLeft` | float | analog | write | `0` | CAPT left toe brake (0 released .. 1 fully pressed) |
 | `ctl.axis.captBrakeRight` | float | analog | write | `0` | CAPT right toe brake (0 released .. 1 fully pressed) |
+| `ctl.axis.captBrakes` | float | analog | write | `0` | CAPT left and right toe brakes alike from one hardware axis (0 released .. 1 fully pressed); combined with the CAPT left / right toe brake axes (the larger wins per pedal) |
 | `ctl.axis.captRudderPedals` | float | analog | write | `0` | CAPT rudder pedals (−1 full left .. 0 neutral .. 1 full right) |
 | `ctl.axis.captRudderPedalsTiller` | float | analog | write | `0` | CAPT rudder pedals that also steer like the tiller at low speed, for hardware without a tiller (−1 full left .. 0 neutral .. 1 full right) |
 | `ctl.axis.captSidestickPitch` | float | analog | write | `0` | CAPT sidestick pitch (−1 full forward / nose down .. 0 neutral .. 1 full aft / nose up) |
@@ -1180,6 +1183,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `ctl.axis.flapsLever` | float | analog | write | `0` | Flaps lever (lever value from the positions calibrated in Hardware: 0, 0.25, 0.5, 0.75, 1 = 0, 1, 2, 3, FULL) |
 | `ctl.axis.foBrakeLeft` | float | analog | write | `0` | F/O left toe brake (0 released .. 1 fully pressed) |
 | `ctl.axis.foBrakeRight` | float | analog | write | `0` | F/O right toe brake (0 released .. 1 fully pressed) |
+| `ctl.axis.foBrakes` | float | analog | write | `0` | F/O left and right toe brakes alike from one hardware axis (0 released .. 1 fully pressed); combined with the F/O left / right toe brake axes (the larger wins per pedal) |
 | `ctl.axis.foRudderPedals` | float | analog | write | `0` | F/O rudder pedals (−1 full left .. 0 neutral .. 1 full right) |
 | `ctl.axis.foRudderPedalsTiller` | float | analog | write | `0` | F/O rudder pedals that also steer like the tiller at low speed, for hardware without a tiller (−1 full left .. 0 neutral .. 1 full right) |
 | `ctl.axis.foSidestickPitch` | float | analog | write | `0` | F/O sidestick pitch (−1 full forward / nose down .. 0 neutral .. 1 full aft / nose up) |
@@ -1398,13 +1402,13 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `engine1.fuelFlowKgH` | float | output | read | `0` | Engine 1 fuel flow (kg/h) |
 | `engine1.nacelleTempC` | float | output | read | `0` | Engine 1 nacelle temperature (°C; ESTIMATED first-order model, as on the ENG SD page) |
 | `engine1.oilPressurePsi` | float | output | read | `0` | Engine 1 oil pressure (psi) |
-| `engine1.oilQuantityQt` | float | output | read | `17.015` | Engine 1 oil quantity (qt) |
+| `engine1.oilQuantityQt` | float | output | read | `17.02` | Engine 1 oil quantity (qt) |
 | `engine1.oilTempC` | float | output | read | `0` | Engine 1 oil temperature (°C) |
 | `engine2.egtC` | float | output | read | `15` | Engine 2 EGT (°C) |
 | `engine2.fuelFlowKgH` | float | output | read | `0` | Engine 2 fuel flow (kg/h) |
 | `engine2.nacelleTempC` | float | output | read | `0` | Engine 2 nacelle temperature (°C; ESTIMATED first-order model, as on the ENG SD page) |
 | `engine2.oilPressurePsi` | float | output | read | `0` | Engine 2 oil pressure (psi) |
-| `engine2.oilQuantityQt` | float | output | read | `17.015` | Engine 2 oil quantity (qt) |
+| `engine2.oilQuantityQt` | float | output | read | `17.02` | Engine 2 oil quantity (qt) |
 | `engine2.oilTempC` | float | output | read | `0` | Engine 2 oil temperature (°C) |
 
 ## Equipment
@@ -3048,7 +3052,50 @@ for texts, else what a running Systems reported when the list was made (cold and
 
 | Dataref | Type | Kind | Access | Sample value | Description |
 | --- | --- | --- | --- | --- | --- |
-| `fuel.alerts` | int | light | read | `0` | Alert conditions for the FWC (FuelAlerts bit mask) |
+| `fuel.alert.autoFeedFault` | bool | light | read | `0` | FUEL AUTO FEED FAULT condition: centre above 250 kg and a wing below 5000 kg |
+| `fuel.alert.autoFeedShutFault` | bool | light | read | `0` | FUEL AUTO FEED FAULT (shut-off) condition: a centre pump still running when its AUTO stop is required |
+| `fuel.alert.autoTransferFault` | bool | light | read | `0` | FUEL AUTO TRANSFER FAULT condition (A320neo): centre above 250 kg, a wing below 5000 kg, MODE SEL AUTO |
+| `fuel.alert.ctrLXfrNotClosed` | bool | light | read | `0` | FUEL CTR L XFR FAULT condition (A320neo): valve not fully closed while commanded closed |
+| `fuel.alert.ctrLXfrNotOpen` | bool | light | read | `0` | FUEL CTR L XFR FAULT condition (A320neo): valve not fully open while commanded open |
+| `fuel.alert.ctrRXfrNotClosed` | bool | light | read | `0` | FUEL CTR R XFR FAULT condition (A320neo): valve not fully closed while commanded closed |
+| `fuel.alert.ctrRXfrNotOpen` | bool | light | read | `0` | FUEL CTR R XFR FAULT condition (A320neo): valve not fully open while commanded open |
+| `fuel.alert.ctrTkFeedgMemo` | bool | light | read | `0` | CTR TK FEEDG memo |
+| `fuel.alert.ctrTkPump1LoPr` | bool | light | read | `0` | FUEL CTR TK PUMP 1 LO PR condition |
+| `fuel.alert.ctrTkPump2LoPr` | bool | light | read | `0` | FUEL CTR TK PUMP 2 LO PR condition |
+| `fuel.alert.ctrTkPumpsOff` | bool | light | read | `0` | FUEL CTR TK PUMPS OFF condition: both CTR TK pbs OFF, MODE SEL AUTO, centre not at low level |
+| `fuel.alert.ctrTkXfrOff` | bool | light | read | `0` | FUEL CTR TK XFR OFF condition (A320neo): both CTR TK XFR pbs OFF in AUTO, centre not at low level |
+| `fuel.alert.eng1LpValveOpen` | bool | light | read | `0` | FUEL ENG 1 LP VALVE OPEN condition: LP valve open with ENG MASTER OFF or the FIRE pb out |
+| `fuel.alert.eng2LpValveOpen` | bool | light | read | `0` | FUEL ENG 2 LP VALVE OPEN condition: LP valve open with ENG MASTER OFF or the FIRE pb out |
+| `fuel.alert.engine1Starved` | bool | light | read | `0` | Engine 1 fuel starved: no fuel reaches the engine (flame-out) |
+| `fuel.alert.engine2Starved` | bool | light | read | `0` | Engine 2 fuel starved: no fuel reaches the engine (flame-out) |
+| `fuel.alert.fUsedFobDisagree` | bool | light | read | `0` | FUEL F.USED/FOB DISAGREE condition: initial FOB against FOB + fuel used (leak detection) |
+| `fuel.alert.fqiCh1Fault` | bool | light | read | `0` | FUEL FQI CH 1 FAULT condition: FQI channel 1 failed |
+| `fuel.alert.fqiCh2Fault` | bool | light | read | `0` | FUEL FQI CH 2 FAULT condition: FQI channel 2 failed |
+| `fuel.alert.fuelXFeedMemo` | bool | light | read | `0` | FUEL X FEED memo |
+| `fuel.alert.lInnerTkHiTemp` | bool | light | read | `0` | FUEL L INNER TK HI TEMP condition |
+| `fuel.alert.lInnerTkLoTemp` | bool | light | read | `0` | FUEL L INNER TK LO TEMP condition |
+| `fuel.alert.lOuterTkHiTemp` | bool | light | read | `0` | FUEL L OUTER TK HI TEMP condition |
+| `fuel.alert.lOuterTkLoTemp` | bool | light | read | `0` | FUEL L OUTER TK LO TEMP condition |
+| `fuel.alert.lTkPump1LoPr` | bool | light | read | `0` | FUEL L TK PUMP 1 LO PR condition |
+| `fuel.alert.lTkPump2LoPr` | bool | light | read | `0` | FUEL L TK PUMP 2 LO PR condition |
+| `fuel.alert.lWingTkLoLvl` | bool | light | read | `0` | FUEL L WING TK LO LVL condition |
+| `fuel.alert.lWingTkOverflow` | bool | light | read | `0` | FUEL L WING TK OVERFLOW condition: left surge tank overflow sensor wet |
+| `fuel.alert.lXfrValveClosed` | bool | light | read | `0` | FUEL L XFR VALVE CLOSED condition: both left transfer valves fail to open after inner low level |
+| `fuel.alert.lXfrValveOpen` | bool | light | read | `0` | FUEL L XFR VALVE OPEN condition: a left transfer valve open before the inner cell reaches low level |
+| `fuel.alert.outerTkFuelXfrdMemo` | bool | light | read | `0` | OUTER TK FUEL XFRD memo |
+| `fuel.alert.overflowProtFault` | bool | light | read | `0` | FUEL OVERFLOW PROT FAULT condition: an overflow sensor failed |
+| `fuel.alert.rInnerTkHiTemp` | bool | light | read | `0` | FUEL R INNER TK HI TEMP condition |
+| `fuel.alert.rInnerTkLoTemp` | bool | light | read | `0` | FUEL R INNER TK LO TEMP condition |
+| `fuel.alert.rOuterTkHiTemp` | bool | light | read | `0` | FUEL R OUTER TK HI TEMP condition |
+| `fuel.alert.rOuterTkLoTemp` | bool | light | read | `0` | FUEL R OUTER TK LO TEMP condition |
+| `fuel.alert.rTkPump1LoPr` | bool | light | read | `0` | FUEL R TK PUMP 1 LO PR condition |
+| `fuel.alert.rTkPump2LoPr` | bool | light | read | `0` | FUEL R TK PUMP 2 LO PR condition |
+| `fuel.alert.rWingTkLoLvl` | bool | light | read | `0` | FUEL R WING TK LO LVL condition |
+| `fuel.alert.rWingTkOverflow` | bool | light | read | `0` | FUEL R WING TK OVERFLOW condition: right surge tank overflow sensor wet |
+| `fuel.alert.rXfrValveClosed` | bool | light | read | `0` | FUEL R XFR VALVE CLOSED condition: both right transfer valves fail to open after inner low level |
+| `fuel.alert.rXfrValveOpen` | bool | light | read | `0` | FUEL R XFR VALVE OPEN condition: a right transfer valve open before the inner cell reaches low level |
+| `fuel.alert.refuelgMemo` | bool | light | read | `0` | REFUELG memo |
+| `fuel.alert.xFeedValveFault` | bool | light | read | `0` | FUEL X FEED VALVE FAULT condition: the valve disagrees with its pb |
 | `fuel.ctrXfr.left` | float | light | read | `0` | A320neo center tank L transfer valve (jet pump) position (0 closed .. 1 open; always 0 on the A320ceo) |
 | `fuel.ctrXfr.right` | float | light | read | `0` | A320neo center tank R transfer valve (jet pump) position (0 closed .. 1 open; always 0 on the A320ceo) |
 | `fuel.engine1Fed` | bool | light | read | `1` | Fuel reaches engine 1 (pump pressure or suction feed); 0 = starved |
@@ -3186,8 +3233,11 @@ for texts, else what a running Systems reported when the list was made (cold and
 | --- | --- | --- | --- | --- | --- |
 | `glare.fcu.displayBrightness` | float | output | read | `0` | FCU displays brightness (0 = dark, FCU not displaying .. 1 = full): the knob while the FCU displays |
 | `glare.fcu.displayBrt` | float | analog | write | `0.8` | FCU displays brightness knob (0 = dimmest .. 1 = BRT) |
+| `glare.fcu.hdgDashed` | bool | output | read | `0` | HDG/TRK window dashed (managed lateral; 0 dark; glare.fcu.hdgValue -1 with this 0 = dark; also during ANN LT TEST) |
 | `glare.fcu.metricAlt.on` | bool | output | read | `0` | METRIC ALT selected (the ECAM and PFD altitudes also in meters; the pushbutton has no light) |
+| `glare.fcu.spdDashed` | bool | output | read | `0` | SPD/MACH window dashed (managed speed; the FCU's state: 0 with the window dark, also during ANN LT TEST) |
 | `glare.fcu.trkFpa.on` | bool | output | read | `0` | TRK-FPA selected (HDG-V/S / TRK-FPA pushbutton state, not the legend: no ANN LT TEST) |
+| `glare.fcu.vsDashed` | bool | output | read | `0` | V/S-FPA window dashed (0 dark; also during ANN LT TEST) |
 
 ## Glareshield / FCU 13VU (AFS control panel)
 
@@ -3214,7 +3264,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `glare.fcu.hdgLabel` | bool | light | read | `0` | HDG legend of the AFS display |
 | `glare.fcu.hdgPull` | bool | pushbutton | momentary | `0` | HDG/TRK knob pulled (selected heading / track) (momentary: 1 while held) |
 | `glare.fcu.hdgPush` | bool | pushbutton | momentary | `0` | HDG/TRK knob pushed (NAV) (momentary: 1 while held) |
-| `glare.fcu.hdgValue` | int | encoder | write | `-1` | HDG/TRK value as the window shows it (degrees 0..359, heading or track: glare.fcu.trkFpa.on; a preview while managed; -1 dashed or dark). Writable for external FCU panels: a new value acts as the knob turned to it (while managed: the 45 s preview, a pull selects it), nothing without FCU power; 360 = 0 |
+| `glare.fcu.hdgValue` | int | analog | write | `-1` | HDG/TRK value as the window shows it (an absolute value, not a counter: degrees 0..359, heading or track: glare.fcu.trkFpa.on; a preview while managed; kept through ANN LT TEST; -1 dashed or dark: glare.fcu.hdgDashed tells them apart). Writable for external FCU panels: a new value acts as the knob turned to it (while managed: the 45 s preview, a pull selects it), nothing without FCU power; 360 = 0 |
 | `glare.fcu.hdgVsLabel` | bool | light | read | `0` | HDG V/S legend of the AFS display |
 | `glare.fcu.hdgVsTrkFpa.pressed` | bool | pushbutton | momentary | `0` | HDG-V/S / TRK-FPA pushbutton (momentary: 1 while held) |
 | `glare.fcu.hdgWindow` | string | light | read | `"005"` | HDG/TRK window: "005", "---" (managed), "" dark |
@@ -3248,8 +3298,8 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `efis.syncSides` | bool | service | write | `0` | Sync CPT and F/O EFIS (simulator setting saved in systems.json, for cockpits with one EFIS control panel): both EFIS control panels act as one; switching it on aligns the F/O side on the captain's |
 | `glare.efisCapt.arpt.on` | bool | light | read | `0` | Captain EFIS ARPT ON light |
 | `glare.efisCapt.arpt.pressed` | bool | pushbutton | momentary | `0` | Captain EFIS ARPT pushbutton (momentary: 1 while held) |
-| `glare.efisCapt.baroHpa` | float | encoder | write | `-1` | Captain EFIS baro reference set (hPa, the window's value in hPa whatever the unit; -1 in STD or dark). Writable for external EFIS panels: a new value acts as the BARO knob turned to it (745..1050, in the window's unit and resolution; nothing in STD or without FCU power) |
-| `glare.efisCapt.baroInHg` | float | encoder | write | `-1` | Captain EFIS baro reference set (in Hg, the window's value in in Hg whatever the unit; -1 in STD or dark). Writable as baroHpa (21.99..31.00) |
+| `glare.efisCapt.baroHpa` | float | analog | write | `-1` | Captain EFIS baro reference set (an absolute value, not a counter: hPa, the window's value in hPa whatever the unit; -1 in STD or dark; kept through ANN LT TEST while the window shows "8888"). Writable for external EFIS panels: a new value acts as the BARO knob turned to it (745..1050, in the window's unit and resolution; nothing in STD or without FCU power) |
+| `glare.efisCapt.baroInHg` | float | analog | write | `-1` | Captain EFIS baro reference set (an absolute value: in Hg, the window's value in in Hg whatever the unit; -1 in STD or dark; kept through ANN LT TEST). Writable as baroHpa (21.99..31.00) |
 | `glare.efisCapt.baroKnob` | int | encoder | write | `0` | Captain EFIS BARO knob rotation counter (+1 per clockwise click: 1 hPa or 0.01 in Hg) |
 | `glare.efisCapt.baroPull` | bool | pushbutton | momentary | `0` | Captain EFIS BARO knob pulled (STD) (momentary: 1 while held) |
 | `glare.efisCapt.baroPush` | bool | pushbutton | momentary | `0` | Captain EFIS BARO knob pushed (QNH) (momentary: 1 while held) |
@@ -3263,6 +3313,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `glare.efisCapt.fd.pressed` | bool | pushbutton | momentary | `0` | Captain EFIS FD pushbutton (momentary: 1 while held) |
 | `glare.efisCapt.ls.on` | bool | light | read | `0` | Captain EFIS LS ON light |
 | `glare.efisCapt.ls.pressed` | bool | pushbutton | momentary | `0` | Captain EFIS LS pushbutton (momentary: 1 while held) |
+| `glare.efisCapt.lsSelected` | bool | output | read | `0` | Captain EFIS LS selected (the FCU's state, as the PFD uses it; not the LS light: no ANN LT TEST; 0 when no FCU channel drives that side) |
 | `glare.efisCapt.navaid1` | int | switch | write | `1` | Captain EFIS ADF-VOR 1 selector (0 = ADF, 1 = OFF, 2 = VOR) |
 | `glare.efisCapt.navaid2` | int | switch | write | `1` | Captain EFIS ADF-VOR 2 selector (0 = ADF, 1 = OFF, 2 = VOR) |
 | `glare.efisCapt.ndMode` | int | rotary | write | `2` | Captain EFIS ND mode selector (0 = ROSE ILS, 1 = ROSE VOR, 2 = ROSE NAV, 3 = ARC, 4 = PLAN) |
@@ -3283,8 +3334,8 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `glare.efisCapt.wpt.pressed` | bool | pushbutton | momentary | `0` | Captain EFIS WPT pushbutton (momentary: 1 while held) |
 | `glare.efisFo.arpt.on` | bool | light | read | `0` | First officer EFIS ARPT ON light |
 | `glare.efisFo.arpt.pressed` | bool | pushbutton | momentary | `0` | First officer EFIS ARPT pushbutton (momentary: 1 while held) |
-| `glare.efisFo.baroHpa` | float | encoder | write | `-1` | First officer EFIS baro reference set (hPa, the window's value in hPa whatever the unit; -1 in STD or dark). Writable for external EFIS panels: a new value acts as the BARO knob turned to it (745..1050, in the window's unit and resolution; nothing in STD or without FCU power) |
-| `glare.efisFo.baroInHg` | float | encoder | write | `-1` | First officer EFIS baro reference set (in Hg, the window's value in in Hg whatever the unit; -1 in STD or dark). Writable as baroHpa (21.99..31.00) |
+| `glare.efisFo.baroHpa` | float | analog | write | `-1` | First officer EFIS baro reference set (an absolute value, not a counter: hPa, the window's value in hPa whatever the unit; -1 in STD or dark; kept through ANN LT TEST while the window shows "8888"). Writable for external EFIS panels: a new value acts as the BARO knob turned to it (745..1050, in the window's unit and resolution; nothing in STD or without FCU power) |
+| `glare.efisFo.baroInHg` | float | analog | write | `-1` | First officer EFIS baro reference set (an absolute value: in Hg, the window's value in in Hg whatever the unit; -1 in STD or dark; kept through ANN LT TEST). Writable as baroHpa (21.99..31.00) |
 | `glare.efisFo.baroKnob` | int | encoder | write | `0` | First officer EFIS BARO knob rotation counter (+1 per clockwise click: 1 hPa or 0.01 in Hg) |
 | `glare.efisFo.baroPull` | bool | pushbutton | momentary | `0` | First officer EFIS BARO knob pulled (STD) (momentary: 1 while held) |
 | `glare.efisFo.baroPush` | bool | pushbutton | momentary | `0` | First officer EFIS BARO knob pushed (QNH) (momentary: 1 while held) |
@@ -3298,6 +3349,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `glare.efisFo.fd.pressed` | bool | pushbutton | momentary | `0` | First officer EFIS FD pushbutton (momentary: 1 while held) |
 | `glare.efisFo.ls.on` | bool | light | read | `0` | First officer EFIS LS ON light |
 | `glare.efisFo.ls.pressed` | bool | pushbutton | momentary | `0` | First officer EFIS LS pushbutton (momentary: 1 while held) |
+| `glare.efisFo.lsSelected` | bool | output | read | `0` | First officer EFIS LS selected (the FCU's state, as the PFD uses it; not the LS light: no ANN LT TEST; 0 when no FCU channel drives that side) |
 | `glare.efisFo.navaid1` | int | switch | write | `1` | First officer EFIS ADF-VOR 1 selector (0 = ADF, 1 = OFF, 2 = VOR) |
 | `glare.efisFo.navaid2` | int | switch | write | `1` | First officer EFIS ADF-VOR 2 selector (0 = ADF, 1 = OFF, 2 = VOR) |
 | `glare.efisFo.ndMode` | int | rotary | write | `2` | First officer EFIS ND mode selector (0 = ROSE ILS, 1 = ROSE VOR, 2 = ROSE NAV, 3 = ARC, 4 = PLAN) |
@@ -3338,10 +3390,10 @@ for texts, else what a running Systems reported when the list was made (cold and
 | --- | --- | --- | --- | --- | --- |
 | `gpws.alert` | bool | output | read | `0` | A GPWS aural alert is active |
 | `gpws.obstacleAlert` | bool | output | read | `0` | The predictive alert (gpws.tad) is an obstacle's: OBSTACLE AHEAD (PULL UP), OBST AHEAD on the NDs |
-| `gpws.obstacleDatabase` | string | output | read | `"READY (/home/maduranma/Projects/nvan/a320-professional/a320-professional/src/Systems/bin/Debug/net10.0/obstacles)"` | Obstacle database (OpenStreetMap, ODbL): folder and state (READY, MISSING: none installed, no obstacle function; OFF: option off) |
+| `gpws.obstacleDatabase` | string | output | read | `"READY (<folder>)"` | Obstacle database (OpenStreetMap, ODbL): folder and state (READY, MISSING: none installed, no obstacle function; OFF: option off) |
 | `gpws.obstacles` | int | output | read | `1102701` | Obstacles in the loaded obstacle database |
 | `gpws.tad` | int | output | read | `0` | Predictive terrain alert: 0 none, 1 caution (TERRAIN AHEAD), 2 warning (PULL UP) |
-| `gpws.terrainDatabase` | string | output | read | `"READY (/home/maduranma/Projects/nvan/a320-professional/a320-professional/src/Systems/bin/Debug/net10.0/terrain)"` | Terrain database: folder and state (READY, MISSING: no terrain data installed → TERR FAULT) |
+| `gpws.terrainDatabase` | string | output | read | `"READY (<folder>)"` | Terrain database: folder and state (READY, MISSING: no terrain data installed → TERR FAULT) |
 | `gpws.terrainTiles` | int | output | read | `0` | Terrain database tiles (1°) loaded around the aircraft |
 
 ## GPWS / RAAS
@@ -3397,7 +3449,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `ground.refuelPanel.open` | bool | light | read | `0` | OPEN light (amber): defuel / transfer valve open |
 | `ground.refuelPanel.powered` | bool | output | read | `0` | Panel energized (door open and the FQI computing): displays and lights alive |
 | `ground.refuelPanel.preselectedDisplayKg` | float | output | read | `-1` | PRESELECTED display (kg; display x 1000; -1 = blank) |
-| `ground.refuelPanel.preselectedKg` | float | encoder | write | `0` | Preselected total fuel (kg, 0 to 18968); also moved by the INC / DEC switch |
+| `ground.refuelPanel.preselectedKg` | float | analog | write | `0` | Preselected total fuel (an absolute value, not a counter: kg, 0 to 18968); also moved by the INC / DEC switch |
 | `ground.refuelPanel.preselectorDec` | bool | pushbutton | momentary | `0` | Preselector switch pressed on DEC (momentary: -100 kg, repeating while held) |
 | `ground.refuelPanel.preselectorInc` | bool | pushbutton | momentary | `0` | Preselector switch pressed on INC (momentary: +100 kg, repeating while held) |
 | `ground.refuelPanel.qty.centerKg` | float | output | read | `-1` | FUEL QTY indicator CENTER (kg, FQI; display x 1000; -1 = blank) |
@@ -3525,16 +3577,16 @@ for texts, else what a running Systems reported when the list was made (cold and
 | Dataref | Type | Kind | Access | Sample value | Description |
 | --- | --- | --- | --- | --- | --- |
 | `hyd.blue.pressurePsi` | float | output | read | `0` | Blue hydraulic system pressure (psi) |
-| `hyd.blue.reservoirL` | float | output | read | `6.5` | Blue reservoir fluid quantity (litres; normal 6.5, low level 2.4) |
+| `hyd.blue.reservoirL` | float | output | read | `6.5` | Blue reservoir fluid quantity (litres; normal 6.5, low level 2.4; the HYD SD reservoir indicator: scale top = the normal level, pointer at reservoirL / normal (stops at 1.1), LOW LEVEL mark at low / normal, amber below the low level) |
 | `hyd.blueElecPump.lowPressure` | bool | output | read | `1` | Blue electric pump pressure switch LO (HYD SD page LO; ≤ 1450 psi, reset ≥ 1750 psi) |
 | `hyd.eng1Pump.lowPressure` | bool | output | read | `1` | ENG 1 (green) pump pressure switch LO (HYD SD page LO; ≤ 1750 psi, reset ≥ 2200 psi) |
 | `hyd.eng2Pump.lowPressure` | bool | output | read | `1` | ENG 2 (yellow) pump pressure switch LO (HYD SD page LO; ≤ 1750 psi, reset ≥ 2200 psi) |
 | `hyd.green.pressurePsi` | float | output | read | `0` | Green hydraulic system pressure (psi) |
-| `hyd.green.reservoirL` | float | output | read | `14.5` | Green reservoir fluid quantity (litres; normal 14.5, low level 3.5) |
+| `hyd.green.reservoirL` | float | output | read | `14.5` | Green reservoir fluid quantity (litres; normal 14.5, low level 3.5; the HYD SD reservoir indicator: scale top = the normal level, pointer at reservoirL / normal (stops at 1.1), LOW LEVEL mark at low / normal, amber below the low level) |
 | `hyd.rat.turbineAngleDeg` | float | output | read | `0` | RAT turbine angle (degrees 0..360, turning with its speed; for an exterior model) |
 | `hyd.rat.turbineRpm` | float | output | read | `0` | RAT turbine speed (rpm; 0 stowed or without airflow; ESTIMATED governed 6000 rpm from 140 kt) |
 | `hyd.yellow.pressurePsi` | float | output | read | `0` | Yellow hydraulic system pressure (psi) |
-| `hyd.yellow.reservoirL` | float | output | read | `12.5` | Yellow reservoir fluid quantity (litres; normal 12.5, low level 3.5) |
+| `hyd.yellow.reservoirL` | float | output | read | `12.5` | Yellow reservoir fluid quantity (litres; normal 12.5, low level 3.5; the HYD SD reservoir indicator: scale top = the normal level, pointer at reservoirL / normal (stops at 1.1), LOW LEVEL mark at low / normal, amber below the low level) |
 | `hyd.yellowElecPump.lowPressure` | bool | output | read | `1` | Yellow electric pump pressure switch LO (≤ 1450 psi, reset ≥ 1750 psi; the SD shows no LO for it) |
 
 ## Instructor
@@ -5704,6 +5756,8 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `elec.bus.hotBus2.volts` | float | output | read | `26.3` | HOT BUS 2 voltage (V; 0 unpowered): its source's (AC 116 V from a generator, the GPU's, 115 V on the static inverter; DC 28.8 V from a TR, the battery voltage on the batteries) |
 | `fg.ap.anyEngaged` | bool | output | read | `0` | An autopilot (AP 1 or AP 2) engaged |
 | `fg.ap.noneEngaged` | bool | output | read | `1` | No autopilot engaged (inverse of fg.ap.anyEngaged) |
+| `fg.ap1.engaged` | bool | output | read | `0` | AP 1 engaged (the FG's state, not the FCU AP 1 light: no ANN LT TEST, no lamp supply) |
+| `fg.ap2.engaged` | bool | output | read | `0` | AP 2 engaged (the FG's state, not the FCU AP 2 light) |
 | `mip.clock.powered` | bool | output | read | `1` | Cockpit clock powered (its displays lit) |
 | `mip.isis.powered` | bool | output | read | `0` | ISIS powered (its screen on) |
 
@@ -5736,6 +5790,264 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `license.demoRemainingS` | int | output | read | `1200` | Demo: seconds left in this run (0 when licensed or ended) |
 | `license.restart` | bool | pushbutton | momentary | `0` | Restart Systems (cold and dark) once the demo period has ended; ignored otherwise |
 | `license.state` | int | output | read | `1` | Product mode decided by Systems: 0 = licensed, 1 = demo (20 minutes per run, DEMO on the screens), 2 = demo period ended (simulation stopped) |
+
+## State (faults)
+
+| Dataref | Type | Kind | Access | Sample value | Description |
+| --- | --- | --- | --- | --- | --- |
+| `adirs.staticCaptL.fault` | bool | output | read | `0` | Captain left static probe (ADR 1) fault (NAV L CAPT STATIC FAULT condition) |
+| `adirs.staticCaptR.fault` | bool | output | read | `0` | Captain right static probe (ADR 1) fault (NAV R CAPT STATIC FAULT condition) |
+| `adirs.staticFoL.fault` | bool | output | read | `0` | F/O left static probe (ADR 2) fault (NAV L F/O STATIC FAULT condition) |
+| `adirs.staticFoR.fault` | bool | output | read | `0` | F/O right static probe (ADR 2) fault (NAV R F/O STATIC FAULT condition) |
+| `aircond.acsc1.operative` | bool | output | read | `0` | ACSC 1 (pack 1 controller) healthy; 0: AIR PACK 1 FAULT condition from the controller |
+| `aircond.acsc2.operative` | bool | output | read | `0` | ACSC 2 (pack 2 controller) healthy; 0: AIR PACK 2 FAULT condition from the controller |
+| `aircond.cargoAftHeat.fault` | bool | output | read | `0` | Aft cargo heating fault (COND AFT CRG HEAT FAULT condition) |
+| `aircond.cargoFwdHeat.fault` | bool | output | read | `0` | Forward cargo heating fault (COND FWD CRG HEAT FAULT condition) |
+| `aircond.lavGalleyFan.fault` | bool | output | read | `0` | Lavatory and galley extraction fan fault (COND LAV + GALLEY FAN FAULT condition) |
+| `aircond.trimAir.fault` | bool | output | read | `0` | Trim air system fault (COND TRIM AIR SYS FAULT condition) |
+| `antiIce.captAoa.heatFault` | bool | output | read | `0` | Captain AOA probe heat fault (ANTI ICE CAPT AOA condition) |
+| `antiIce.captPitot.heatFault` | bool | output | read | `0` | Captain pitot heat fault (ANTI ICE CAPT PITOT condition) |
+| `antiIce.captStaticL.heatFault` | bool | output | read | `0` | Captain left static probe heat fault (ANTI ICE CAPT L STAT condition) |
+| `antiIce.captStaticR.heatFault` | bool | output | read | `0` | Captain right static probe heat fault (ANTI ICE CAPT R STAT condition) |
+| `antiIce.captTat.heatFault` | bool | output | read | `0` | Captain TAT probe heat fault (ANTI ICE CAPT TAT condition) |
+| `antiIce.foAoa.heatFault` | bool | output | read | `0` | F/O AOA probe heat fault (ANTI ICE F/O AOA condition) |
+| `antiIce.foPitot.heatFault` | bool | output | read | `0` | F/O pitot heat fault (ANTI ICE F/O PITOT condition) |
+| `antiIce.foStaticL.heatFault` | bool | output | read | `0` | F/O left static probe heat fault (ANTI ICE F/O L STAT condition) |
+| `antiIce.foStaticR.heatFault` | bool | output | read | `0` | F/O right static probe heat fault (ANTI ICE F/O R STAT condition) |
+| `antiIce.foTat.heatFault` | bool | output | read | `0` | F/O TAT probe heat fault (ANTI ICE F/O TAT condition) |
+| `antiIce.lWindow.heatFault` | bool | output | read | `0` | Left side window heat fault (ANTI ICE L WINDOW condition) |
+| `antiIce.lWindshield.heatFault` | bool | output | read | `0` | Left windshield heat fault (ANTI ICE L WINDSHIELD condition) |
+| `antiIce.phc1.fault` | bool | output | read | `0` | Probe heat computer 1 failed (ANTI ICE CAPT PROBES condition) |
+| `antiIce.phc2.fault` | bool | output | read | `0` | Probe heat computer 2 failed (ANTI ICE F/O PROBES condition) |
+| `antiIce.phc3.fault` | bool | output | read | `0` | Probe heat computer 3 failed (ANTI ICE STBY PROBES condition) |
+| `antiIce.rWindow.heatFault` | bool | output | read | `0` | Right side window heat fault (ANTI ICE R WINDOW condition) |
+| `antiIce.rWindshield.heatFault` | bool | output | read | `0` | Right windshield heat fault (ANTI ICE R WINDSHIELD condition) |
+| `antiIce.stbyAoa.heatFault` | bool | output | read | `0` | Standby AOA probe heat fault (ANTI ICE STBY AOA condition) |
+| `antiIce.stbyPitot.heatFault` | bool | output | read | `0` | Standby pitot heat fault (ANTI ICE STBY PITOT condition) |
+| `antiIce.stbyStaticL.heatFault` | bool | output | read | `0` | Standby left static probe heat fault (ANTI ICE STBY L STAT condition) |
+| `antiIce.stbyStaticR.heatFault` | bool | output | read | `0` | Standby right static probe heat fault (ANTI ICE STBY R STAT condition) |
+| `atc.xpdr1.fault` | bool | output | read | `0` | Transponder 1 failed (ATC/XPDR 1 FAULT condition) |
+| `atc.xpdr2.fault` | bool | output | read | `0` | Transponder 2 failed (ATC/XPDR 2 FAULT condition) |
+| `bleed.apu.leak` | bool | output | read | `0` | APU bleed leak detected (AIR APU BLEED LEAK condition) |
+| `bleed.apu.leakLoopInop` | bool | output | read | `0` | APU leak detection loop inoperative (AIR APU LEAK DET FAULT condition) |
+| `bleed.bmc1.fault` | bool | output | read | `1` | BMC 1 not working (AIR BLEED MONIT SYS 1 FAULT condition) |
+| `bleed.bmc2.fault` | bool | output | read | `1` | BMC 2 not working (AIR BLEED MONIT SYS 2 FAULT condition) |
+| `bleed.eng1.leakLoopInop` | bool | output | read | `0` | ENG 1 pylon leak detection loop inoperative (AIR ENG 1 LEAK DET FAULT condition) |
+| `bleed.eng1.pylonLeak` | bool | output | read | `0` | ENG 1 pylon bleed leak detected (AIR ENG 1 BLEED LEAK condition) |
+| `bleed.eng2.leakLoopInop` | bool | output | read | `0` | ENG 2 pylon leak detection loop inoperative (AIR ENG 2 LEAK DET FAULT condition) |
+| `bleed.eng2.pylonLeak` | bool | output | read | `0` | ENG 2 pylon bleed leak detected (AIR ENG 2 BLEED LEAK condition) |
+| `bleed.wingL.leak` | bool | output | read | `0` | Left wing bleed leak detected (AIR L WING LEAK condition) |
+| `bleed.wingL.leakLoopInop` | bool | output | read | `0` | Left wing leak detection: both loops inoperative (AIR L WING LEAK DET FAULT condition) |
+| `bleed.wingR.leak` | bool | output | read | `0` | Right wing bleed leak detected (AIR R WING LEAK condition) |
+| `bleed.wingR.leakLoopInop` | bool | output | read | `0` | Right wing leak detection: both loops inoperative (AIR R WING LEAK DET FAULT condition) |
+| `brakes.altn.lost` | bool | output | read | `0` | Alternate braking lost (ALTN L + R BRK RLSD signal, BRAKES ALTN BRK FAULT) |
+| `brakes.bscu.ch1.fault` | bool | output | read | `0` | BSCU channel 1 fault (BRAKES SYS 1 FAULT condition) |
+| `brakes.bscu.ch2.fault` | bool | output | read | `0` | BSCU channel 2 fault (BRAKES SYS 2 FAULT condition) |
+| `brakes.normal.lost` | bool | output | read | `0` | Normal braking lost (BSCU NORM BRK FAULT signal, BRAKES NORM BRK FAULT) |
+| `brakes.selectorValve.fault` | bool | output | read | `0` | Normal brake / NWS selector valve fault (WHEEL HYD SEL FAULT condition) |
+| `elec.apuGen.fault` | bool | output | read | `0` | APU GEN fault (ELEC APU GEN FAULT condition) |
+| `elec.bat1.fault` | bool | output | read | `0` | BAT 1 fault (ELEC BAT 1 FAULT condition; the BAT 1 FAULT light without its ANN LT TEST) |
+| `elec.bat2.fault` | bool | output | read | `0` | BAT 2 fault (ELEC BAT 2 FAULT condition) |
+| `elec.bcl1.fault` | bool | output | read | `0` | BCL 1 fault (ELEC BCL 1 FAULT condition) |
+| `elec.bcl2.fault` | bool | output | read | `0` | BCL 2 fault (ELEC BCL 2 FAULT condition) |
+| `elec.gen1.fault` | bool | output | read | `0` | GEN 1 fault (ELEC GEN 1 FAULT condition; the GEN 1 FAULT light without its ANN LT TEST) |
+| `elec.gen2.fault` | bool | output | read | `0` | GEN 2 fault (ELEC GEN 2 FAULT condition) |
+| `elec.idg1.oilLowPressure` | bool | output | read | `0` | IDG 1 oil low pressure (ELEC IDG 1 OIL LO PR condition) |
+| `elec.idg1.oilOverheat` | bool | output | read | `0` | IDG 1 oil overheat (ELEC IDG 1 OIL OVHT condition) |
+| `elec.idg2.oilLowPressure` | bool | output | read | `0` | IDG 2 oil low pressure (ELEC IDG 2 OIL LO PR condition) |
+| `elec.idg2.oilOverheat` | bool | output | read | `0` | IDG 2 oil overheat (ELEC IDG 2 OIL OVHT condition) |
+| `elec.statInv.fault` | bool | output | read | `0` | Static inverter fault (ELEC STATIC INV FAULT condition) |
+| `engine.evmu.fault` | bool | output | read | `0` | Engine vibration monitoring unit (EVMU) failed (ENG VIB SYS FAULT condition) |
+| `engine1.bleedStatusFault` | bool | output | read | `0` | Engine 1 bleed status not received by the FADEC (ENG BLEED STATUS FAULT condition) |
+| `engine1.compressorVaneFault` | bool | output | read | `0` | Engine 1 compressor vane (VBV / VSV) fault (ENG COMPRESSOR VANE condition) |
+| `engine1.ctlValveFault` | bool | output | read | `0` | Engine 1 control valve fault (CFM: BSV / HPTC / RACC; ENG CTL VALVE FAULT condition) |
+| `engine1.eiu.fault` | bool | output | read | `0` | Engine 1 EIU fault (ENG EIU FAULT condition) |
+| `engine1.fadec.alternatorFault` | bool | output | read | `0` | Engine 1 FADEC alternator lost with the engine running (ENG FADEC ALTERNATOR condition) |
+| `engine1.fadec.hiTemp` | bool | output | read | `0` | Engine 1 FADEC (ECU / EEC) high temperature (ENG FADEC HI TEMP condition) |
+| `engine1.fadec.supplyFault` | bool | output | read | `0` | Engine 1 FADEC aircraft supply lost with the engine running (IAE ENG FADEC FAULT part) |
+| `engine1.fadecA.fault` | bool | output | read | `0` | Engine 1 FADEC channel A fault (ENG FADEC A FAULT condition) |
+| `engine1.fadecB.fault` | bool | output | read | `0` | Engine 1 FADEC channel B fault (ENG FADEC B FAULT condition) |
+| `engine1.fuelCtlFault` | bool | output | read | `0` | Engine 1 fuel metering valve fault (ENG FUEL CTL FAULT condition) |
+| `engine1.fuelFilterClog` | bool | output | read | `0` | Engine 1 fuel filter clogged switch (ENG FUEL FILTER CLOG condition) |
+| `engine1.fuelReturnValveFault` | bool | output | read | `0` | Engine 1 fuel return valve fault (CFM: ENG FUEL RETURN VALVE condition) |
+| `engine1.hpFuelValve.notOpen` | bool | output | read | `0` | Engine 1 HP fuel valve commanded open but closed, engine below idle (ENG HP FUEL VALVE condition) |
+| `engine1.ignA.fault` | bool | output | read | `0` | Engine 1 igniter A fault (ENG IGN A FAULT condition) |
+| `engine1.ignB.fault` | bool | output | read | `0` | Engine 1 igniter B fault (ENG IGN B FAULT condition) |
+| `engine1.oilFilterClog` | bool | output | read | `0` | Engine 1 oil filter clogged switch (ENG OIL FILTER CLOG condition) |
+| `engine1.oilLowPressure` | bool | output | read | `0` | Engine 1 oil low pressure switch (CFM 13 psi, IAE 60 psi) with the engine running (ENG OIL LO PR condition) |
+| `engine1.ovspdProtFault` | bool | output | read | `0` | Engine 1 N2 overspeed protection lost (ENG OVSPD PROT FAULT condition) |
+| `engine1.probesFault` | bool | output | read | `0` | Engine 1 probes (CFM: T12 / P0 / PT2) lost on both channels (ENG PROBES FAULT condition) |
+| `engine1.reverser.fault` | bool | output | read | `0` | Engine 1 thrust reverser not following the FADEC order (ENG REVERSER FAULT condition) |
+| `engine1.reverser.isolValveFault` | bool | output | read | `0` | Engine 1 thrust reverser isolation valve open while not commanded (ENG REV ISOL FAULT condition) |
+| `engine1.reverser.switchFault` | bool | output | read | `0` | Engine 1 thrust reverser position switch failed (ENG REV SWITCH FAULT condition) |
+| `engine1.reverser.unlocked` | bool | output | read | `0` | Engine 1 thrust reverser: a door / sleeve not stowed and locked (the E/WD amber REV; deployment included) |
+| `engine1.reverser.unlockedFault` | bool | output | read | `0` | Engine 1 thrust reverser unlocked without a deploy order or in flight (ENG REVERSE UNLOCKED condition) |
+| `engine1.sensorFault` | bool | output | read | `0` | Engine 1 sensor (PS3 / T25 / T3 / N1 / N2) lost on both channels (ENG SENSOR FAULT condition) |
+| `engine1.startValve.notClosed` | bool | output | read | `0` | Engine 1 start valve stuck open while commanded closed (ENG START VALVE FAULT condition) |
+| `engine1.startValve.notOpen` | bool | output | read | `0` | Engine 1 start valve stuck closed while commanded open (ENG START VALVE FAULT condition) |
+| `engine1.tla.disagree` | bool | output | read | `0` | Engine 1 both thrust lever resolvers valid but not in agreement (ENG THR LEVER DISAGREE condition) |
+| `engine1.tla.fault` | bool | output | read | `0` | Engine 1 both thrust lever resolvers failed (ENG THR LEVER FAULT condition) |
+| `engine1.tla.resolverFault` | bool | output | read | `0` | Engine 1 one thrust lever resolver failed (ENG ONE TLA FAULT condition) |
+| `engine2.bleedStatusFault` | bool | output | read | `0` | Engine 2 bleed status not received by the FADEC (ENG BLEED STATUS FAULT condition) |
+| `engine2.compressorVaneFault` | bool | output | read | `0` | Engine 2 compressor vane (VBV / VSV) fault (ENG COMPRESSOR VANE condition) |
+| `engine2.ctlValveFault` | bool | output | read | `0` | Engine 2 control valve fault (CFM: BSV / HPTC / RACC; ENG CTL VALVE FAULT condition) |
+| `engine2.eiu.fault` | bool | output | read | `0` | Engine 2 EIU fault (ENG EIU FAULT condition) |
+| `engine2.fadec.alternatorFault` | bool | output | read | `0` | Engine 2 FADEC alternator lost with the engine running (ENG FADEC ALTERNATOR condition) |
+| `engine2.fadec.hiTemp` | bool | output | read | `0` | Engine 2 FADEC (ECU / EEC) high temperature (ENG FADEC HI TEMP condition) |
+| `engine2.fadec.supplyFault` | bool | output | read | `0` | Engine 2 FADEC aircraft supply lost with the engine running (IAE ENG FADEC FAULT part) |
+| `engine2.fadecA.fault` | bool | output | read | `0` | Engine 2 FADEC channel A fault (ENG FADEC A FAULT condition) |
+| `engine2.fadecB.fault` | bool | output | read | `0` | Engine 2 FADEC channel B fault (ENG FADEC B FAULT condition) |
+| `engine2.fuelCtlFault` | bool | output | read | `0` | Engine 2 fuel metering valve fault (ENG FUEL CTL FAULT condition) |
+| `engine2.fuelFilterClog` | bool | output | read | `0` | Engine 2 fuel filter clogged switch (ENG FUEL FILTER CLOG condition) |
+| `engine2.fuelReturnValveFault` | bool | output | read | `0` | Engine 2 fuel return valve fault (CFM: ENG FUEL RETURN VALVE condition) |
+| `engine2.hpFuelValve.notOpen` | bool | output | read | `0` | Engine 2 HP fuel valve commanded open but closed, engine below idle (ENG HP FUEL VALVE condition) |
+| `engine2.ignA.fault` | bool | output | read | `0` | Engine 2 igniter A fault (ENG IGN A FAULT condition) |
+| `engine2.ignB.fault` | bool | output | read | `0` | Engine 2 igniter B fault (ENG IGN B FAULT condition) |
+| `engine2.oilFilterClog` | bool | output | read | `0` | Engine 2 oil filter clogged switch (ENG OIL FILTER CLOG condition) |
+| `engine2.oilLowPressure` | bool | output | read | `0` | Engine 2 oil low pressure switch (CFM 13 psi, IAE 60 psi) with the engine running (ENG OIL LO PR condition) |
+| `engine2.ovspdProtFault` | bool | output | read | `0` | Engine 2 N2 overspeed protection lost (ENG OVSPD PROT FAULT condition) |
+| `engine2.probesFault` | bool | output | read | `0` | Engine 2 probes (CFM: T12 / P0 / PT2) lost on both channels (ENG PROBES FAULT condition) |
+| `engine2.reverser.fault` | bool | output | read | `0` | Engine 2 thrust reverser not following the FADEC order (ENG REVERSER FAULT condition) |
+| `engine2.reverser.isolValveFault` | bool | output | read | `0` | Engine 2 thrust reverser isolation valve open while not commanded (ENG REV ISOL FAULT condition) |
+| `engine2.reverser.switchFault` | bool | output | read | `0` | Engine 2 thrust reverser position switch failed (ENG REV SWITCH FAULT condition) |
+| `engine2.reverser.unlocked` | bool | output | read | `0` | Engine 2 thrust reverser: a door / sleeve not stowed and locked (the E/WD amber REV; deployment included) |
+| `engine2.reverser.unlockedFault` | bool | output | read | `0` | Engine 2 thrust reverser unlocked without a deploy order or in flight (ENG REVERSE UNLOCKED condition) |
+| `engine2.sensorFault` | bool | output | read | `0` | Engine 2 sensor (PS3 / T25 / T3 / N1 / N2) lost on both channels (ENG SENSOR FAULT condition) |
+| `engine2.startValve.notClosed` | bool | output | read | `0` | Engine 2 start valve stuck open while commanded closed (ENG START VALVE FAULT condition) |
+| `engine2.startValve.notOpen` | bool | output | read | `0` | Engine 2 start valve stuck closed while commanded open (ENG START VALVE FAULT condition) |
+| `engine2.tla.disagree` | bool | output | read | `0` | Engine 2 both thrust lever resolvers valid but not in agreement (ENG THR LEVER DISAGREE condition) |
+| `engine2.tla.fault` | bool | output | read | `0` | Engine 2 both thrust lever resolvers failed (ENG THR LEVER FAULT condition) |
+| `engine2.tla.resolverFault` | bool | output | read | `0` | Engine 2 one thrust lever resolver failed (ENG ONE TLA FAULT condition) |
+| `fac.fac1.fault` | bool | output | read | `0` | FAC 1 fault (failed with the pb ON: its FAULT light without ANN LT TEST) |
+| `fac.fac2.fault` | bool | output | read | `0` | FAC 2 fault (failed with the pb ON) |
+| `fctl.aileron.servoFault` | bool | output | read | `0` | An aileron servo fault (F/CTL AIL SERVO FAULT condition; one aggregate for the four servos) |
+| `fctl.aileronLeft.fault` | bool | output | read | `0` | Left aileron fault (F/CTL L AIL FAULT condition) |
+| `fctl.aileronRight.fault` | bool | output | read | `0` | Right aileron fault (F/CTL R AIL FAULT condition) |
+| `fctl.elac1.fault` | bool | output | read | `0` | ELAC 1 fault as the computer reports it (its FAULT light without ANN LT TEST: failed, or in its power-up test, with the pb ON) |
+| `fctl.elac1.pitchFault` | bool | output | read | `0` | ELAC 1 pitch fault (F/CTL ELAC 1 PITCH FAULT condition) |
+| `fctl.elac2.fault` | bool | output | read | `0` | ELAC 2 fault as the computer reports it (failed, or in its power-up test, with the pb ON) |
+| `fctl.elac2.pitchFault` | bool | output | read | `0` | ELAC 2 pitch fault (F/CTL ELAC 2 PITCH FAULT condition) |
+| `fctl.elevator.servoFault` | bool | output | read | `0` | An elevator servo fault (F/CTL ELEV SERVO FAULT condition; one aggregate for the four servos) |
+| `fctl.elevatorLeft.fault` | bool | output | read | `0` | Left elevator fault (F/CTL L ELEV FAULT condition) |
+| `fctl.elevatorRight.fault` | bool | output | read | `0` | Right elevator fault (F/CTL R ELEV FAULT condition) |
+| `fctl.fcdc1.fault` | bool | output | read | `0` | FCDC 1 fault (F/CTL FCDC 1 FAULT condition) |
+| `fctl.fcdc2.fault` | bool | output | read | `0` | FCDC 2 fault (F/CTL FCDC 2 FAULT condition) |
+| `fctl.flaps.attachSensorFault` | bool | output | read | `0` | Flap attach sensor (F/CTL FLAP ATTACH SENSOR condition) |
+| `fctl.flaps.fault` | bool | output | read | `1` | Flaps fault (F/CTL FLAPS FAULT condition) |
+| `fctl.flaps.locked` | bool | output | read | `0` | Flaps locked: wing tip brakes engaged (F/CTL FLAPS LOCKED condition) |
+| `fctl.flaps.tipBrakeFault` | bool | output | read | `0` | Flap wing tip brake fault (F/CTL FLAP TIP BRK FAULT condition) |
+| `fctl.groundSpoilers.fault` | bool | output | read | `0` | Ground spoiler function fault (F/CTL GND SPLR FAULT condition) |
+| `fctl.groundSpoilers12.fault` | bool | output | read | `0` | Ground spoilers 1+2 lost (the ground spoiler function of SEC 3) |
+| `fctl.groundSpoilers34.fault` | bool | output | read | `0` | Ground spoilers 3+4 lost (the ground spoiler function of SEC 1) |
+| `fctl.groundSpoilers5.fault` | bool | output | read | `0` | Ground spoiler 5 lost (the ground spoiler function of SEC 2) |
+| `fctl.sec1.fault` | bool | output | read | `0` | SEC 1 fault as the computer reports it (failed, or in its power-up test, with the pb ON) |
+| `fctl.sec2.fault` | bool | output | read | `0` | SEC 2 fault as the computer reports it (failed, or in its power-up test, with the pb ON) |
+| `fctl.sec3.fault` | bool | output | read | `0` | SEC 3 fault as the computer reports it (failed, or in its power-up test, with the pb ON) |
+| `fctl.sfcc1.flapFault` | bool | output | read | `1` | SFCC 1 flap channel fault (F/CTL FLAP SYS 1 FAULT condition) |
+| `fctl.sfcc1.slatFault` | bool | output | read | `1` | SFCC 1 slat channel fault (F/CTL SLAT SYS 1 FAULT condition) |
+| `fctl.sfcc2.flapFault` | bool | output | read | `1` | SFCC 2 flap channel fault (F/CTL FLAP SYS 2 FAULT condition) |
+| `fctl.sfcc2.slatFault` | bool | output | read | `1` | SFCC 2 slat channel fault (F/CTL SLAT SYS 2 FAULT condition) |
+| `fctl.sidestickCapt.fault` | bool | output | read | `0` | Captain (left) sidestick fault (F/CTL L SIDESTICK FAULT condition) |
+| `fctl.sidestickFo.fault` | bool | output | read | `0` | F/O (right) sidestick fault (F/CTL R SIDESTICK FAULT condition) |
+| `fctl.sidestickPriority.fault` | bool | output | read | `0` | Sidestick priority fault (F/CTL SIDESTICK PRIORITY condition) |
+| `fctl.slats.fault` | bool | output | read | `1` | Slats fault (F/CTL SLATS FAULT condition) |
+| `fctl.slats.locked` | bool | output | read | `0` | Slats locked: wing tip brakes engaged (F/CTL SLATS LOCKED condition) |
+| `fctl.slats.tipBrakeFault` | bool | output | read | `0` | Slat wing tip brake fault (F/CTL SLAT TIP BRK FAULT condition) |
+| `fctl.speedBrake2.fault` | bool | output | read | `0` | Speed brake 2 lever transducer fault (F/CTL SPD BRK 2 FAULT condition: to SEC 3) |
+| `fctl.speedBrake34.fault` | bool | output | read | `0` | Speed brakes 3+4 lever transducer fault (F/CTL SPD BRK 3+4 FAULT condition: to SEC 1) |
+| `fctl.speedBrakes.fault` | bool | output | read | `0` | Speed brake fault (F/CTL SPD BRK FAULT condition) |
+| `fctl.spoilers.fault` | bool | output | read | `0` | A spoiler fault (F/CTL SPLR FAULT condition; one aggregate for the ten spoilers) |
+| `fctl.ths.electricalControlLost` | bool | output | read | `0` | THS electrical control lost (F/CTL STABILIZER JAM condition) |
+| `fcu.channel1.fault` | bool | output | read | `1` | FCU channel 1 not healthy (failed or unpowered: AUTO FLT FCU 1 FAULT condition) |
+| `fcu.channel2.fault` | bool | output | read | `1` | FCU channel 2 not healthy (failed or unpowered: AUTO FLT FCU 2 FAULT condition) |
+| `fire.apu.bottleLowPressure` | bool | output | read | `0` | APU bottle pressure switch low |
+| `fire.apu.detFault` | bool | output | read | `0` | APU fire detection lost (APU FIRE DET FAULT condition) |
+| `fire.apu.loopA.fault` | bool | output | read | `0` | APU fire detection loop A fault (LOOP A FAULT condition: failed or unpowered) |
+| `fire.apu.loopA.fire` | bool | output | read | `0` | APU fire detection loop A sends a fire signal |
+| `fire.apu.loopB.fault` | bool | output | read | `0` | APU fire detection loop B fault (LOOP B FAULT condition) |
+| `fire.apu.loopB.fire` | bool | output | read | `0` | APU fire detection loop B sends a fire signal |
+| `fire.cargo.bottleLowPressure` | bool | output | read | `0` | Cargo bottle pressure switch low |
+| `fire.cargoDetAft.fault` | bool | output | read | `0` | Aft cargo smoke detection fault (SMOKE AFT CRG DET FAULT condition) |
+| `fire.cargoDetFwd.fault` | bool | output | read | `0` | Forward cargo smoke detection fault (SMOKE FWD CRG DET FAULT condition) |
+| `fire.cargoSquibAft.fault` | bool | output | read | `0` | Aft cargo discharge squib fault (SMOKE AFT CRG BTL FAULT condition) |
+| `fire.cargoSquibFwd.fault` | bool | output | read | `0` | Forward cargo discharge squib fault (SMOKE FWD CRG BTL FAULT condition) |
+| `fire.eng1.bottle1LowPressure` | bool | output | read | `0` | ENG 1 bottle 1 pressure switch low (DISCH light, ENG 1 AGENT 1 LO PR) |
+| `fire.eng1.bottle2LowPressure` | bool | output | read | `0` | ENG 1 bottle 2 pressure switch low |
+| `fire.eng1.detFault` | bool | output | read | `0` | ENG 1 fire detection lost (both loops: ENG 1 FIRE DET FAULT condition) |
+| `fire.eng1.loopA.fault` | bool | output | read | `0` | ENG 1 fire detection loop A fault (LOOP A FAULT condition: failed or unpowered) |
+| `fire.eng1.loopA.fire` | bool | output | read | `0` | ENG 1 fire detection loop A sends a fire signal |
+| `fire.eng1.loopB.fault` | bool | output | read | `0` | ENG 1 fire detection loop B fault (LOOP B FAULT condition) |
+| `fire.eng1.loopB.fire` | bool | output | read | `0` | ENG 1 fire detection loop B sends a fire signal |
+| `fire.eng2.bottle1LowPressure` | bool | output | read | `0` | ENG 2 bottle 1 pressure switch low |
+| `fire.eng2.bottle2LowPressure` | bool | output | read | `0` | ENG 2 bottle 2 pressure switch low |
+| `fire.eng2.detFault` | bool | output | read | `0` | ENG 2 fire detection lost (ENG 2 FIRE DET FAULT condition) |
+| `fire.eng2.loopA.fault` | bool | output | read | `0` | ENG 2 fire detection loop A fault (LOOP A FAULT condition: failed or unpowered) |
+| `fire.eng2.loopA.fire` | bool | output | read | `0` | ENG 2 fire detection loop A sends a fire signal |
+| `fire.eng2.loopB.fault` | bool | output | read | `0` | ENG 2 fire detection loop B fault (LOOP B FAULT condition) |
+| `fire.eng2.loopB.fire` | bool | output | read | `0` | ENG 2 fire detection loop B sends a fire signal |
+| `fire.lavSmokeDet.fault` | bool | output | read | `0` | Lavatory smoke detection fault (SMOKE LAVATORY DET FAULT condition) |
+| `fmgc.gpsPositionDisagree` | bool | output | read | `0` | An FMGC in GPS PRIMARY away from GPS 1 or 2 (NAV FM/GPS POS DISAGREE condition; not in the first 15 s after lift-off) |
+| `fuel.apuLpValve.fault` | bool | output | read | `0` | APU fuel LP valve position disagrees with its command (FUEL APU LP VALVE FAULT condition) |
+| `fws.fwc1.fault` | bool | output | read | `1` | FWC 1 not computing (FWS FWC 1 FAULT condition) |
+| `fws.fwc2.fault` | bool | output | read | `1` | FWC 2 not computing (FWS FWC 2 FAULT condition) |
+| `fws.sdac1.fault` | bool | output | read | `1` | SDAC 1 not computing (FWS SDAC 1 FAULT condition: failure or supply) |
+| `fws.sdac2.fault` | bool | output | read | `1` | SDAC 2 not computing (FWS SDAC 2 FAULT condition) |
+| `gear.left.uplockLocked` | bool | output | read | `0` | left gear uplock hook locked (L/G GEAR UPLOCK FAULT with the gear downlocked) |
+| `gear.nose.uplockLocked` | bool | output | read | `0` | nose gear uplock hook locked (L/G GEAR UPLOCK FAULT with the gear downlocked) |
+| `gear.right.uplockLocked` | bool | output | read | `0` | right gear uplock hook locked (L/G GEAR UPLOCK FAULT with the gear downlocked) |
+| `gpws.terrStby` | bool | output | read | `0` | Predictive terrain functions on standby (EGPWS: TERR on, an input missing or invalid: FM position, position accuracy LOW, ADR) |
+| `gpws.terrStbyMemo` | bool | output | read | `0` | TERR STBY memo condition (gpws.terrStby, EGPWS powered; hidden high above the terrain with only the position missing) |
+| `hyd.blueElecPump.overheat` | bool | output | read | `0` | Blue electric pump overheat (HYD B ELEC PUMP OVHT condition) |
+| `hyd.rat.fault` | bool | output | read | `0` | RAT fault (HYD RAT FAULT condition) |
+| `hyd.yellowElecPump.overheat` | bool | output | read | `0` | Yellow electric pump overheat (HYD Y ELEC PUMP OVHT condition) |
+| `lg.lgciu1.fault` | bool | output | read | `1` | LGCIU 1 fault (L/G LGCIU 1 FAULT condition) |
+| `lg.lgciu2.fault` | bool | output | read | `1` | LGCIU 2 fault (L/G LGCIU 2 FAULT condition) |
+| `lg.uplockFault` | bool | output | read | `0` | An uplock engaged with its gear downlocked (L/G GEAR UPLOCK FAULT condition) |
+| `press.cpc1.fault` | bool | output | read | `0` | Cabin pressure controller 1 fault (CAB PR SYS 1 FAULT condition) |
+| `press.cpc2.fault` | bool | output | read | `0` | Cabin pressure controller 2 fault (CAB PR SYS 2 FAULT condition) |
+| `radio.mmr1.gpsFault` | bool | output | read | `0` | GPS 1 (in MMR 1) failed (NAV GPS 1 FAULT condition; the MMR's failure) |
+| `radio.mmr1.ilsFault` | bool | output | read | `0` | MMR 1 ILS function failed (NAV ILS 1 FAULT condition) |
+| `radio.mmr2.gpsFault` | bool | output | read | `0` | GPS 2 (in MMR 2) failed (NAV GPS 2 FAULT condition) |
+| `radio.mmr2.ilsFault` | bool | output | read | `0` | MMR 2 ILS function failed (NAV ILS 2 FAULT condition) |
+| `radio.ra1.fault` | bool | output | read | `0` | Radio altimeter 1 failed (NAV RA 1 FAULT condition; radio.ra1.heightFt then -1) |
+| `radio.ra2.fault` | bool | output | read | `0` | Radio altimeter 2 failed (NAV RA 2 FAULT condition) |
+| `rcdr.cvr.fault` | bool | output | read | `0` | CVR failed (RECORDER CVR FAULT condition) |
+| `rcdr.dfdr.fault` | bool | output | read | `0` | DFDR failed (RECORDER DFDR FAULT condition) |
+| `rcdr.fdiu.fault` | bool | output | read | `0` | FDIU failed (RECORDER SYS FAULT condition) |
+| `tcas.fault` | bool | output | read | `0` | TCAS failed (NAV TCAS FAULT condition) |
+| `vent.cargoAft.fault` | bool | output | read | `0` | Aft cargo ventilation fault (AIR AFT CRG VENT FAULT condition) |
+| `vent.cargoFwd.fault` | bool | output | read | `0` | Forward cargo ventilation fault (AIR FWD CRG VENT FAULT condition) |
+| `wheel.nws.fault` | bool | output | read | `0` | Nose wheel steering fault (WHEEL N/W STRG FAULT condition) |
+
+## State (values)
+
+| Dataref | Type | Kind | Access | Sample value | Description |
+| --- | --- | --- | --- | --- | --- |
+| `aircond.pack1.compressorOutletTempC` | float | output | read | `15` | PACK 1 compressor outlet temperature (°C) as the BLEED SD page shows it (the page in 5 °C steps) |
+| `aircond.pack1.outletTempC` | float | output | read | `15` | PACK 1 outlet temperature (°C) as the BLEED SD page shows it (the page in 5 °C steps) |
+| `aircond.pack2.compressorOutletTempC` | float | output | read | `15` | PACK 2 compressor outlet temperature (°C) as the BLEED SD page shows it (the page in 5 °C steps) |
+| `aircond.pack2.outletTempC` | float | output | read | `15` | PACK 2 outlet temperature (°C) as the BLEED SD page shows it (the page in 5 °C steps) |
+| `apu.bleedPressurePsi` | float | output | read | `0` | APU bleed pressure (psi, gauge) as the APU SD page shows it: the duct pressure with the APU bleed valve open, 0 closed (the page in 2 psi steps; amber XX without ADR data) |
+| `elec.idg1.oilTempC` | float | output | read | `15` | IDG 1 oil outlet temperature (°C) as the ELEC SD page shows it (ESTIMATED first-order model) |
+| `elec.idg2.oilTempC` | float | output | read | `15` | IDG 2 oil outlet temperature (°C) as the ELEC SD page shows it (ESTIMATED first-order model) |
+| `engine1.epr` | float | output | read |  | Engine 1 EPR, actual (IAE V2500 in EPR mode, FADEC powered; NaN otherwise: CFM / LEAP, N1 mode, no FADEC). ESTIMATED: the EPR of the FADEC's N1, as the E/WD shows it |
+| `engine1.eprCommand` | float | output | read |  | Engine 1 EPR command (IAE in EPR mode: the FADEC's command, the E/WD's A/THR command symbol with the A/THR active; NaN otherwise) |
+| `engine1.eprTla` | float | output | read |  | Engine 1 EPR the thrust lever asks for (IAE in EPR mode: the E/WD's lever symbol; NaN otherwise); the EPR of engine1.n1TlaPct |
+| `engine1.hpFuelValve` | float | output | read | `0` | Engine 1 HP fuel valve actual position (0 closed, 1 open; ENG 1(2) HP FUEL VALVE) |
+| `engine1.startValve` | float | output | read | `0` | Engine 1 start valve actual position (0 closed, 1 open; stuck open with its failure) |
+| `engine1.vibN1` | float | output | read |  | Engine 1 N1 vibration (units) as the ENGINE / CRUISE SD pages show it; NaN while its FADEC is not powered (the SD shows XX) |
+| `engine1.vibN2` | float | output | read |  | Engine 1 N2 vibration (units) as the ENGINE / CRUISE SD pages show it; NaN while its FADEC is not powered (the SD shows XX) |
+| `engine2.epr` | float | output | read |  | Engine 2 EPR, actual (IAE V2500 in EPR mode, FADEC powered; NaN otherwise: CFM / LEAP, N1 mode, no FADEC). ESTIMATED: the EPR of the FADEC's N1, as the E/WD shows it |
+| `engine2.eprCommand` | float | output | read |  | Engine 2 EPR command (IAE in EPR mode: the FADEC's command, the E/WD's A/THR command symbol with the A/THR active; NaN otherwise) |
+| `engine2.eprTla` | float | output | read |  | Engine 2 EPR the thrust lever asks for (IAE in EPR mode: the E/WD's lever symbol; NaN otherwise); the EPR of engine2.n1TlaPct |
+| `engine2.hpFuelValve` | float | output | read | `0` | Engine 2 HP fuel valve actual position (0 closed, 1 open; ENG 1(2) HP FUEL VALVE) |
+| `engine2.startValve` | float | output | read | `0` | Engine 2 start valve actual position (0 closed, 1 open; stuck open with its failure) |
+| `engine2.vibN1` | float | output | read |  | Engine 2 N1 vibration (units) as the ENGINE / CRUISE SD pages show it; NaN while its FADEC is not powered (the SD shows XX) |
+| `engine2.vibN2` | float | output | read |  | Engine 2 N2 vibration (units) as the ENGINE / CRUISE SD pages show it; NaN while its FADEC is not powered (the SD shows XX) |
+| `fadec.eprLimit` | float | output | read |  | EPR limit of fadec.thrustLimitMode (IAE V2500 in EPR mode, the E/WD's thrust limit; NaN otherwise: CFM / LEAP, an engine in N1 mode, reverse selected, no FADEC). ESTIMATED: the EPR of fadec.n1LimitPct |
+| `fmgc.gwKg` | float | output | read |  | Gross weight as the FMGC computes it (kg): INIT B ZFW + block fuel before engine start, ZFW + its FOB after; NaN until ZFW and block are entered or without a powered FMGC (the SD GW then shows dashes) |
+| `radio.mmr1.courseDeg` | float | output | read |  | ILS course MMR 1 uses (degrees magnetic: the FMGC's tuning, or the RMP STBY/CRS in navigation back-up); NaN without a course, with the MMR failed or unpowered. The PFD course pointer of the side MMR {n} feeds |
+| `radio.mmr2.courseDeg` | float | output | read |  | ILS course MMR 2 uses (degrees magnetic: the FMGC's tuning, or the RMP STBY/CRS in navigation back-up); NaN without a course, with the MMR failed or unpowered. The PFD course pointer of the side MMR {n} feeds |
 
 ## Surveillance
 
