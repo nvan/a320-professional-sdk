@@ -1,6 +1,6 @@
 # Datarefs
 
-Every dataref of NVAN A320 Professional (4856), grouped by panel or system. Generated from Systems' catalog;
+Every dataref of NVAN A320 Professional (4867), grouped by panel or system. Generated from Systems' catalog;
 a running Systems lists the same at `http://<address>:8080/api` and over the WebSocket (`{"op":"catalog"}`).
 
 Access: **read** (only Systems writes it), **write** (a plugin or client may write it), **momentary** (a
@@ -18,13 +18,13 @@ for texts, else what a running Systems reported when the list was made (cold and
 - [Air systems (indications)](#air-systems-indications) (23)
 - [Aircraft](#aircraft) (12)
 - [Aircraft (sound sources)](#aircraft-sound-sources) (22)
-- [Aircraft options](#aircraft-options) (22)
+- [Aircraft options](#aircraft-options) (23)
 - [APU (indications)](#apu-indications) (14)
 - [ATSU](#atsu) (7)
 - [Audio management (AMU)](#audio-management-amu) (70)
 - [Cabin / PURSER panel](#cabin--purser-panel) (1)
-- [CIDS / Cabin](#cids--cabin) (12)
-- [CIDS / FAP (cabin)](#cids--fap-cabin) (23)
+- [CIDS / Cabin](#cids--cabin) (16)
+- [CIDS / FAP (cabin)](#cids--fap-cabin) (31)
 - [Circuit breakers / 105VU](#circuit-breakers--105vu) (16)
 - [Circuit breakers / 106VU](#circuit-breakers--106vu) (14)
 - [Circuit breakers / 121VU](#circuit-breakers--121vu) (188)
@@ -209,7 +209,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 - [Relays (read-only discretes)](#relays-read-only-discretes) (35)
 - [ROPS](#rops) (8)
 - [Sidesticks](#sidesticks) (4)
-- [Simulator](#simulator) (3)
+- [Simulator](#simulator) (1)
 - [State (faults)](#state-faults) (223)
 - [State (values)](#state-values) (25)
 - [Surveillance](#surveillance) (15)
@@ -332,11 +332,11 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `aircond.pack1.bypassValve` | float | output | read | `1` | PACK 1 bypass (temperature control) valve position (0 cold, closed .. 1 hot, open) |
 | `aircond.pack1.flowRatio` | float | output | read | `0` | PACK 1 flow as a fraction of the nominal flow (0.5675 kg/s = 1; LO 0.8, NORM 1.0, HI 1.2, single pack or APU bleed 1.2) |
 | `aircond.pack1.flowValve` | float | output | read | `0` | PACK 1 flow control valve position (0 closed .. 1 open; 2 s travel) |
-| `aircond.pack1.ramInlet` | float | output | read | `0.94` | PACK 1 ram air inlet flap position (0 closed .. 1 open) |
+| `aircond.pack1.ramInlet` | float | output | read | `0.2` | PACK 1 ram air inlet flap position (0 closed .. 1 open) |
 | `aircond.pack2.bypassValve` | float | output | read | `1` | PACK 2 bypass (temperature control) valve position (0 cold, closed .. 1 hot, open) |
 | `aircond.pack2.flowRatio` | float | output | read | `0` | PACK 2 flow as a fraction of the nominal flow (0.5675 kg/s = 1; LO 0.8, NORM 1.0, HI 1.2, single pack or APU bleed 1.2) |
 | `aircond.pack2.flowValve` | float | output | read | `0` | PACK 2 flow control valve position (0 closed .. 1 open; 2 s travel) |
-| `aircond.pack2.ramInlet` | float | output | read | `0.94` | PACK 2 ram air inlet flap position (0 closed .. 1 open) |
+| `aircond.pack2.ramInlet` | float | output | read | `0.2` | PACK 2 ram air inlet flap position (0 closed .. 1 open) |
 | `aircond.ramAirValve` | float | output | read | `0` | Emergency RAM AIR inlet position (0 closed .. 1 open) |
 | `bleed.eng1.hpValve` | float | output | read | `0` | ENG 1 HP valve position (0 closed .. 1 open) |
 | `bleed.eng1.prv` | float | output | read | `0` | ENG 1 bleed valve (pressure regulating valve) position (0 closed .. 1 open) |
@@ -347,11 +347,11 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `press.safetyValve` | float | output | read | `0` | Cabin safety valves position (the most open of the two; 0 closed .. 1 open) |
 | `press.safetyValve1` | float | output | read | `0` | Cabin safety valve 1 position (0 closed .. 1 open; opens at 8.6 psi or -1 psi ΔP; held open by failure PRESS.SAFETY_VALVE1_OPEN) |
 | `press.safetyValve2` | float | output | read | `0` | Cabin safety valve 2 position (0 closed .. 1 open; opens at 8.6 psi or -1 psi ΔP; held open by failure PRESS.SAFETY_VALVE2_OPEN) |
-| `vent.aircondInletValve` | float | output | read | `0.08` | Avionics ventilation air conditioning inlet valve position (air conditioning air to the avionics bay; 0 closed .. 1 open) |
-| `vent.extractValve` | float | output | read | `0.08` | Avionics ventilation skin air outlet (extract) valve position (0 closed .. 1 open; 0.15 partially open) |
+| `vent.aircondInletValve` | float | output | read | `1` | Avionics ventilation air conditioning inlet valve position (air conditioning air to the avionics bay; 0 closed .. 1 open) |
+| `vent.extractValve` | float | output | read | `0.15` | Avionics ventilation skin air outlet (extract) valve position (0 closed .. 1 open; 0.15 partially open) |
 | `vent.inletValve` | float | output | read | `0` | Avionics ventilation skin air inlet valve position (0 closed .. 1 open) |
 | `vent.skinExchInletBypassValve` | float | output | read | `0` | Avionics ventilation skin exchange inlet bypass valve position (to the cargo underfloor; 0 closed .. 1 open) |
-| `vent.skinExchIsolationValve` | float | output | read | `0.08` | Avionics ventilation skin exchange isolation valve position (skin heat exchanger connected; 0 closed .. 1 open) |
+| `vent.skinExchIsolationValve` | float | output | read | `1` | Avionics ventilation skin exchange isolation valve position (skin heat exchanger connected; 0 closed .. 1 open) |
 | `vent.skinExchOutletBypassValve` | float | output | read | `0` | Avionics ventilation skin exchange outlet bypass valve position (from the avionics bay; 0 closed .. 1 open) |
 
 ## Air systems (indications)
@@ -391,7 +391,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `aircraft.catalogRevision` | int | output | read | `0` | Raised by every new catalog of installed variants and liveries from the simulator (the IOS fetches it again) |
 | `aircraft.changing` | bool | output | read | `0` | An aircraft variant / livery change is under way (until the simulator shows it loaded or refuses it) |
 | `aircraft.draims` | bool | output | read | `0` | Cockpit radio / audio equipment of the loaded variant: 1 = DRAIMS (aural alerts in the headsets too; Displays shows the DRAIMS panels), 0 = classic RMPs, ACPs and ATC/TCAS panel (aural alerts on the loudspeakers only) |
-| `aircraft.engineType` | int | output | read | `2` | Engine type of the loaded variant (1 = CFM56-5B, 2 = IAE V2500-A5, 3 = CFM LEAP-1A), from the simulator model |
+| `aircraft.engineType` | int | output | read | `1` | Engine type of the loaded variant (1 = CFM56-5B, 2 = IAE V2500-A5, 3 = CFM LEAP-1A), from the simulator model |
 | `aircraft.livery` | string | output | read | `""` | Livery the simulator has loaded (its folder in the aircraft's liveries/; empty: the variant's own paint) |
 | `aircraft.liveryName` | string | output | read | `""` | Name of the loaded livery (its nvan-livery.json name, else the folder name; Default: the variant's own paint) |
 | `aircraft.registration` | string | output | read | `""` | Registration of the loaded model (its .model.json next to the .acf; empty: not given) |
@@ -448,6 +448,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `overhead.adirs.cdu.installed` | bool | service | write | `0` | ADIRS panel variant (aircraft option saved in systems.json): 0 = the panel without CDU (2019 FCOM: IR pbs FAULT/OFF), 1 = the older panel with the ADIRS CDU (2006 FCOM 1.34.10: display, DATA and SYS selectors, keyboard, IR lights FAULT/ALIGN) |
 | `oxygen.secondBottle.installed` | bool | service | write | `0` | Fixed second cockpit oxygen bottle installed (equipment item; the A320neo's): CAPT and F/O bottles, two pressures on the SD DOOR/OXY page |
 | `radio.gls.installed` | bool | service | write | `0` | GLS (GBAS landing system) installed (aircraft option saved in systems.json, off by default: not on the aircraft of the 2019 FCOM): MMR GLS channels, GLS approaches with LOC / G/S and the FMA AUTOLAND capability |
+| `rcdr.cvr.recordingTimeOption` | int | service | write | `120` | CVR recording time (aircraft option), minutes: 120 CVR 120 min (default: keeps the last 2 h; CVR TEST: a short tone, then a beep every 4 s while held), 30 CVR 30 min (CVR TEST: a continuous tone while held). Another value is taken as the nearest of the two |
 | `rops.installed` | bool | service | write | `1` | ROW / ROP (runway overrun prevention) installed (aircraft option saved in systems.json, on by default: the aircraft of the 2019 FCOM have it; mandatory on the A320neo, where a write of 0 is refused): the PFD ROW / ROP messages and voices, SURV ROW/ROP LOST, STATUS INOP SYS ROW/ROP |
 | `rops.standard` | int | service | write | `0` | ROW / ROP standard (equipment piece saved in systems.json): 0 Step 2 (DRY and WET computed: amber IF WET: RWY TOO SHORT), 1 Step 2+ (ROW/ROP runway condition selector WXR / WET / DRY on the centre panel, ROW/ROP OFF pb on the overhead, runway condition on the NDs, amber RWY TOO SHORT). Step 2 on the A320ceo, Step 2+ on the A320neo by default |
 | `wheel.tpis.installed` | bool | service | write | `0` | Tire pressure indicating system installed (aircraft option saved in systems.json): WHEEL page tire pressures, WHEEL TYRE LO PR |
@@ -569,16 +570,20 @@ for texts, else what a running Systems reported when the list was made (cold and
 
 | Dataref | Type | Kind | Access | Sample value | Description |
 | --- | --- | --- | --- | --- | --- |
+| `cids.cabin.aftEntryLights` | float | output | read | `0` | Aft entrance area lights (0 off .. 1 bright) |
 | `cids.cabin.chime` | int | output | read | `0` | High-low chime in the cabin: call from the cockpit (counter, wraps at 65536) |
 | `cids.cabin.emerChime` | int | output | read | `0` | High-low chime three times in the cabin: emergency call from the cockpit (counter, wraps at 65536) |
 | `cids.cabin.evacTone` | bool | output | read | `0` | Evacuation tone sounding in the cabin |
 | `cids.cabin.exit` | bool | output | read | `0` | EXIT signs lit in the cabin |
+| `cids.cabin.fwdEntryLights` | float | output | read | `0` | Forward entrance area lights (0 off .. 1 bright) |
+| `cids.cabin.lavLights` | float | output | read | `0` | Lavatory lights (0 off, dimmed, 1 full bright: LAV MAINT or the masks released) |
 | `cids.cabin.mainLights` | float | output | read | `0` | Cabin main lights (0 off .. 1 bright; placeholder) |
 | `cids.cabin.noSmoking` | bool | output | read | `0` | NO SMOKING signs lit in the cabin |
 | `cids.cabin.oxygenAnnouncement` | bool | output | read | `0` | Prerecorded oxygen mask announcement playing on the PA (passenger oxygen masks released) |
 | `cids.cabin.readingLights` | bool | output | read | `0` | Passenger reading lights available (placeholder) |
 | `cids.cabin.seatBelts` | bool | output | read | `0` | FASTEN SEAT BELT / RETURN TO SEAT signs lit in the cabin |
 | `cids.cabin.signChime` | int | output | read | `0` | Low chime in the cabin: a sign went on or off (counter, wraps at 65536) |
+| `cids.cabin.smokeAlert` | bool | output | read | `0` | Lavatory smoke indications in the cabin (chime, lavatory call light, AIPs, ACPs) until SMOKE RESET or the smoke is gone |
 | `cids.cockpit.evacHorn` | bool | output | read | `0` | EVAC horn sounding in the cockpit |
 | `cids.paInUse` | bool | output | read | `0` | PA in use (PA IN USE light) |
 
@@ -598,16 +603,24 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `cids.fap.evacCommand` | bool | pushbutton | momentary | `0` | Attendant EVAC CMD pb (starts / stops the alert with CAPT & PURS; 1 = pressed) |
 | `cids.fap.evacReset` | bool | pushbutton | momentary | `0` | Attendant EVAC RESET pb: silences the evacuation tone (1 = pressed) |
 | `cids.fap.hangUp` | bool | pushbutton | momentary | `0` | Attendant handset hung up: resets the call indications (1 = pressed) |
+| `cids.fap.lavMaint` | bool | pushbutton | write | `0` | FAP LAV MAINT hard key (alternate action): lavatory lights full bright for maintenance |
+| `cids.fap.lights.aftEntry` | int | rotary | write | `0` | FAP CABIN LIGHTING, AFT ENTRY zone (0 OFF, 1 DIM 2, 2 DIM 1, 3 BRT) |
+| `cids.fap.lights.fwdEntry` | int | rotary | write | `0` | FAP CABIN LIGHTING, FWD ENTRY zone (0 OFF, 1 DIM 2, 2 DIM 1, 3 BRT) |
+| `cids.fap.lightsMain` | bool | pushbutton | momentary | `0` | FAP LIGHTS MAIN ON/OFF hard key: every cabin zone (CABIN, FWD / AFT ENTRY) OFF when one is lit, else BRT (1 = pressed) |
 | `cids.fap.mainLights` | int | rotary | write | `0` | Cabin main lights (0 OFF, 1 DIM 2, 2 DIM 1, 3 BRT; placeholder) |
 | `cids.fap.operative` | bool | output | read | `0` | CIDS working (a director active): the FAP has data |
 | `cids.fap.paInUse` | bool | switch | write | `0` | An attendant (or a prerecorded announcement) uses the PA |
 | `cids.fap.readingLights` | bool | switch | write | `0` | Passenger reading lights enabled (placeholder) |
+| `cids.fap.smoke.lavDetFault` | bool | output | read | `0` | FAP SMOKE DETECTION: lavatory smoke detection fault |
+| `cids.fap.smoke.lavSmoke` | bool | output | read | `0` | FAP SMOKE DETECTION: lavatory smoke detected (shown while detected, whatever SMOKE RESET) |
+| `cids.fap.smokeReset` | bool | pushbutton | momentary | `0` | FAP SMOKE RESET hard key: resets the cabin lavatory smoke indications (the FAP keeps showing the smoke; 1 = pressed) |
 | `cids.fap.tempTrimAft` | float | analog | write | `0` | FAP cabin temperature control, AFT CABIN zone: offset to the cockpit selection (°C, -2.5..+2.5; reset to 0 when the CIDS is lost) |
 | `cids.fap.tempTrimFwd` | float | analog | write | `0` | FAP cabin temperature control, FWD CABIN zone: offset to the cockpit selection (°C, -2.5..+2.5; reset to 0 when the CIDS is lost) |
 | `cids.fap.waste.levelPct` | float | output | read | `-1` | Waste tank level on the FAP (%, -1 = not available) |
 | `cids.fap.waste.tankFull` | bool | output | read | `0` | Waste tank full (toilets inoperative) |
 | `cids.fap.waste.vscFault` | bool | output | read | `0` | Vacuum system controller fault reported |
 | `cids.fap.water.indicationFault` | bool | output | read | `0` | Water quantity indication fault |
+| `cids.fap.water.preselectPct` | int | rotary | write | `100` | FAP potable water preselection: quantity the water service fills to (%, 25 / 50 / 75 / 100) |
 | `cids.fap.water.quantityPct` | float | output | read | `-1` | Potable water quantity on the FAP (%, -1 = not available) |
 
 ## Circuit breakers / 105VU
@@ -1344,9 +1357,9 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `elec.apuGen.loadPercent` | float | output | read | `0` | APU GEN load (%, ELEC page) |
 | `elec.apuGen.volts` | float | output | read | `0` | APU GEN voltage (V, ELEC page) |
 | `elec.bat1.amps` | float | output | read | `0` | BAT 1 current (A, ELEC page; + discharging, − charging, 0 with its contactor open) |
-| `elec.bat1.volts` | float | output | read | `26.326` | BAT 1 voltage (V, ELEC page) |
+| `elec.bat1.volts` | float | output | read | `26.319` | BAT 1 voltage (V, ELEC page) |
 | `elec.bat2.amps` | float | output | read | `0` | BAT 2 current (A, ELEC page; + discharging, − charging, 0 with its contactor open) |
-| `elec.bat2.volts` | float | output | read | `26.326` | BAT 2 voltage (V, ELEC page) |
+| `elec.bat2.volts` | float | output | read | `26.319` | BAT 2 voltage (V, ELEC page) |
 | `elec.emerGen.hz` | float | output | read | `0` | EMER GEN frequency (Hz, ELEC page) |
 | `elec.emerGen.volts` | float | output | read | `0` | EMER GEN voltage (V, ELEC page) |
 | `elec.essTr.amps` | float | output | read | `0` | ESS TR current (A, ELEC page) |
@@ -1402,13 +1415,13 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `engine1.fuelFlowKgH` | float | output | read | `0` | Engine 1 fuel flow (kg/h) |
 | `engine1.nacelleTempC` | float | output | read | `0` | Engine 1 nacelle temperature (°C; ESTIMATED first-order model, as on the ENG SD page) |
 | `engine1.oilPressurePsi` | float | output | read | `0` | Engine 1 oil pressure (psi) |
-| `engine1.oilQuantityQt` | float | output | read | `17.015` | Engine 1 oil quantity (qt) |
+| `engine1.oilQuantityQt` | float | output | read | `17` | Engine 1 oil quantity (qt) |
 | `engine1.oilTempC` | float | output | read | `0` | Engine 1 oil temperature (°C) |
 | `engine2.egtC` | float | output | read | `15` | Engine 2 EGT (°C) |
 | `engine2.fuelFlowKgH` | float | output | read | `0` | Engine 2 fuel flow (kg/h) |
 | `engine2.nacelleTempC` | float | output | read | `0` | Engine 2 nacelle temperature (°C; ESTIMATED first-order model, as on the ENG SD page) |
 | `engine2.oilPressurePsi` | float | output | read | `0` | Engine 2 oil pressure (psi) |
-| `engine2.oilQuantityQt` | float | output | read | `17.015` | Engine 2 oil quantity (qt) |
+| `engine2.oilQuantityQt` | float | output | read | `17` | Engine 2 oil quantity (qt) |
 | `engine2.oilTempC` | float | output | read | `0` | Engine 2 oil temperature (°C) |
 
 ## Equipment
@@ -3617,7 +3630,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `instructor.sim.localOffsetMin` | float | output | read | `0` | The simulator's time zone at the aircraft: its local time minus UTC (minutes, simulator truth; valid with instructor.sim.utcSeconds) |
 | `instructor.sim.longitude` | float | output | read | `0` | Aircraft longitude (degrees, simulator truth) |
 | `instructor.sim.onGround` | bool | output | read | `1` | A main gear on the ground (simulator truth) |
-| `instructor.sim.paused` | bool | service | write | `0` | The simulator is paused (simulator truth). Write 1 to pause, 0 to resume: sent to the simulator as the IOS PAUSE / PLAY (instructor.status gives its answer); the value stays the simulator's truth (it changes when the simulator has paused or resumed); refused while no simulator is connected and while the demo period holds it paused |
+| `instructor.sim.paused` | bool | service | write | `0` | The simulator is paused (simulator truth). Write 1 to pause, 0 to resume: sent to the simulator as the IOS PAUSE / PLAY (instructor.status gives its answer); the value stays the simulator's truth (it changes when the simulator has paused or resumed); refused while no simulator is connected and while Systems holds it paused (no valid license) |
 | `instructor.sim.pitchDeg` | float | output | read | `0` | Pitch attitude (degrees, nose up +, simulator truth) |
 | `instructor.sim.rateAchieved` | float | output | read | `1` | Rate the simulator really reaches (simulator truth; X-Plane sim_speed_actual; 1 when not reported or no simulator) |
 | `instructor.sim.rateSystems` | float | output | read | `1` | Rate Systems' own time runs at (simulated ticks per real tick: follows the achieved rate; 0 while the simulator is paused: the aircraft systems frozen) |
@@ -3767,8 +3780,8 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `load.boarding` | bool | output | read | `0` | Boarding / loading in progress |
 | `load.cgOutOfLimits` | bool | output | read | `0` | ZFW or GW CG outside the airframe's CG envelope (17–40 % MAC on both; flat envelope, ESTIMATED) |
 | `load.fuelKg` | float | output | read | `12494` | Fuel on board (kg, the fuel system's tanks) |
-| `load.gwCgMac` | float | output | read | `25.958` | Gross weight CG (% MAC, with the fuel) |
-| `load.gwKg` | float | output | read | `55194` | Gross weight (kg: ZFW + fuel) |
+| `load.gwCgMac` | float | output | read | `25.954` | Gross weight CG (% MAC, with the fuel) |
+| `load.gwKg` | float | output | read | `54994` | Gross weight (kg: ZFW + fuel) |
 | `load.hold.aftKg` | float | output | read | `0` | Load in the aft hold (kg, cargo + bags) |
 | `load.hold.bulkKg` | float | output | read | `0` | Load in the bulk hold (kg, cargo + bags) |
 | `load.hold.fwdKg` | float | output | read | `0` | Load in the fwd hold (kg, cargo + bags) |
@@ -3780,7 +3793,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `load.paxTotal` | int | output | read | `0` | Passengers on board |
 | `load.payloadKg` | float | output | read | `0` | Total traffic load (kg: passengers, bags and cargo) |
 | `load.zfwCgMac` | float | output | read | `27.0` | Zero fuel weight CG (% MAC) |
-| `load.zfwKg` | float | output | read | `42700` | Zero fuel weight (kg: OEW 42500 CFM / 42700 IAE + traffic load) |
+| `load.zfwKg` | float | output | read | `42500` | Zero fuel weight (kg: OEW 42500 CFM / 42700 IAE + traffic load) |
 
 ## Main instrument panel / BKUP SPD/ALT
 
@@ -5789,9 +5802,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 
 | Dataref | Type | Kind | Access | Sample value | Description |
 | --- | --- | --- | --- | --- | --- |
-| `license.demoRemainingS` | int | output | read | `1200` | Demo: seconds left in this run (0 when licensed or ended) |
-| `license.restart` | bool | pushbutton | momentary | `0` | Restart Systems (cold and dark) once the demo period has ended; ignored otherwise |
-| `license.state` | int | output | read | `1` | Product mode decided by Systems: 0 = licensed, 1 = demo (20 minutes per run, DEMO on the screens), 2 = demo period ended (simulation stopped) |
+| `license.state` | int | output | read | `0` | Product mode decided by Systems: 0 = licensed, 1 = not licensed (simulation held until a license is activated in Systems) |
 
 ## State (faults)
 
