@@ -1,6 +1,6 @@
 # Datarefs
 
-Every dataref of NVAN A320 Professional (4867), grouped by panel or system. Generated from Systems' catalog;
+Every dataref of NVAN A320 Professional (4874), grouped by panel or system. Generated from Systems' catalog;
 a running Systems lists the same at `http://<address>:8080/api` and over the WebSocket (`{"op":"catalog"}`).
 
 Access: **read** (only Systems writes it), **write** (a plugin or client may write it), **momentary** (a
@@ -18,13 +18,13 @@ for texts, else what a running Systems reported when the list was made (cold and
 - [Air systems (indications)](#air-systems-indications) (23)
 - [Aircraft](#aircraft) (12)
 - [Aircraft (sound sources)](#aircraft-sound-sources) (22)
-- [Aircraft options](#aircraft-options) (23)
+- [Aircraft options](#aircraft-options) (29)
 - [APU (indications)](#apu-indications) (14)
 - [ATSU](#atsu) (7)
 - [Audio management (AMU)](#audio-management-amu) (70)
 - [Cabin / PURSER panel](#cabin--purser-panel) (1)
 - [CIDS / Cabin](#cids--cabin) (16)
-- [CIDS / FAP (cabin)](#cids--fap-cabin) (31)
+- [CIDS / FAP (cabin)](#cids--fap-cabin) (32)
 - [Circuit breakers / 105VU](#circuit-breakers--105vu) (16)
 - [Circuit breakers / 106VU](#circuit-breakers--106vu) (14)
 - [Circuit breakers / 121VU](#circuit-breakers--121vu) (188)
@@ -431,7 +431,9 @@ for texts, else what a running Systems reported when the list was made (cold and
 | Dataref | Type | Kind | Access | Sample value | Description |
 | --- | --- | --- | --- | --- | --- |
 | `aircond.footHeaters.installed` | bool | service | write | `0` | Cockpit foot heaters installed (footHeating.type 2; the A320neo's default, an option of the ceo; one foot heating: fitting them removes the foot warmer): HEATER CAPT / F/O HI/LO/OFF switches on the AIR COND panel, C/B CKPT FOOT HEATERS 1HE |
+| `aircond.packControllerK9965.installed` | bool | service | write | `0` | Older pack controllers installed (aircraft option, K9965: MSN 01021-02563 in the 2026 FCOM; off by default): PACK FAULT and PACK OVHT also when the compressor outlet passes 230 °C four times in a flight, the PACK pb FAULT light and the SD BLEED compressor temperature amber from 230 °C |
 | `atsaw.installed` | bool | service | write | `0` | ATSAW (ADS-B IN) installed (equipment item; the A320neo's): traffic track, flight ID and labels on the ND, MCDU TRAFFIC pages, TRAFFIC SELECTORs |
+| `autobrake.offAlert.installed` | bool | service | write | `1` | Autobrake disengagement awareness installed (aircraft option, mods 31-1608 / 31-1609 / P21265; fitted on both by default: the 2026 FCOM's standard): a crew disconnection above 33 kt after touchdown or an RTO gives AUTO BRAKE OFF once, MASTER CAUT for 3 s and a single chime; a disconnection by a failure gives AUTO BRAKE OFF twice, MASTER CAUT and a single chime; the AUTO BRK OFF memo for both. Off: the memo only when the autobrake fails, no voice |
 | `backupSpeed.type` | int | service | write | `1` | Backup speed fitted, one choice (equipment piece): 0 none, 1 BUSS (all ADRs OFF), 2 reversible BUSS (BKUP SPD/ALT pbs), 3 DBUS. A320ceo: any (BUSS by default); A320neo: DBUS, locked (a write of another value is refused). buss.installed / buss.reversible.installed / dbus.installed are its views |
 | `buss.installed` | bool | service | write | `1` | Backup speed scale (BUSS) installed (backupSpeed.type 1; the ceo's default, unavailable on the A320neo; one backup speed: fitting it removes the others): with all three ADRs OFF, the AOA-based speed scale and the GPS altitude on both PFDs |
 | `buss.reversible.installed` | bool | service | write | `0` | Reversible BUSS installed (backupSpeed.type 2; ceo only; one backup speed: fitting it removes the others): each BKUP SPD/ALT pb shows the AOA-based speed scale and the GPS altitude on its PFD, the ADRs kept |
@@ -440,9 +442,12 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `ddrmi.vorOnly` | bool | service | write | `0` | DDRMI type (aircraft option saved in systems.json): 0 = VOR/ADF (selectors for each pointer), 1 = VOR-only (both pointers always VOR 1 / VOR 2, no selectors) |
 | `efis.qfe.installed` | bool | service | write | `0` | QFE BARO setting option (aircraft option saved in systems.json, off by default): the BARO knob push alternates QNH and QFE; PFD "QFE" and heights above the field; FMGC and EGPWS QFE pin program |
 | `elec.acEssFeedAuto` | bool | service | write | `1` | AC ESS FEED auto switching (aircraft option saved in systems.json): 1 = installed (AC BUS 2 supplies the AC ESS BUS automatically when AC BUS 1 is lost), 0 = not installed (the crew selects AC ESS FEED ALTN) |
+| `fg.apFdTcas.installed` | bool | service | write | `1` | AP/FD TCAS mode installed (aircraft option; fitted on both by default): the AP / FDs fly a TCAS RA (TCAS FMA mode). Off: no TCAS mode, the crew flies the RA by hand (AP off, both FDs off); the TCAS voices and PFD RA indications are the same |
+| `fg.fmaEnhancement.installed` | bool | service | write | `1` | FMA enhancement function installed (aircraft option, mod P7790; fitted on both by default): most FG mode reversions give the triple click at once, the new mode boxed and the FD bars flashing for 10 s (2026 FCOM DSC-22_30-40). Off: the 2019 FCOM alerts, a 5 s confirmation before the triple click |
 | `fmgc.fls.installed` | bool | service | write | `0` | FLS function in the FMS installed (equipment item; the A320neo's, off on the ceo): F-LOC / F-G/S on the FLS beam of a non-precision approach |
 | `footHeating.type` | int | service | write | `0` | Cockpit foot heating fitted, one choice (equipment piece): 0 none, 1 pedal foot warmer (FOOT WARMER switches on 301VU / 500VU), 2 cockpit foot heaters (HEATER CAPT / F/O on the AIR COND panel). A320ceo: none by default; A320neo: the heaters by default. The foot warmer is refused while ATSAW is fitted (the TRAFFIC SELECTOR's place); fitting ATSAW with the warmer chosen gives the heaters. footWarmer.installed / aircond.footHeaters.installed are its views |
 | `footWarmer.installed` | bool | service | write | `0` | Pedal foot warmer installed (footHeating.type 1; not on our ceo or neo; one foot heating: fitting it removes the foot heaters): FOOT WARMER ON/OFF switches on 301VU / 500VU in the TRAFFIC SELECTORs' place, so not with ATSAW (a write of 1 with atsaw.installed is refused; fitting ATSAW gives the foot heaters), C/B FOOT WARMER 1DR |
+| `fuel.centerTransfer.installed` | bool | service | write | `0` | Centre tank transfer installed (aircraft option, mod J3527: the late A320ceo, the A320neo's, required there): the centre tank fuel goes to the inner tanks through two transfer valves and jet pumps (CTR TK L XFR / R XFR pbs, MODE SEL) instead of the CTR TK PUMP 1 / 2 feeding the engines |
 | `isis.hpaOnly` | bool | service | write | `0` | ISIS BARO (aircraft option): 0 hPa/inHg (default: hPa and inHg values, the BARO knob steps 0.01 inHg), 1 hPa only (the hPa value in the same place, no inHg, the BARO knob steps 1 hPa) |
 | `oans.installed` | bool | service | write | `1` | OANS (On-board Airport Navigation System: the airport moving map on the ND, EFIS range selector ZOOM, the cursor control devices) installed (aircraft option saved in systems.json, on by default) |
 | `overhead.adirs.cdu.installed` | bool | service | write | `0` | ADIRS panel variant (aircraft option saved in systems.json): 0 = the panel without CDU (2019 FCOM: IR pbs FAULT/OFF), 1 = the older panel with the ADIRS CDU (2006 FCOM 1.34.10: display, DATA and SYS selectors, keyboard, IR lights FAULT/ALIGN) |
@@ -451,6 +456,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `rcdr.cvr.recordingTimeOption` | int | service | write | `120` | CVR recording time (aircraft option), minutes: 120 CVR 120 min (default: keeps the last 2 h; CVR TEST: a short tone, then a beep every 4 s while held), 30 CVR 30 min (CVR TEST: a continuous tone while held). Another value is taken as the nearest of the two |
 | `rops.installed` | bool | service | write | `1` | ROW / ROP (runway overrun prevention) installed (aircraft option saved in systems.json, on by default: the aircraft of the 2019 FCOM have it; mandatory on the A320neo, where a write of 0 is refused): the PFD ROW / ROP messages and voices, SURV ROW/ROP LOST, STATUS INOP SYS ROW/ROP |
 | `rops.standard` | int | service | write | `0` | ROW / ROP standard (equipment piece saved in systems.json): 0 Step 2 (DRY and WET computed: amber IF WET: RWY TOO SHORT), 1 Step 2+ (ROW/ROP runway condition selector WXR / WET / DRY on the centre panel, ROW/ROP OFF pb on the overhead, runway condition on the NDs, amber RWY TOO SHORT). Step 2 on the A320ceo, Step 2+ on the A320neo by default |
+| `signs.noPed.installed` | bool | service | write | `0` | Cabin sign switch on the SIGNS panel (aircraft option): 0 NO SMOKING (default; NO SMOKING memo and signs), 1 NO PORTABLE ELEC DEVICE (NO PED memo; the cabin's NO MOBILE signs, not forced on by the cabin altitude). overhead.signs.noSmoking, lights.cabin.noSmoking and cids.cabin.noSmoking are that switch and its signs either way |
 | `wheel.tpis.installed` | bool | service | write | `0` | Tire pressure indicating system installed (aircraft option saved in systems.json): WHEEL page tire pressures, WHEEL TYRE LO PR |
 | `wxr.hazard.installed` | bool | service | write | `0` | Weather radar hazard prediction installed (equipment item; the A320neo's): the WX+T+HZD mode and the hazard predictions on the ND |
 
@@ -578,7 +584,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `cids.cabin.fwdEntryLights` | float | output | read | `0` | Forward entrance area lights (0 off .. 1 bright) |
 | `cids.cabin.lavLights` | float | output | read | `0` | Lavatory lights (0 off, dimmed, 1 full bright: LAV MAINT or the masks released) |
 | `cids.cabin.mainLights` | float | output | read | `0` | Cabin main lights (0 off .. 1 bright; placeholder) |
-| `cids.cabin.noSmoking` | bool | output | read | `0` | NO SMOKING signs lit in the cabin |
+| `cids.cabin.noSmoking` | bool | output | read | `0` | NO SMOKING signs lit in the cabin (with the NO PED option, signs.noPed.installed: the NO MOBILE signs) |
 | `cids.cabin.oxygenAnnouncement` | bool | output | read | `0` | Prerecorded oxygen mask announcement playing on the PA (passenger oxygen masks released) |
 | `cids.cabin.readingLights` | bool | output | read | `0` | Passenger reading lights available (placeholder) |
 | `cids.cabin.seatBelts` | bool | output | read | `0` | FASTEN SEAT BELT / RETURN TO SEAT signs lit in the cabin |
@@ -614,6 +620,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `cids.fap.smoke.lavDetFault` | bool | output | read | `0` | FAP SMOKE DETECTION: lavatory smoke detection fault |
 | `cids.fap.smoke.lavSmoke` | bool | output | read | `0` | FAP SMOKE DETECTION: lavatory smoke detected (shown while detected, whatever SMOKE RESET) |
 | `cids.fap.smokeReset` | bool | pushbutton | momentary | `0` | FAP SMOKE RESET hard key: resets the cabin lavatory smoke indications (the FAP keeps showing the smoke; 1 = pressed) |
+| `cids.fap.starting` | bool | output | read | `0` | CIDS powering up: a director powered and starting, none working yet (about 4 min with normal power, a few seconds on DC ESS alone); the FAP shows its power-up screen |
 | `cids.fap.tempTrimAft` | float | analog | write | `0` | FAP cabin temperature control, AFT CABIN zone: offset to the cockpit selection (°C, -2.5..+2.5; reset to 0 when the CIDS is lost) |
 | `cids.fap.tempTrimFwd` | float | analog | write | `0` | FAP cabin temperature control, FWD CABIN zone: offset to the cockpit selection (°C, -2.5..+2.5; reset to 0 when the CIDS is lost) |
 | `cids.fap.waste.levelPct` | float | output | read | `-1` | Waste tank level on the FAP (%, -1 = not available) |
@@ -3750,7 +3757,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 | --- | --- | --- | --- | --- | --- |
 | `lights.cabin.emergency` | bool | output | read | `0` | Overhead emergency lights lit |
 | `lights.cabin.exit` | bool | output | read | `0` | EXIT signs lit |
-| `lights.cabin.noSmoking` | bool | output | read | `0` | NO SMOKING signs lit |
+| `lights.cabin.noSmoking` | bool | output | read | `0` | NO SMOKING signs lit (with the NO PED option, signs.noPed.installed: the NO MOBILE signs) |
 | `lights.cabin.proximityMarking` | bool | output | read | `0` | Proximity emergency escape path marking and exit markers lit |
 | `lights.cabin.seatBelts` | bool | output | read | `0` | FASTEN SEAT BELT / RETURN TO SEAT signs lit |
 | `lights.cockpit.domeL` | float | output | read | `0` | Left dome light intensity (0 .. 1) |
@@ -3778,7 +3785,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 | Dataref | Type | Kind | Access | Sample value | Description |
 | --- | --- | --- | --- | --- | --- |
 | `load.boarding` | bool | output | read | `0` | Boarding / loading in progress |
-| `load.cgOutOfLimits` | bool | output | read | `0` | ZFW or GW CG outside the airframe's CG envelope (17–40 % MAC on both; flat envelope, ESTIMATED) |
+| `load.cgOutOfLimits` | bool | output | read | `0` | ZFW or GW CG outside the airframe's CG envelope (A320ceo: Iberia WBM WV 008 by weight, ZFW against the flight limits, GW against the takeoff limits; A320neo: flat 17–40 % MAC, ESTIMATED) |
 | `load.fuelKg` | float | output | read | `12494` | Fuel on board (kg, the fuel system's tanks) |
 | `load.gwCgMac` | float | output | read | `25.954` | Gross weight CG (% MAC, with the fuel) |
 | `load.gwKg` | float | output | read | `54994` | Gross weight (kg: ZFW + fuel) |
@@ -4579,7 +4586,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 | --- | --- | --- | --- | --- | --- |
 | `overhead.signs.emerExitLt` | int | switch | write | `0` | EMER EXIT LT selector (0 = OFF, 1 = ARM, 2 = ON) |
 | `overhead.signs.emerExitLtOff` | bool | light | read | `0` | EMER EXIT LT OFF light (amber) |
-| `overhead.signs.noSmoking` | int | switch | write | `0` | NO SMOKING switch (0 = OFF, 1 = AUTO, 2 = ON) |
+| `overhead.signs.noSmoking` | int | switch | write | `0` | NO SMOKING switch, or NO PORTABLE ELEC DEVICE with the option signs.noPed.installed (0 = OFF, 1 = AUTO, 2 = ON) |
 | `overhead.signs.seatBelts` | int | switch | write | `0` | SEAT BELTS switch (0 = OFF, 1 = AUTO, 2 = ON; the photographed panel has OFF / ON only) |
 
 ## Overhead / SURV 21VU
@@ -5692,7 +5699,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `radio.sim.com1Vhf` | int | output | read | `1` | VHF carried by the simulator's COM 1 (1..3; network clients such as xPilot see it) |
 | `radio.sim.com2Vhf` | int | output | read | `2` | VHF carried by the simulator's COM 2 (1..3; VHF 3 when the captain's ACP needs it more than VHF 2 / VHF 1) |
 | `radio.sim.transmitCom` | int | output | read | `0` | Simulator COM selected to transmit (0 none / unchanged, 1 COM 1, 2 COM 2): the captain's ACP transmission key |
-| `radio.sim.voiceThroughAmu` | bool | service | write | `0` | The radio client's voice (xPilot, SayIntentions...) is captured by the Audio program into the AMU VHF channels: the simulator's COM 1 / 2 always receive at full volume and the AMU applies each crew station's ACP knobs (Audio writes it) |
+| `radio.sim.voiceThroughAmu` | bool | service | write | `0` | The radio client's voice (xPilot, SayIntentions...) is captured by the Audio program into the AMU VHF channels: the simulator's COM 1 / 2 always receive at full volume and the AMU applies each crew station's ACP knobs (Audio writes it: 1 with a VHF source on a capture device, its own or another Audio instance's) |
 
 ## Radio (transmission)
 
