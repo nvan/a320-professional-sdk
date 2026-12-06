@@ -76,6 +76,55 @@ Context.OnSyncRequested(reason => WriteAllSwitches());   // SyncReason.Connected
 
 The counter `instructor.stateRestored` (read only, +1 per restore) is there too for clients of the WebSocket API. Systems can turn the resync off (Settings: "Sync hardware after a state load"; read-only `instructor.syncAfterRestore` = 0): then nothing is written again and the StateRestored callback is not called, but `instructor.stateRestored` still increments.
 
+### Device panel, live text and analog datarefs (Plugin API 1.3.0)
+
+The example's second device type, "Example AIR COND panel", lays out its own page in Hardware. A device type lists
+**blocks**, shown in order under the device's status: Markdown text, images, section headings, separators, its
+settings and its remote axes wherever it wants them. Settings and axes no block places follow at the end. Without
+blocks, Hardware shows its default panel (status, settings, remote axes), exactly as before.
+
+```csharp
+overhead
+    .AddBlock(PanelBlock.Image("res:knob.svg", width: 48, themed: true))          // an SVG embedded in the library
+    .AddBlock(PanelBlock.Markdown("## AIR COND panel\nTurn the **COCKPIT** knob.\n\n![The panel](data:image/png;base64,...)"))
+    .AddBlock(PanelBlock.Section("Connection"))
+    .AddBlock(PanelBlock.Setting("port"))
+    .AddBlock(PanelBlock.Markdown("*Waiting for the panel...*", key: "state"))   // replaced at run time
+    .AddBlock(PanelBlock.Separator())
+    .AddBlock(PanelBlock.Axis("COCKPIT knob"));
+info.Details = new PluginDetails("Long **Markdown** description", Website: "https://...", Support: "mailto:...", Logo: "res:knob.svg");
+info.Resources["knob.svg"] = bytes;                                               // images named "res:<name>"
+```
+
+- **Markdown**: headings, bold / italic / strikethrough, lists (nested, task items), links, inline and fenced code,
+  quotes, tables, rules and images. Links open in the system browser on a click, only for `http`, `https` and
+  `mailto`. HTML is shown as text, never run.
+- **Images**: PNG or SVG, from `res:<name>` (the plugin's resources: `PluginInfo.Resources`, the C function
+  `resource`) or a data URI (`data:image/png;base64,...`, `data:image/svg+xml,...`), up to 3 MB each (16 MB of
+  resources per plugin). Nothing is loaded from the network. SVG: shapes and paths with solid fills and strokes,
+  groups and transforms. A `themed` image is drawn in the theme's text color (a monochrome icon).
+- **Live text**: `Context.SetText("state", "**Connected** · firmware 2.3")` replaces the Markdown block with that key
+  until the device closes (`""` shows the manifest's text again). Only the newest text travels.
+- **Plugin card**: `PluginInfo.Details` (long Markdown description, website, support address, logo) is shown in
+  Hardware's Plugins tab.
+
+A remote axis may also drive any **writable analog dataref** (an air conditioning temperature selector, a lighting
+knob...) instead of a `ctl.axis.*` function. Flat by default: the raw range linearly onto the dataref's range (from its
+description, for example 18 .. 30 °C; 0 .. 1 when it gives none). The user may enable "Calibrate in Hardware" to set
+its end stops, response curve and output range, or pick another writable analog dataref. Hardware writes the dataref
+only when the value changes, and again after Systems reconnects or restores a state:
+
+```csharp
+if (!Context.ReportRemoteAxis("COCKPIT knob", "overhead.airCond.cockpitTemp", raw, 0, 1023))
+    Datarefs.Write("overhead.airCond.cockpitTemp", 18 + raw * 12.0 / 1023);   // an older Hardware: write it yourself
+```
+
+On a Hardware older than 1.3.0 the blocks, the details and the resources are ignored, `SetText` and
+`ReportRemoteAxis` on a dataref return false, and the device keeps working with the default panel
+(`DeviceContext.PanelsSupported`, `DeviceContext.DatarefAxesSupported`). In C, check `NVAN_HW_HOST_HAS_SET_TEXT(host)`
+and `NVAN_HW_HOST_HAS_DATAREF_AXES(host)`; the manifest's `"layout"` and `"info"` are described in
+`include/nvan_hardware_plugin.h`.
+
 Build it as a native library:
 
 ```sh
@@ -207,6 +256,7 @@ The **Plugin API** has its own version, `MAJOR.MINOR.PATCH`, starting at **1.0.0
 | 1.2.0 | `instructor.stateRestored` (read only, +1 at the end of every state restore Systems applies: IOS situation load, start-up recovery, IOS preset, reposition, air start, ENROUTE jump, aircraft change); Hardware then writes again each plugin's last write of every cockpit control position (switches, selectors, latching pushbuttons, analog settings; not momentaries, `ctl.*` axes and buttons, encoders, knob settings such as `glare.fcu.hdgValue`, options, nor the controls the IOS set-up asks to match: `pedestal.flaps.lever`, `mip.gear.lever`, `pedestal.thrust.lever1` / `2`, `pedestal.speedBrake.lever`, `pedestal.parkingBrake.set`, `pedestal.engine.master1` / `2`). Sync callbacks: the host function `register_sync(context, callback, user)` at the end of the host table (`NVAN_HW_HOST_HAS_REGISTER_SYNC(host)`), called on the plugin thread with `NVAN_HW_SYNC_CONNECTED` (after `on_systems_changed(1)`) or `NVAN_HW_SYNC_STATE_RESTORED` (after the replay); C#: `Datarefs.OnSyncRequested` / `DeviceContext.OnSyncRequested` (`SyncReason`); `instructor.syncAfterRestore` (read only bool, Systems' setting "Sync hardware after a state load", on by default): when 0 Hardware neither writes the positions again nor calls the sync callback with `NVAN_HW_SYNC_STATE_RESTORED` (the counter still increments; `NVAN_HW_SYNC_CONNECTED` unaffected) |
 | 1.2.1 | Aircraft option `rcdr.cvr.recordingTimeOption` (writable int, minutes: 120 CVR 120 min, the default, or 30 CVR 30 min; with 30 the CVR TEST tone `rcdr.cvr.testTone` is continuous while the pb is held, with 120 a short tone then a beep every 4 s). Cabin (CIDS): `cids.cabin.fwdEntryLights` / `aftEntryLights` / `lavLights` (light levels 0 .. 1) and `cids.cabin.smokeAlert` (lavatory smoke indications in the cabin until SMOKE RESET). FAP controls and indications: `cids.fap.lights.fwdEntry` / `aftEntry` (0 OFF, 1 DIM 2, 2 DIM 1, 3 BRT), `cids.fap.lightsMain` (LIGHTS MAIN ON/OFF, momentary), `cids.fap.lavMaint` (LAV MAINT, alternate action), `cids.fap.smokeReset` (SMOKE RESET, momentary), `cids.fap.smoke.lavSmoke` / `lavDetFault`, `cids.fap.water.preselectPct` (25 / 50 / 75 / 100) |
 | 1.2.2 | New aircraft options (writable bool, panel "Aircraft options"; set the option as Systems' Settings tab does, never changed by a situation): `fg.fmaEnhancement.installed` (FMA enhancement, mod P7790: the triple click at once on most FG mode reversions), `fg.apFdTcas.installed` (AP/FD TCAS mode), `signs.noPed.installed` (the SIGNS panel's NO PORTABLE ELEC DEVICE switch instead of NO SMOKING: NO PED memo, NO MOBILE cabin signs), `autobrake.offAlert.installed` (autobrake disengagement awareness: AUTO BRAKE OFF voice, MASTER CAUT and single chime), `fuel.centerTransfer.installed` (centre tank transfer valves and jet pumps, mod J3527, instead of the CTR TK pumps), `aircond.packControllerK9965.installed` (older pack controllers: PACK FAULT / OVHT also at 230 °C four times in a flight). Read only: `cids.fap.starting` (the CIDS director is starting, about 4 minutes after a power-up with normal power) |
+| 1.3.0 | Device panels laid out by the plugin: a device type's `"layout"` blocks (Markdown, images, sections, separators, settings and remote axes placed anywhere; C#: `DeviceTypeInfo.Layout`, `PanelBlock`), the plugin card's `"info"` (Markdown, website, support, logo; C#: `PluginInfo.Details`), images from the plugin's resources (`resource` at the end of the plugin table; C#: `PluginInfo.Resources`) or data URIs, live text with `set_text` at the end of the host table (`NVAN_HW_HOST_HAS_SET_TEXT(host)`; C#: `DeviceContext.SetText`). Remote axes on any writable analog dataref (`NVAN_HW_HOST_HAS_DATAREF_AXES(host)`; C#: `ReportRemoteAxis` with a dataref path, `DeviceContext.DatarefAxesSupported`). Dataref `failures.hyd.ratExtended` (RAT extended; clear = stowed) |
 
 Each plugin declares the **minimum** Plugin API it needs (and a maximum only after a drastic change). It works on every
 product version that provides that API or later within the same MAJOR. NVAN may also mark specific versions compatible
@@ -226,6 +276,7 @@ and disabled (kept installed) while it says they are not compatible.
 
 The binary ABI number in `nvan_hardware_plugin.h` (`NVAN_HW_ABI_VERSION`, 2) is the struct layout version, separate from
 the Plugin API version: functions are only added at the end of the tables, so check that the host has one before calling
-it (for example `NVAN_HW_HOST_HAS_REMOTE_AXIS(host)`, `NVAN_HW_HOST_HAS_REGISTER_SYNC(host)`; the C# helper does it for you:
-`ReportRemoteAxis` and `OnSyncRequested` return false on an older Hardware). A plugin built with an older header loads
-unchanged on a newer Hardware.
+it (for example `NVAN_HW_HOST_HAS_REMOTE_AXIS(host)`, `NVAN_HW_HOST_HAS_REGISTER_SYNC(host)`, `NVAN_HW_HOST_HAS_SET_TEXT(host)`;
+the C# helper does it for you: `ReportRemoteAxis`, `OnSyncRequested` and `SetText` return false on an older Hardware).
+A plugin built with an older header loads unchanged on a newer Hardware, and a newer plugin's extra manifest members
+(`"layout"`, `"info"`) and plugin table entry (`resource`) are ignored by an older Hardware.

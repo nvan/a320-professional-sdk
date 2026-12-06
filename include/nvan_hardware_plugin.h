@@ -40,14 +40,23 @@
  *    interface and the layout is unchanged, so a library built from the older header still loads.
  *    The host table grew on 2026-11-16 (remote_axis, at its end): check NVAN_HW_HOST_HAS_REMOTE_AXIS(host) before
  *    calling it (an older Hardware has a 96-byte table without it). It grew again with Plugin API 1.2.0 (register_sync,
- *    112 bytes): check NVAN_HW_HOST_HAS_REGISTER_SYNC(host). A plugin built with an older header loads unchanged.
+ *    112 bytes): check NVAN_HW_HOST_HAS_REGISTER_SYNC(host), and with Plugin API 1.3.0 (set_text, 120 bytes): check
+ *    NVAN_HW_HOST_HAS_SET_TEXT(host). The plugin table grew with Plugin API 1.3.0 too (resource, at its end: 88 bytes);
+ *    an older Hardware reads only the first 80 bytes and never calls it. A plugin built with an older header loads
+ *    unchanged.
+ *  - Device panel (Plugin API 1.3.0): a device type may lay out its panel in Hardware with "layout" blocks in the
+ *    manifest (Markdown, images, sections, separators, its settings and remote axes where it wants them), update the
+ *    text of a Markdown block at run time with set_text(), and show its own images (resource()). The plugin's card in
+ *    Hardware's Plugins tab shows the manifest's "info" (long Markdown description, website, support, logo). An older
+ *    Hardware ignores "layout" and "info" and shows the panel of before (status, settings, remote axes).
  *  - Sync (Plugin API 1.2.0): register a callback with register_sync() to be told when to write the physical state of
  *    your switches again: when Systems (re)connects and after Systems restored a state (an IOS situation, preset,
  *    reposition...). After a restore Hardware has already written again the last value your plugin wrote to each
  *    cockpit control position (latching pushbuttons, switches, selectors, analog settings), except the controls the
  *    IOS asks the user to match (FLAPS, L/G, thrust levers, speed brake, parking brake, ENG MASTERs).
  *  - Remote axes: a lever, stick, pedal or tiller the plugin reads may be reported with remote_axis() (raw value and its
- *    range) instead of writing its ctl.axis.* dataref; see remote_axis below.
+ *    range) instead of writing its ctl.axis.* dataref; since Plugin API 1.3.0 a potentiometer may also be reported on a
+ *    writable analog dataref (a temperature selector, a lighting knob); see remote_axis below.
  */
 #ifndef NVAN_HARDWARE_PLUGIN_H
 #define NVAN_HARDWARE_PLUGIN_H
@@ -172,7 +181,15 @@ typedef struct nvan_hw_host_api {
      * The user may enable it, per axis, in the device's editor: it is then handled like a joystick axis (any function,
      * end stops, response curve, a lever's detents and reverse zone). Sent to Systems while the device is open; a closed
      * device, or value NaN, releases it (sticks and pedals return to neutral, levers hold). Call it whenever the value
-     * changes (more often is harmless: only changes travel). Do not also write the ctl.axis.* dataref. */
+     * changes (more often is harmless: only changes travel). Do not also write the ctl.axis.* dataref.
+     * Analog datarefs (Plugin API 1.3.0; check NVAN_HW_HOST_HAS_DATAREF_AXES(host)): `function` may instead be a
+     * writable analog dataref of the catalog (kind NVAN_HW_KIND_ANALOG, a number: "overhead.airCond.cockpitTemp",
+     * "glare.intLt.integLt"...). Flat by default: the raw range linearly onto the dataref's range (from its description,
+     * e.g. "18 to 30"; 0..1 when it gives none). Enabled by the user: end stops and response curve like a joystick axis,
+     * the output range editable, and the user may pick another writable analog dataref. Hardware writes the dataref only
+     * when the value changes (at most every 20 ms), again after Systems (re)connects and after a state restore; the axis
+     * holds its last value when released. An older Hardware ignores an axis whose function is not ctl.axis.*: without
+     * NVAN_HW_HOST_HAS_DATAREF_AXES write the dataref yourself (write_number). */
     void (*remote_axis)(void *context, uint32_t device, const char *name, const char *function, double value, double min,
                         double max);
 
@@ -183,6 +200,14 @@ typedef struct nvan_hw_host_api {
      * per plugin: a new call replaces it, callback NULL removes it. `user` is passed back as is. Opt-in: a plugin that
      * never registers keeps on_systems_changed only. */
     void (*register_sync)(void *context, nvan_hw_sync_fn callback, void *user);
+
+    /* (Plugin API 1.3.0; check NVAN_HW_HOST_HAS_SET_TEXT(host) first.) Sets the text of the Markdown block with this
+     * `key` in device `device`'s panel (a "layout" block {"type": "markdown", "key": ..., "text": ...} of its type):
+     * "Connected, firmware 2.3", a live raw value... `markdown` replaces the block's text until the device closes; ""
+     * shows the manifest's text again. Only the newest text per device and key travels (call it as often as you like;
+     * up to 1 MB). Images in it are "res:<name>" resources of the plugin or data URIs. Ignored for a key no block of
+     * the type has. */
+    void (*set_text)(void *context, uint32_t device, const char *key, const char *markdown);
 } nvan_hw_host_api;
 
 /* Whether the host table has remote_axis (Hardware from 2026-11-16 on). */
@@ -192,6 +217,14 @@ typedef struct nvan_hw_host_api {
 /* Whether the host table has register_sync (Plugin API 1.2.0 on). */
 #define NVAN_HW_HOST_HAS_REGISTER_SYNC(host) \
     ((host)->struct_size >= (uint32_t)(offsetof(nvan_hw_host_api, register_sync) + sizeof(void *)) && (host)->register_sync != 0)
+
+/* Whether the host table has set_text (Plugin API 1.3.0 on): that Hardware also lays out "layout" blocks, shows
+ * "info", calls resource() and takes remote axes on writable analog datarefs. */
+#define NVAN_HW_HOST_HAS_SET_TEXT(host) \
+    ((host)->struct_size >= (uint32_t)(offsetof(nvan_hw_host_api, set_text) + sizeof(void *)) && (host)->set_text != 0)
+
+/* Whether remote_axis takes a writable analog dataref as its function (Plugin API 1.3.0 on). */
+#define NVAN_HW_HOST_HAS_DATAREF_AXES(host) (NVAN_HW_HOST_HAS_REMOTE_AXIS(host) && NVAN_HW_HOST_HAS_SET_TEXT(host))
 
 /* Provided by the plugin (returned by nvan_hw_plugin_entry). */
 typedef struct nvan_hw_plugin_api {
@@ -207,9 +240,26 @@ typedef struct nvan_hw_plugin_api {
      *    "deviceTypes": [{                    1..64 types
      *      "id": "fcu", "name": "Example FCU", "description": "...",
      *      "hasConfig": false,                true: a "Config..." button calls open_config
-     *      "settings": [{"key": "port", "label": "Port", "type": "string", "default": "", "help": "..."}]}]}
+     *      "settings": [{"key": "port", "label": "Port", "type": "string", "default": "", "help": "..."}],
      *                                         type: string | number (min, max) | bool | choice ("choices": [...])
+     *      "layout": [ ... ]},                optional, Plugin API 1.3.0: the device panel's blocks, see below
+     *    ],
+     *    "info": {"markdown": "...", "website": "https://...", "support": "https://... or mailto:...",
+     *             "logo": "res:logo.svg"}}   optional, Plugin API 1.3.0: shown on the plugin's card (Plugins tab)
      * Settings are edited by the user in Hardware's device list and passed to open_device.
+     * Layout blocks (Plugin API 1.3.0), shown in this order under the device's status; settings and remote axes no block
+     * places follow at the end as without a layout; no "layout" = the panel of before:
+     *   {"type": "markdown", "text": "## Wiring\nConnect **J1** to ...", "key": "state"}   key optional: set_text target
+     *   {"type": "image", "src": "res:panel.png", "width": 320, "themed": false, "alt": "..."}
+     *        src: "res:<name>" (the plugin's resource function) or "data:image/png;base64,..." / "data:image/svg+xml,...";
+     *        width: maximum pixels (optional); themed: a monochrome SVG drawn in the text color
+     *   {"type": "section", "title": "Connection"}
+     *   {"type": "separator"}
+     *   {"type": "setting", "key": "port"}          one of this type's settings, placed here
+     *   {"type": "axis", "name": "PACK TEMP"}       the remote axis of that name (remote_axis), placed here
+     * Markdown: headings, emphasis, lists, links (opened in the browser: http, https, mailto only), code, quotes,
+     * tables, rules and images ("res:<name>" or data URIs; PNG or SVG, up to 3 MB each). No HTML. A block of a type this
+     * Hardware does not know is skipped (newer plugins on older Hardware); a malformed one refuses the manifest.
      * Plugin API (separate from NVAN_HW_ABI_VERSION, the struct layout): MAJOR.MINOR.PATCH from 1.0.0; PATCH = datarefs
      * added, MINOR = host functions or services added, MAJOR = a change that breaks older plugins (not planned). A
      * plugin works with every product providing minPluginApi or later within the same MAJOR (or below maxPluginApi
@@ -264,6 +314,14 @@ typedef struct nvan_hw_plugin_api {
      * write the current state of switches and selectors again (a restarted Systems starts from its defaults; or do it in
      * a register_sync callback, which also runs after a state restore). */
     void (*on_systems_changed)(int32_t connected);
+
+    /* Optional (Plugin API 1.3.0; NULL when the plugin has no resources). A named resource of the plugin, embedded in
+     * the library: an image (PNG or SVG) that the manifest ("src", "logo", Markdown) or a set_text refers to as
+     * "res:<name>" (1..128 of A-Z a-z 0-9 . _ - /). Returns its bytes and sets *size, or NULL when there is none. The
+     * bytes must stay valid until shutdown() returns (static data). Called on the plugin thread, once per name, soon
+     * after start (and when a set_text names a new one): do not block. Up to 3 MB each, 16 MB in all. An older Hardware
+     * never calls it. */
+    const void *(*resource)(const char *name, uint32_t *size);
 } nvan_hw_plugin_api;
 
 /* The only export. Called once on the plugin thread. Keep `host` (it stays valid until shutdown returns) and return

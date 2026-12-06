@@ -213,12 +213,31 @@ public sealed class DeviceContext
     /// detents, no reverse); the user may enable it per axis to calibrate it like a joystick axis (any function, end
     /// stops, response curve, a lever's detents and reverse zone). Call it on every change (more often is harmless);
     /// <see cref="double.NaN"/> releases it (sticks and pedals return to neutral, levers hold). Returns false when this
-    /// Hardware is older (before 2026-11-16): then write the <c>ctl.axis.*</c> dataref yourself.</summary>
+    /// Hardware is older (before 2026-11-16): then write the <c>ctl.axis.*</c> dataref yourself.
+    /// <para>Plugin API 1.3.0: <paramref name="function"/> may be a writable analog dataref instead
+    /// (<c>"overhead.airCond.cockpitTemp"</c>, <c>"glare.intLt.integLt"</c>...): flat by default onto the dataref's range
+    /// (from its description, else 0..1); the user may calibrate it (end stops, curve, output range) and pick another
+    /// writable analog dataref. Hardware writes the dataref when the value changes. Returns false on an older Hardware
+    /// (<see cref="DatarefAxesSupported"/>): then write the dataref yourself.</para></summary>
     public bool ReportRemoteAxis(string name, string function, double value, double min, double max) =>
         !Closed && PluginExports.RemoteAxis(Handle, name, function, value, min, max);
 
     /// <summary>Whether this Hardware takes remote axes (<see cref="ReportRemoteAxis"/>).</summary>
     public static bool RemoteAxesSupported => PluginExports.HostHasRemoteAxes;
+
+    /// <summary>Whether this Hardware takes remote axes on writable analog datarefs (Plugin API 1.3.0).</summary>
+    public static bool DatarefAxesSupported => PluginExports.HostHasRemoteAxes && PluginExports.HostHasSetText;
+
+    /// <summary>Whether this Hardware shows <see cref="DeviceTypeInfo.Layout"/>, <see cref="PluginInfo.Details"/> and
+    /// <see cref="PluginInfo.Resources"/>, and takes <see cref="SetText"/> (Plugin API 1.3.0). An older one shows its
+    /// default panel and ignores them.</summary>
+    public static bool PanelsSupported => PluginExports.HostHasSetText;
+
+    /// <summary>Sets the text of this device's Markdown block with <paramref name="key"/>
+    /// (<see cref="PanelBlock.Markdown"/>) until the device closes: "Connected, firmware 2.3", a live raw value...; ""
+    /// shows the manifest's text again. Thread-safe; only the newest text travels, so calling it often is harmless.
+    /// Returns false on an older Hardware (show the state in <see cref="SetStatus"/> instead).</summary>
+    public bool SetText(string key, string markdown) => !Closed && PluginExports.SetText(Handle, key, markdown);
 
     /// <summary>Registers <paramref name="callback"/> for "write the physical state of this device's switches again"
     /// (Plugin API 1.2.0, see <see cref="Datarefs.OnSyncRequested"/>): called on the plugin thread when Systems

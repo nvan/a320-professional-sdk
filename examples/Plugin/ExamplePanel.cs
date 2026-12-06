@@ -11,11 +11,17 @@ public static class Exports
     public static nint Entry(nint host) => PluginExports.Start(host, new ExamplePanelPlugin());
 }
 
-// What the plugin adds to Hardware: one device type, a panel with one button and one light. The plugin itself writes
-// the button's dataref and follows the light's dataref. Which datarefs those are is the plugin's own setting: here
-// two text settings the user fills in Hardware's device list, helped by the list the "Config..." button writes.
+// What the plugin adds to Hardware: a panel with one button and one light (the plugin itself writes the button's
+// dataref and follows the light's dataref; which datarefs those are is the plugin's own setting: two text settings the
+// user fills in Hardware's device list, helped by the list the "Config..." button writes), and, since Plugin API 1.3.0,
+// an air conditioning panel that lays out its own page in Hardware: Markdown with an image, a themed SVG embedded in the
+// library, a live status text and a temperature knob reported as a remote axis on a writable analog dataref. On an older
+// Hardware the second type still works: its default panel, and the knob written by the plugin itself.
 public sealed class ExamplePanelPlugin : HardwarePlugin
 {
+    // A small picture of the panel (PNG, 120 x 40) as a data URI in the Markdown.
+    private const string PanelPng = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAAAoCAYAAAA16j4lAAABO0lEQVR42u2cuw3CMBRFswQFDQtQ0iFR0lGwB5swAAswDR0VFWukBqWJrChfxXZu3jvFaeLm5h45spKnFPfH8wd2KSjBieD94QSGQDCCAcGAYEAwIBikBb8/X5kbV8qyWsFViUPkFKqSZfWCx5SZq1ylLCYEh0Vttruasixrwuspi1XKYkJwV6F9paYqVimLCcF9hQ6VGrtYpSzmBLcVNqbUsNhYghWymBA8VOjYUmMUq5QFwQ4EX163pOvH8xXBS2SpxDSJuV6JbYJgBD+jn1inMucEq5KlTU4oae56m9wuydl28NRSU+7gHFncPaIRjGBTgt2dor0KdvMmK2ehSlncvItOeXpWzuLma1LuQpWyuPgevEShSlmY6GCig5ksZrKYqmSqkrlo5qIBwYBgQDAgGGILBv6yAyvkD/cJ95i+V7RqAAAAAElFTkSuQmCC";
+
     public override PluginInfo Info
     {
         get
@@ -27,18 +33,77 @@ public sealed class ExamplePanelPlugin : HardwarePlugin
                 "The pushbutton the button presses (Config... lists them)"));
             type.AddSetting(new SettingInfo("light", "Light dataref", SettingType.String, "glare.masterWarn.capt.lit",
                 "The light that follows a dataref (Config... lists them)"));
-            return new PluginInfo("com.example.panel", "Example panel", "2.0.0")
+            // Plugin API 1.3.0: the panel's page in Hardware, block by block (an older Hardware shows its default panel).
+            var overhead = new DeviceTypeInfo("example-overhead", "Example AIR COND panel", "A temperature knob and a status text");
+            overhead.AddSetting(new SettingInfo("port", "Port", SettingType.String, "", "Where the panel is connected"));
+            overhead
+                .AddBlock(PanelBlock.Image("res:knob.svg", width: 48, themed: true, alt: "Knob"))
+                .AddBlock(PanelBlock.Markdown("## AIR COND panel\nTurn the **COCKPIT** knob: Hardware writes `overhead.airCond.cockpitTemp`. "
+                    + "Enable *Calibrate in Hardware* below to set its end stops and curve.\n\n![The panel](" + PanelPng + ")"))
+                .AddBlock(PanelBlock.Section("Connection"))
+                .AddBlock(PanelBlock.Setting("port"))
+                .AddBlock(PanelBlock.Markdown("*Waiting for the panel...*", key: "state"))
+                .AddBlock(PanelBlock.Separator())
+                .AddBlock(PanelBlock.Axis("COCKPIT knob"));
+            var info = new PluginInfo("com.example.panel", "Example panel", "2.1.0")
             {
                 Vendor = "Example",
-                Description = "NVAN A320 Professional SDK example: one button and one light.",
-                DeviceTypes = { type },
+                Description = "NVAN A320 Professional SDK example: one button and one light, and an air conditioning panel.",
+                DeviceTypes = { type, overhead },
+                Details = new PluginDetails(
+                    "The SDK's example plugin.\n\n- **Example panel**: one button, one light\n- **Example AIR COND panel**: a knob on an analog dataref",
+                    Website: "https://www.example.com/", Support: "mailto:support@example.com", Logo: "res:knob.svg"),
             };
+            info.Resources["knob.svg"] = ReadResource("knob.svg");
+            return info;
         }
     }
 
-    public override HardwareDevice CreateDevice(DeviceTypeInfo type, DeviceSettings settings, DeviceContext context) =>
-        new ExamplePanelDevice(context, settings.GetString("port"), settings.GetString("button", "glare.masterWarn.capt.pressed"),
-            settings.GetString("light", "glare.masterWarn.capt.lit"));
+    // A file embedded in the library (EmbeddedResource in the project).
+    private static byte[] ReadResource(string name)
+    {
+        using var stream = typeof(ExamplePanelPlugin).Assembly.GetManifestResourceStream(name);
+        if (stream is null) return [];
+        using var copy = new MemoryStream();
+        stream.CopyTo(copy);
+        return copy.ToArray();
+    }
+
+    public override HardwareDevice CreateDevice(DeviceTypeInfo type, DeviceSettings settings, DeviceContext context) => type.Id switch
+    {
+        "example-overhead" => new ExampleOverheadDevice(context),
+        _ => new ExamplePanelDevice(context, settings.GetString("port"), settings.GetString("button", "glare.masterWarn.capt.pressed"),
+            settings.GetString("light", "glare.masterWarn.capt.lit")),
+    };
+}
+
+// The air conditioning panel (Plugin API 1.3.0). No real hardware: the knob turns slowly by itself. Replace Read() with
+// your device's analog input.
+public sealed class ExampleOverheadDevice : HardwareDevice
+{
+    private const string Dataref = "overhead.airCond.cockpitTemp";   // writable analog, 18 .. 30 °C
+    private readonly Stopwatch _clock = Stopwatch.StartNew();
+    private int _lastRaw = -1;
+
+    public ExampleOverheadDevice(DeviceContext context) : base(context)
+    {
+        Context.SetStatus(true, "Connected (simulated)");
+    }
+
+    // The knob's raw reading, 0..1023.
+    private int Read() => (int)(512 + 400 * Math.Sin(_clock.Elapsed.TotalSeconds / 4));
+
+    public override void Update()
+    {
+        var raw = Read();
+        if (raw == _lastRaw) return;
+        _lastRaw = raw;
+        // Hardware 1.3.0 calibrates the knob and writes the dataref in its range; an older one returns false: write it
+        // ourselves (18 .. 30 °C).
+        if (!Context.ReportRemoteAxis("COCKPIT knob", Dataref, raw, 0, 1023)) Datarefs.Write(Dataref, 18 + raw * 12.0 / 1023);
+        // The live text under "Connection"; false on an older Hardware (the status line shows the state there).
+        if (!Context.SetText("state", $"**Connected** · knob raw `{raw}`")) Context.SetStatus(true, $"Connected (simulated), knob {raw}");
+    }
 }
 
 // One panel the user added. Update() runs on the plugin thread every 10 ms: read the hardware there, without blocking.

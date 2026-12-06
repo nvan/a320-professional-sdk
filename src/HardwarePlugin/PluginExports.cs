@@ -35,6 +35,7 @@ public static unsafe class PluginExports
         public delegate* unmanaged<void*, int> SystemsConnected;
         public delegate* unmanaged<void*, uint, byte*, byte*, double, double, double, void> RemoteAxis;   // since 2026-11-16 (grown table)
         public delegate* unmanaged<void*, delegate* unmanaged<void*, int, void>, void*, void> RegisterSync;   // Plugin API 1.2.0 (grown table)
+        public delegate* unmanaged<void*, uint, byte*, byte*, void> SetText;   // Plugin API 1.3.0 (grown table)
     }
 
     // The host table of the first ABI 2 Hardware (up to SystemsConnected): 2 × u32 + context + 10 functions; with
@@ -43,6 +44,7 @@ public static unsafe class PluginExports
     private const uint HostApiBaseSize = 96;
     private const uint HostApiRemoteAxisSize = 104;
     private const uint HostApiRegisterSyncSize = 112;
+    private const uint HostApiSetTextSize = 120;   // Plugin API 1.3.0: set_text, panel blocks, resources, axes on datarefs
 
     [StructLayout(LayoutKind.Sequential)]
     private struct PluginApi
@@ -58,6 +60,7 @@ public static unsafe class PluginExports
         public delegate* unmanaged<uint, int, double, byte*, void> OnDataref;
         public delegate* unmanaged<void> OnCatalogChanged;
         public delegate* unmanaged<int, void> OnSystemsChanged;
+        public delegate* unmanaged<byte*, uint*, void*> Resource;   // Plugin API 1.3.0 (grown table; an older Hardware reads 80 bytes)
     }
 
     [StructLayout(LayoutKind.Sequential)]
@@ -131,6 +134,15 @@ public static unsafe class PluginExports
             api->OnDataref = &OnDataref;
             api->OnCatalogChanged = &OnCatalogChanged;
             api->OnSystemsChanged = &OnSystemsChanged;
+            // Resources (images "res:<name>"): native copies kept for the life of the process.
+            foreach (var (name, bytes) in _info.Resources)
+            {
+                if (bytes is not { Length: > 0 }) continue;
+                var data = (byte*)NativeMemory.Alloc((nuint)bytes.Length);
+                bytes.CopyTo(new Span<byte>(data, bytes.Length));
+                NativeResources[name] = ((nint)data, (uint)bytes.Length);
+            }
+            if (NativeResources.Count > 0) api->Resource = &Resource;
             return (nint)api;
         }
         catch (Exception e)
@@ -138,6 +150,26 @@ public static unsafe class PluginExports
             Log(LogLevel.Error, $"The plugin failed to start: {e}");
             return 0;
         }
+    }
+
+    private static readonly Dictionary<string, (nint Data, uint Size)> NativeResources = new(StringComparer.Ordinal);
+
+    [UnmanagedCallersOnly]
+    private static void* Resource(byte* name, uint* size)
+    {
+        try
+        {
+            if (NativeResources.TryGetValue(Utf8(name), out var resource))
+            {
+                if (size is not null) *size = resource.Size;
+                return (void*)resource.Data;
+            }
+        }
+        catch
+        {
+        }
+        if (size is not null) *size = 0;
+        return null;
     }
 
     [UnmanagedCallersOnly]
@@ -521,11 +553,34 @@ public static unsafe class PluginExports
         }
     }
 
+    // Whether this Hardware has set_text (Plugin API 1.3.0 on): it also lays out the manifest's blocks, shows "info",
+    // reads the resources and takes remote axes on writable analog datarefs.
+    internal static bool HostHasSetText
+    {
+        get
+        {
+            var host = _host;
+            return host is not null && host->StructSize >= HostApiSetTextSize && host->SetText is not null;
+        }
+    }
+
+    internal static bool SetText(uint device, string key, string markdown)
+    {
+        var host = _host;
+        if (host is null || !HostHasSetText || string.IsNullOrEmpty(key)) return false;
+        var k = Utf8Z(key);
+        var m = Utf8Z(markdown ?? "");
+        fixed (byte* kk = k, mm = m) host->SetText(host->Context, device, kk, mm);
+        return true;
+    }
+
     internal static bool RemoteAxis(uint device, string name, string function, double value, double min, double max)
     {
         var host = _host;
         if (host is null || host->StructSize < HostApiRemoteAxisSize || host->RemoteAxis is null
             || string.IsNullOrEmpty(name) || string.IsNullOrEmpty(function)) return false;
+        // An older Hardware ignores an axis on a dataref (not ctl.axis.*): the caller writes the dataref itself.
+        if (!function.StartsWith("ctl.axis.", StringComparison.Ordinal) && !HostHasSetText) return false;
         var n = Utf8Z(name);
         var f = Utf8Z(function);
         fixed (byte* nn = n, ff = f) host->RemoteAxis(host->Context, device, nn, ff, value, min, max);
