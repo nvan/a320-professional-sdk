@@ -1,6 +1,6 @@
 # Datarefs
 
-Every dataref of NVAN A320 Professional (4874), grouped by panel or system. Generated from Systems' catalog;
+Every dataref of NVAN A320 Professional (4897), grouped by panel or system. Generated from Systems' catalog;
 a running Systems lists the same at `http://<address>:8080/api` and over the WebSocket (`{"op":"catalog"}`).
 
 Access: **read** (only Systems writes it), **write** (a plugin or client may write it), **momentary** (a
@@ -18,7 +18,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 - [Air systems (indications)](#air-systems-indications) (23)
 - [Aircraft](#aircraft) (12)
 - [Aircraft (sound sources)](#aircraft-sound-sources) (22)
-- [Aircraft options](#aircraft-options) (29)
+- [Aircraft options](#aircraft-options) (30)
 - [APU (indications)](#apu-indications) (14)
 - [ATSU](#atsu) (7)
 - [Audio management (AMU)](#audio-management-amu) (70)
@@ -27,7 +27,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 - [CIDS / FAP (cabin)](#cids--fap-cabin) (32)
 - [Circuit breakers / 105VU](#circuit-breakers--105vu) (16)
 - [Circuit breakers / 106VU](#circuit-breakers--106vu) (14)
-- [Circuit breakers / 121VU](#circuit-breakers--121vu) (188)
+- [Circuit breakers / 121VU](#circuit-breakers--121vu) (189)
 - [Circuit breakers / 122VU](#circuit-breakers--122vu) (140)
 - [Circuit breakers / 123VU](#circuit-breakers--123vu) (36)
 - [Circuit breakers / 124VU](#circuit-breakers--124vu) (6)
@@ -55,7 +55,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 - [Failures / CFDS](#failures--cfds) (1)
 - [Failures / Circuit breakers](#failures--circuit-breakers) (505)
 - [Failures / Clock](#failures--clock) (1)
-- [Failures / Communications](#failures--communications) (20)
+- [Failures / Communications](#failures--communications) (22)
 - [Failures / Doors](#failures--doors) (6)
 - [Failures / EIS](#failures--eis) (17)
 - [Failures / Electrical](#failures--electrical) (30)
@@ -67,10 +67,10 @@ for texts, else what a running Systems reported when the list was made (cold and
 - [Failures / FCU](#failures--fcu) (2)
 - [Failures / Fire](#failures--fire) (48)
 - [Failures / Flight controls](#failures--flight-controls) (66)
-- [Failures / FMGC](#failures--fmgc) (3)
+- [Failures / FMGC](#failures--fmgc) (4)
 - [Failures / Fuel](#failures--fuel) (31)
 - [Failures / FWS](#failures--fws) (4)
-- [Failures / Hydraulic](#failures--hydraulic) (17)
+- [Failures / Hydraulic](#failures--hydraulic) (18)
 - [Failures / Ice and rain](#failures--ice-and-rain) (6)
 - [Failures / ISIS](#failures--isis) (5)
 - [Failures / Landing gear](#failures--landing-gear) (31)
@@ -81,7 +81,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 - [Failures / Pneumatic](#failures--pneumatic) (38)
 - [Failures / Pressurization](#failures--pressurization) (6)
 - [Failures / Probe / window heat](#failures--probe--window-heat) (23)
-- [Failures / Radio](#failures--radio) (24)
+- [Failures / Radio](#failures--radio) (29)
 - [Failures / Recorders](#failures--recorders) (3)
 - [Failures / Surveillance](#failures--surveillance) (9)
 - [Failures / Ventilation](#failures--ventilation) (13)
@@ -201,9 +201,9 @@ for texts, else what a running Systems reported when the list was made (cold and
 - [Pedestal / WEATHER RADAR](#pedestal--weather-radar) (7)
 - [Performance](#performance) (30)
 - [Performance calculators (API)](#performance-calculators-api) (112)
-- [Radio (receivers)](#radio-receivers) (50)
+- [Radio (receivers)](#radio-receivers) (60)
 - [Radio (simulator)](#radio-simulator) (4)
-- [Radio (transmission)](#radio-transmission) (10)
+- [Radio (transmission)](#radio-transmission) (12)
 - [Rain removal](#rain-removal) (12)
 - [Recorders](#recorders) (5)
 - [Relays (read-only discretes)](#relays-read-only-discretes) (35)
@@ -453,6 +453,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `overhead.adirs.cdu.installed` | bool | service | write | `0` | ADIRS panel variant (aircraft option saved in systems.json): 0 = the panel without CDU (2019 FCOM: IR pbs FAULT/OFF), 1 = the older panel with the ADIRS CDU (2006 FCOM 1.34.10: display, DATA and SYS selectors, keyboard, IR lights FAULT/ALIGN) |
 | `oxygen.secondBottle.installed` | bool | service | write | `0` | Fixed second cockpit oxygen bottle installed (equipment item; the A320neo's): CAPT and F/O bottles, two pressures on the SD DOOR/OXY page |
 | `radio.gls.installed` | bool | service | write | `0` | GLS (GBAS landing system) installed (aircraft option saved in systems.json, off by default: not on the aircraft of the 2019 FCOM): MMR GLS channels, GLS approaches with LOC / G/S and the FMA AUTOLAND capability |
+| `radio.hf2.installed` | bool | service | write | `1` | Second HF transceiver installed (aircraft option; fitted on both airframes by default, HF 1 always fitted): the RMP HF 2 key, the ACP HF 2 transmission key and reception knob, C/B 1RE2 (121VU L13). Off: HF 2 keys inert, a blanking plug at the C/B |
 | `rcdr.cvr.recordingTimeOption` | int | service | write | `120` | CVR recording time (aircraft option), minutes: 120 CVR 120 min (default: keeps the last 2 h; CVR TEST: a short tone, then a beep every 4 s while held), 30 CVR 30 min (CVR TEST: a continuous tone while held). Another value is taken as the nearest of the two |
 | `rops.installed` | bool | service | write | `1` | ROW / ROP (runway overrun prevention) installed (aircraft option saved in systems.json, on by default: the aircraft of the 2019 FCOM have it; mandatory on the A320neo, where a write of 0 is refused): the PFD ROW / ROP messages and voices, SURV ROW/ROP LOST, STATUS INOP SYS ROW/ROP |
 | `rops.standard` | int | service | write | `0` | ROW / ROP standard (equipment piece saved in systems.json): 0 Step 2 (DRY and WET computed: amber IF WET: RWY TOO SHORT), 1 Step 2+ (ROW/ROP runway condition selector WXR / WET / DRY on the centre panel, ROW/ROP OFF pb on the overhead, runway condition on the NDs, amber RWY TOO SHORT). Step 2 on the A320ceo, Step 2+ on the A320neo by default |
@@ -620,7 +621,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `cids.fap.smoke.lavDetFault` | bool | output | read | `0` | FAP SMOKE DETECTION: lavatory smoke detection fault |
 | `cids.fap.smoke.lavSmoke` | bool | output | read | `0` | FAP SMOKE DETECTION: lavatory smoke detected (shown while detected, whatever SMOKE RESET) |
 | `cids.fap.smokeReset` | bool | pushbutton | momentary | `0` | FAP SMOKE RESET hard key: resets the cabin lavatory smoke indications (the FAP keeps showing the smoke; 1 = pressed) |
-| `cids.fap.starting` | bool | output | read | `0` | CIDS powering up: a director powered and starting, none working yet (about 4 min with normal power, a few seconds on DC ESS alone); the FAP shows its power-up screen |
+| `cids.fap.starting` | bool | output | read | `0` | CIDS powering up: a director powered and starting, none working yet (about 1.2 s; about 4 min after a CIDS reset, C/Bs pulled); the FAP shows its power-up screen |
 | `cids.fap.tempTrimAft` | float | analog | write | `0` | FAP cabin temperature control, AFT CABIN zone: offset to the cockpit selection (°C, -2.5..+2.5; reset to 0 when the CIDS is lost) |
 | `cids.fap.tempTrimFwd` | float | analog | write | `0` | FAP cabin temperature control, FWD CABIN zone: offset to the cockpit selection (°C, -2.5..+2.5; reset to 0 when the CIDS is lost) |
 | `cids.fap.waste.levelPct` | float | output | read | `-1` | Waste tank level on the FAP (%, -1 = not available) |
@@ -738,6 +739,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `cb.121vu.1qj` | bool | switch | write | `0` | C/B 1QJ FUEL HI LVL SPLY (121VU L25, monitored): 1 = out (pulled or tripped) |
 | `cb.121vu.1qu` | bool | switch | write | `0` | C/B 1QU FUEL RFL/DFL XFR DEFUEL VALVE (121VU L23, monitored): 1 = out (pulled or tripped) |
 | `cb.121vu.1re2` | bool | switch | write | `0` | C/B 1RE2 COM HF 2 (121VU L13, monitored): 1 = out (pulled or tripped) |
+| `cb.121vu.1re2.fitted` | int | output | read | `1` | C/B 1RE2 COM HF 2 (121VU L13) of optional equipment (fit=hf2): 1 = fitted, 0 = not fitted (blanking plug at its position), 2 = not fitted (dummy C/B, no function) |
 | `cb.121vu.1rp2` | bool | switch | write | `0` | C/B 1RP2 NAV ADF 2 (121VU K2, monitored): 1 = out (pulled or tripped) |
 | `cb.121vu.1rt2` | bool | switch | write | `0` | C/B 1RT2 NAV ILS 2 (121VU K9, monitored): 1 = out (pulled or tripped) |
 | `cb.121vu.1sa1` | bool | switch | write | `0` | C/B 1SA1 NAV RAD ALTM 1 (121VU K11, monitored): 1 = out (pulled or tripped) |
@@ -2104,6 +2106,8 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `failures.com.pttFoHandMic` | bool | failure | write | `0` | F/O hand mike PTT jammed in transmit (COM SINGLE PTT STUCK) |
 | `failures.com.pttFoSidestick` | bool | failure | write | `0` | F/O sidestick radio selector jammed in transmit (COM SINGLE PTT STUCK) |
 | `failures.com.selcal` | bool | failure | write | `0` | SELCAL decoder failure (no CALL light, no SELCAL buzzer) |
+| `failures.radio.hf1StuckTx` | bool | failure | write | `0` | HF 1 transceiver stuck transmitting (COM HF 1 EMITTING) |
+| `failures.radio.hf2StuckTx` | bool | failure | write | `0` | HF 2 transceiver stuck transmitting (COM HF 2 EMITTING) |
 | `failures.radio.vhf1StuckTx` | bool | failure | write | `0` | VHF 1 transceiver stuck transmitting (COM VHF 1 EMITTING) |
 | `failures.radio.vhf2StuckTx` | bool | failure | write | `0` | VHF 2 transceiver stuck transmitting (COM VHF 2 EMITTING) |
 | `failures.radio.vhf3StuckTx` | bool | failure | write | `0` | VHF 3 transceiver stuck transmitting (COM VHF 3 EMITTING) |
@@ -2538,6 +2542,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 | Dataref | Type | Kind | Access | Sample value | Description |
 | --- | --- | --- | --- | --- | --- |
 | `failures.autoFlt.athrLock` | bool | failure | write | `0` | A/THR lost: instinctive disconnect pb held > 15 s (A/THR and alpha floor lost; clear = reset, otherwise until an FMGC power-up on ground) |
+| `failures.autoFlt.athrNoRearm` | bool | failure | write | `0` | A/THR cannot be rearmed until airborne or FDs reset (thrust levers back to IDLE after FLX/TOGA on ground) |
 | `failures.fmgc.fmgc1` | bool | failure | write | `0` | FMGC 1 failure |
 | `failures.fmgc.fmgc2` | bool | failure | write | `0` | FMGC 2 failure |
 
@@ -2601,6 +2606,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `failures.hyd.gRsvrOvht` | bool | failure | write | `0` | Green fluid overheat |
 | `failures.hyd.ptu` | bool | failure | write | `0` | PTU failure (does not run) |
 | `failures.hyd.rat` | bool | failure | write | `0` | RAT pump failure |
+| `failures.hyd.ratExtended` | bool | failure | write | `0` | RAT extended (AC BUS 1 + 2 lost in flight, RAT MAN ON or EMER ELEC MAN ON; clear = stowed, in flight too) |
 | `failures.hyd.yEdp` | bool | failure | write | `0` | Engine 2 pump (yellow) failure |
 | `failures.hyd.yElecPump` | bool | failure | write | `0` | Yellow electric pump failure |
 | `failures.hyd.yElecPumpOvht` | bool | failure | write | `0` | Yellow electric pump overheat |
@@ -2804,12 +2810,17 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `failures.nav.gps2Fault` | bool | failure | write | `0` | GPS 2 receiver failed (detected: NAV GPS 2 FAULT, the ADIRUs use the other GPS) |
 | `failures.nav.gps2PosError` | bool | failure | write | `0` | GPS 2 position error, undetected (Value: NM, default 1): GPIRS / FM position wrong, NAV FM/GPS POS DISAGREE |
 | `failures.nav.gpsIntegrityLost` | bool | failure | write | `0` | GPS integrity lost (satellite constellation degraded, HIL too high): GPS PRIMARY LOST, IRS only navigation |
+| `failures.nav.gpsJamming` | bool | failure | write | `0` | GPS jamming: both GPS receivers lose the satellites (no position, no GPS time; GPS PRIMARY LOST); after a long jamming the receivers go to FAULT (NAV GPS 1(2) FAULT), cleared with the jamming |
+| `failures.nav.gpsSpoofingFast` | bool | failure | write | `0` | GPS spoofing, fast: false position walking off the track up to 120 kt (rejected by the ADIRUs), GPS time 3 h ahead, GPS altitude falling to the ground (undue TAWS alerts) |
+| `failures.nav.gpsSpoofingSlow` | bool | failure | write | `0` | GPS spoofing, slow: false position walking off the track at 30 kt (never rejected), GPS time 3 h ahead, true GPS altitude |
 | `failures.radio.adf1` | bool | failure | write | `0` | ADF 1 receiver failure |
 | `failures.radio.adf2` | bool | failure | write | `0` | ADF 2 receiver failure |
 | `failures.radio.dme1` | bool | failure | write | `0` | DME 1 interrogator failure |
 | `failures.radio.dme2` | bool | failure | write | `0` | DME 2 interrogator failure |
 | `failures.radio.fls1` | bool | failure | write | `0` | FLS 1 failure (FLS option): MMR 1 computes no F-LOC / F-G/S deviation (NAV FLS 1 FAULT) |
 | `failures.radio.fls2` | bool | failure | write | `0` | FLS 2 failure (FLS option): MMR 2 computes no F-LOC / F-G/S deviation (NAV FLS 2 FAULT) |
+| `failures.radio.hf1` | bool | failure | write | `0` | HF 1 transceiver failure |
+| `failures.radio.hf2` | bool | failure | write | `0` | HF 2 transceiver failure |
 | `failures.radio.mmr1` | bool | failure | write | `0` | MMR 1 failure |
 | `failures.radio.mmr2` | bool | failure | write | `0` | MMR 2 failure |
 | `failures.radio.ra1` | bool | failure | write | `0` | Radio altimeter 1 failure |
@@ -3607,7 +3618,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `hyd.rat.turbineRpm` | float | output | read | `0` | RAT turbine speed (rpm; 0 stowed or without airflow; ESTIMATED governed 6000 rpm from 140 kt) |
 | `hyd.yellow.pressurePsi` | float | output | read | `0` | Yellow hydraulic system pressure (psi) |
 | `hyd.yellow.reservoirL` | float | output | read | `12.5` | Yellow reservoir fluid quantity (litres; normal 12.5, low level 3.5; the HYD SD reservoir indicator: scale top = the normal level, pointer at reservoirL / normal (stops at 1.1), LOW LEVEL mark at low / normal, amber below the low level) |
-| `hyd.yellowElecPump.lowPressure` | bool | output | read | `1` | Yellow electric pump pressure switch LO (≤ 1450 psi, reset ≥ 1750 psi; the SD shows no LO for it) |
+| `hyd.yellowElecPump.lowPressure` | bool | output | read | `1` | Yellow electric pump LO PR: pump ON and yellow system ≤ 1450 psi (reset ≥ 1750 psi), Y ENG PUMP and PTU not delivering (no pump pressure switch) |
 
 ## Instructor
 
@@ -3800,7 +3811,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `load.paxTotal` | int | output | read | `0` | Passengers on board |
 | `load.payloadKg` | float | output | read | `0` | Total traffic load (kg: passengers, bags and cargo) |
 | `load.zfwCgMac` | float | output | read | `27.0` | Zero fuel weight CG (% MAC) |
-| `load.zfwKg` | float | output | read | `42500` | Zero fuel weight (kg: OEW 42500 CFM / 42700 IAE + traffic load) |
+| `load.zfwKg` | float | output | read | `42500` | Zero fuel weight (kg: DOW + traffic load; DOW = OEW 42500 CFM / 42700 IAE with a full potable water tank and an empty waste tank, corrected for the water and waste on board) |
 
 ## Main instrument panel / BKUP SPD/ALT
 
@@ -3829,31 +3840,31 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `mip.dcdu1.key.print` | bool | pushbutton | momentary | `0` | DCDU 1 key PRINT (momentary: 1 while held) |
 | `mip.dcdu1.line01.color` | string | output | read | `"WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW"` | DCDU 1 screen line 1: one color letter per character (W C G A M Y R), upper case large, lower case small |
 | `mip.dcdu1.line01.reverse` | string | output | read | `"                              "` | DCDU 1 screen line 1: 'R' under the characters shown in reverse video (filled box of their color, black text) |
-| `mip.dcdu1.line01.text` | string | output | read | `"                              "` | DCDU 1 screen line 1: its 30 monospace characters (blank while dark), for hardware that shows text |
+| `mip.dcdu1.line01.text` | string | output | read | `"                            "` | DCDU 1 screen line 1: its 28 monospace characters (blank while dark; lines 2-6, the message, use the first 24), for hardware that shows text |
 | `mip.dcdu1.line02.color` | string | output | read | `"WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW"` | DCDU 1 screen line 2: one color letter per character (W C G A M Y R), upper case large, lower case small |
 | `mip.dcdu1.line02.reverse` | string | output | read | `"                              "` | DCDU 1 screen line 2: 'R' under the characters shown in reverse video (filled box of their color, black text) |
-| `mip.dcdu1.line02.text` | string | output | read | `"                              "` | DCDU 1 screen line 2: its 30 monospace characters (blank while dark), for hardware that shows text |
+| `mip.dcdu1.line02.text` | string | output | read | `"                            "` | DCDU 1 screen line 2: its 28 monospace characters (blank while dark; lines 2-6, the message, use the first 24), for hardware that shows text |
 | `mip.dcdu1.line03.color` | string | output | read | `"WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW"` | DCDU 1 screen line 3: one color letter per character (W C G A M Y R), upper case large, lower case small |
 | `mip.dcdu1.line03.reverse` | string | output | read | `"                              "` | DCDU 1 screen line 3: 'R' under the characters shown in reverse video (filled box of their color, black text) |
-| `mip.dcdu1.line03.text` | string | output | read | `"                              "` | DCDU 1 screen line 3: its 30 monospace characters (blank while dark), for hardware that shows text |
+| `mip.dcdu1.line03.text` | string | output | read | `"                            "` | DCDU 1 screen line 3: its 28 monospace characters (blank while dark; lines 2-6, the message, use the first 24), for hardware that shows text |
 | `mip.dcdu1.line04.color` | string | output | read | `"WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW"` | DCDU 1 screen line 4: one color letter per character (W C G A M Y R), upper case large, lower case small |
 | `mip.dcdu1.line04.reverse` | string | output | read | `"                              "` | DCDU 1 screen line 4: 'R' under the characters shown in reverse video (filled box of their color, black text) |
-| `mip.dcdu1.line04.text` | string | output | read | `"                              "` | DCDU 1 screen line 4: its 30 monospace characters (blank while dark), for hardware that shows text |
+| `mip.dcdu1.line04.text` | string | output | read | `"                            "` | DCDU 1 screen line 4: its 28 monospace characters (blank while dark; lines 2-6, the message, use the first 24), for hardware that shows text |
 | `mip.dcdu1.line05.color` | string | output | read | `"WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW"` | DCDU 1 screen line 5: one color letter per character (W C G A M Y R), upper case large, lower case small |
 | `mip.dcdu1.line05.reverse` | string | output | read | `"                              "` | DCDU 1 screen line 5: 'R' under the characters shown in reverse video (filled box of their color, black text) |
-| `mip.dcdu1.line05.text` | string | output | read | `"                              "` | DCDU 1 screen line 5: its 30 monospace characters (blank while dark), for hardware that shows text |
+| `mip.dcdu1.line05.text` | string | output | read | `"                            "` | DCDU 1 screen line 5: its 28 monospace characters (blank while dark; lines 2-6, the message, use the first 24), for hardware that shows text |
 | `mip.dcdu1.line06.color` | string | output | read | `"WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW"` | DCDU 1 screen line 6: one color letter per character (W C G A M Y R), upper case large, lower case small |
 | `mip.dcdu1.line06.reverse` | string | output | read | `"                              "` | DCDU 1 screen line 6: 'R' under the characters shown in reverse video (filled box of their color, black text) |
-| `mip.dcdu1.line06.text` | string | output | read | `"                              "` | DCDU 1 screen line 6: its 30 monospace characters (blank while dark), for hardware that shows text |
+| `mip.dcdu1.line06.text` | string | output | read | `"                            "` | DCDU 1 screen line 6: its 28 monospace characters (blank while dark; lines 2-6, the message, use the first 24), for hardware that shows text |
 | `mip.dcdu1.line07.color` | string | output | read | `"WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW"` | DCDU 1 screen line 7: one color letter per character (W C G A M Y R), upper case large, lower case small |
 | `mip.dcdu1.line07.reverse` | string | output | read | `"                              "` | DCDU 1 screen line 7: 'R' under the characters shown in reverse video (filled box of their color, black text) |
-| `mip.dcdu1.line07.text` | string | output | read | `"                              "` | DCDU 1 screen line 7: its 30 monospace characters (blank while dark), for hardware that shows text |
+| `mip.dcdu1.line07.text` | string | output | read | `"                            "` | DCDU 1 screen line 7: its 28 monospace characters (blank while dark; lines 2-6, the message, use the first 24), for hardware that shows text |
 | `mip.dcdu1.line08.color` | string | output | read | `"WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW"` | DCDU 1 screen line 8: one color letter per character (W C G A M Y R), upper case large, lower case small |
 | `mip.dcdu1.line08.reverse` | string | output | read | `"                              "` | DCDU 1 screen line 8: 'R' under the characters shown in reverse video (filled box of their color, black text) |
-| `mip.dcdu1.line08.text` | string | output | read | `"                              "` | DCDU 1 screen line 8: its 30 monospace characters (blank while dark), for hardware that shows text |
+| `mip.dcdu1.line08.text` | string | output | read | `"                            "` | DCDU 1 screen line 8: its 28 monospace characters (blank while dark; lines 2-6, the message, use the first 24), for hardware that shows text |
 | `mip.dcdu1.line09.color` | string | output | read | `"WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW"` | DCDU 1 screen line 9: one color letter per character (W C G A M Y R), upper case large, lower case small |
 | `mip.dcdu1.line09.reverse` | string | output | read | `"                              "` | DCDU 1 screen line 9: 'R' under the characters shown in reverse video (filled box of their color, black text) |
-| `mip.dcdu1.line09.text` | string | output | read | `"                              "` | DCDU 1 screen line 9: its 30 monospace characters (blank while dark), for hardware that shows text |
+| `mip.dcdu1.line09.text` | string | output | read | `"                            "` | DCDU 1 screen line 9: its 28 monospace characters (blank while dark; lines 2-6, the message, use the first 24), for hardware that shows text |
 
 ## Main instrument panel / DCDU 2
 
@@ -3873,31 +3884,31 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `mip.dcdu2.key.print` | bool | pushbutton | momentary | `0` | DCDU 2 key PRINT (momentary: 1 while held) |
 | `mip.dcdu2.line01.color` | string | output | read | `"WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW"` | DCDU 2 screen line 1: one color letter per character (W C G A M Y R), upper case large, lower case small |
 | `mip.dcdu2.line01.reverse` | string | output | read | `"                              "` | DCDU 2 screen line 1: 'R' under the characters shown in reverse video (filled box of their color, black text) |
-| `mip.dcdu2.line01.text` | string | output | read | `"                              "` | DCDU 2 screen line 1: its 30 monospace characters (blank while dark), for hardware that shows text |
+| `mip.dcdu2.line01.text` | string | output | read | `"                            "` | DCDU 2 screen line 1: its 28 monospace characters (blank while dark; lines 2-6, the message, use the first 24), for hardware that shows text |
 | `mip.dcdu2.line02.color` | string | output | read | `"WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW"` | DCDU 2 screen line 2: one color letter per character (W C G A M Y R), upper case large, lower case small |
 | `mip.dcdu2.line02.reverse` | string | output | read | `"                              "` | DCDU 2 screen line 2: 'R' under the characters shown in reverse video (filled box of their color, black text) |
-| `mip.dcdu2.line02.text` | string | output | read | `"                              "` | DCDU 2 screen line 2: its 30 monospace characters (blank while dark), for hardware that shows text |
+| `mip.dcdu2.line02.text` | string | output | read | `"                            "` | DCDU 2 screen line 2: its 28 monospace characters (blank while dark; lines 2-6, the message, use the first 24), for hardware that shows text |
 | `mip.dcdu2.line03.color` | string | output | read | `"WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW"` | DCDU 2 screen line 3: one color letter per character (W C G A M Y R), upper case large, lower case small |
 | `mip.dcdu2.line03.reverse` | string | output | read | `"                              "` | DCDU 2 screen line 3: 'R' under the characters shown in reverse video (filled box of their color, black text) |
-| `mip.dcdu2.line03.text` | string | output | read | `"                              "` | DCDU 2 screen line 3: its 30 monospace characters (blank while dark), for hardware that shows text |
+| `mip.dcdu2.line03.text` | string | output | read | `"                            "` | DCDU 2 screen line 3: its 28 monospace characters (blank while dark; lines 2-6, the message, use the first 24), for hardware that shows text |
 | `mip.dcdu2.line04.color` | string | output | read | `"WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW"` | DCDU 2 screen line 4: one color letter per character (W C G A M Y R), upper case large, lower case small |
 | `mip.dcdu2.line04.reverse` | string | output | read | `"                              "` | DCDU 2 screen line 4: 'R' under the characters shown in reverse video (filled box of their color, black text) |
-| `mip.dcdu2.line04.text` | string | output | read | `"                              "` | DCDU 2 screen line 4: its 30 monospace characters (blank while dark), for hardware that shows text |
+| `mip.dcdu2.line04.text` | string | output | read | `"                            "` | DCDU 2 screen line 4: its 28 monospace characters (blank while dark; lines 2-6, the message, use the first 24), for hardware that shows text |
 | `mip.dcdu2.line05.color` | string | output | read | `"WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW"` | DCDU 2 screen line 5: one color letter per character (W C G A M Y R), upper case large, lower case small |
 | `mip.dcdu2.line05.reverse` | string | output | read | `"                              "` | DCDU 2 screen line 5: 'R' under the characters shown in reverse video (filled box of their color, black text) |
-| `mip.dcdu2.line05.text` | string | output | read | `"                              "` | DCDU 2 screen line 5: its 30 monospace characters (blank while dark), for hardware that shows text |
+| `mip.dcdu2.line05.text` | string | output | read | `"                            "` | DCDU 2 screen line 5: its 28 monospace characters (blank while dark; lines 2-6, the message, use the first 24), for hardware that shows text |
 | `mip.dcdu2.line06.color` | string | output | read | `"WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW"` | DCDU 2 screen line 6: one color letter per character (W C G A M Y R), upper case large, lower case small |
 | `mip.dcdu2.line06.reverse` | string | output | read | `"                              "` | DCDU 2 screen line 6: 'R' under the characters shown in reverse video (filled box of their color, black text) |
-| `mip.dcdu2.line06.text` | string | output | read | `"                              "` | DCDU 2 screen line 6: its 30 monospace characters (blank while dark), for hardware that shows text |
+| `mip.dcdu2.line06.text` | string | output | read | `"                            "` | DCDU 2 screen line 6: its 28 monospace characters (blank while dark; lines 2-6, the message, use the first 24), for hardware that shows text |
 | `mip.dcdu2.line07.color` | string | output | read | `"WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW"` | DCDU 2 screen line 7: one color letter per character (W C G A M Y R), upper case large, lower case small |
 | `mip.dcdu2.line07.reverse` | string | output | read | `"                              "` | DCDU 2 screen line 7: 'R' under the characters shown in reverse video (filled box of their color, black text) |
-| `mip.dcdu2.line07.text` | string | output | read | `"                              "` | DCDU 2 screen line 7: its 30 monospace characters (blank while dark), for hardware that shows text |
+| `mip.dcdu2.line07.text` | string | output | read | `"                            "` | DCDU 2 screen line 7: its 28 monospace characters (blank while dark; lines 2-6, the message, use the first 24), for hardware that shows text |
 | `mip.dcdu2.line08.color` | string | output | read | `"WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW"` | DCDU 2 screen line 8: one color letter per character (W C G A M Y R), upper case large, lower case small |
 | `mip.dcdu2.line08.reverse` | string | output | read | `"                              "` | DCDU 2 screen line 8: 'R' under the characters shown in reverse video (filled box of their color, black text) |
-| `mip.dcdu2.line08.text` | string | output | read | `"                              "` | DCDU 2 screen line 8: its 30 monospace characters (blank while dark), for hardware that shows text |
+| `mip.dcdu2.line08.text` | string | output | read | `"                            "` | DCDU 2 screen line 8: its 28 monospace characters (blank while dark; lines 2-6, the message, use the first 24), for hardware that shows text |
 | `mip.dcdu2.line09.color` | string | output | read | `"WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW"` | DCDU 2 screen line 9: one color letter per character (W C G A M Y R), upper case large, lower case small |
 | `mip.dcdu2.line09.reverse` | string | output | read | `"                              "` | DCDU 2 screen line 9: 'R' under the characters shown in reverse video (filled box of their color, black text) |
-| `mip.dcdu2.line09.text` | string | output | read | `"                              "` | DCDU 2 screen line 9: its 30 monospace characters (blank while dark), for hardware that shows text |
+| `mip.dcdu2.line09.text` | string | output | read | `"                            "` | DCDU 2 screen line 9: its 28 monospace characters (blank while dark; lines 2-6, the message, use the first 24), for hardware that shows text |
 
 ## Main instrument panel / FOOT WARMER
 
@@ -4725,7 +4736,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `pedestal.acp1.rx.vor2.light` | bool | light | read | `0` | ACP 1 VOR 2 reception knob integral white light (knob out) |
 | `pedestal.acp1.rx.vor2.on` | bool | switch | write | `0` | ACP 1 VOR 2 reception knob (1 = out: channel selected, 0 = pushed in) |
 | `pedestal.acp1.rx.vor2.volume` | float | analog | write | `0.6` | ACP 1 VOR 2 reception knob volume (0..1) |
-| `pedestal.acp1.tx` | int | rotary | write | `1` | ACP 1 transmission key selected (0 none, 1..3 VHF 1..3, 4..5 HF 1..2 (not fitted), 6 INT, 7 CAB) |
+| `pedestal.acp1.tx` | int | rotary | write | `1` | ACP 1 transmission key selected (0 none, 1..3 VHF 1..3, 4..5 HF 1..2 (HF 2: an aircraft option), 6 INT, 7 CAB) |
 | `pedestal.acp1.vhf1.call` | bool | light | read | `0` | ACP 1 VHF1 key CALL legend (amber, flashing: SELCAL) |
 | `pedestal.acp1.vhf1.on` | bool | light | read | `0` | ACP 1 VHF1 key three green lines |
 | `pedestal.acp1.vhf1.pressed` | bool | pushbutton | momentary | `0` | ACP 1 VHF1 transmission key (momentary) |
@@ -4798,7 +4809,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `pedestal.acp2.rx.vor2.light` | bool | light | read | `0` | ACP 2 VOR 2 reception knob integral white light (knob out) |
 | `pedestal.acp2.rx.vor2.on` | bool | switch | write | `0` | ACP 2 VOR 2 reception knob (1 = out: channel selected, 0 = pushed in) |
 | `pedestal.acp2.rx.vor2.volume` | float | analog | write | `0.6` | ACP 2 VOR 2 reception knob volume (0..1) |
-| `pedestal.acp2.tx` | int | rotary | write | `2` | ACP 2 transmission key selected (0 none, 1..3 VHF 1..3, 4..5 HF 1..2 (not fitted), 6 INT, 7 CAB) |
+| `pedestal.acp2.tx` | int | rotary | write | `2` | ACP 2 transmission key selected (0 none, 1..3 VHF 1..3, 4..5 HF 1..2 (HF 2: an aircraft option), 6 INT, 7 CAB) |
 | `pedestal.acp2.vhf1.call` | bool | light | read | `0` | ACP 2 VHF1 key CALL legend (amber, flashing: SELCAL) |
 | `pedestal.acp2.vhf1.on` | bool | light | read | `0` | ACP 2 VHF1 key three green lines |
 | `pedestal.acp2.vhf1.pressed` | bool | pushbutton | momentary | `0` | ACP 2 VHF1 transmission key (momentary) |
@@ -4871,7 +4882,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `pedestal.acp3.rx.vor2.light` | bool | light | read | `0` | ACP 3 VOR 2 reception knob integral white light (knob out) |
 | `pedestal.acp3.rx.vor2.on` | bool | switch | write | `0` | ACP 3 VOR 2 reception knob (1 = out: channel selected, 0 = pushed in) |
 | `pedestal.acp3.rx.vor2.volume` | float | analog | write | `0.6` | ACP 3 VOR 2 reception knob volume (0..1) |
-| `pedestal.acp3.tx` | int | rotary | write | `0` | ACP 3 transmission key selected (0 none, 1..3 VHF 1..3, 4..5 HF 1..2 (not fitted), 6 INT, 7 CAB) |
+| `pedestal.acp3.tx` | int | rotary | write | `0` | ACP 3 transmission key selected (0 none, 1..3 VHF 1..3, 4..5 HF 1..2 (HF 2: an aircraft option), 6 INT, 7 CAB) |
 | `pedestal.acp3.vhf1.call` | bool | light | read | `0` | ACP 3 VHF1 key CALL legend (amber, flashing: SELCAL) |
 | `pedestal.acp3.vhf1.on` | bool | light | read | `0` | ACP 3 VHF1 key three green lines |
 | `pedestal.acp3.vhf1.pressed` | bool | pushbutton | momentary | `0` | ACP 3 VHF1 transmission key (momentary) |
@@ -5651,6 +5662,16 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `radio.dme1.ident` | string | output | read | `""` | DME 1 received station ident ("" = no station received): the Morse ident Audio plays |
 | `radio.dme2.distanceNm` | float | output | read | `-1` | DME 2 distance (NM, -1 without signal) |
 | `radio.dme2.ident` | string | output | read | `""` | DME 2 received station ident ("" = no station received): the Morse ident Audio plays |
+| `radio.hf1.active` | string | output | read | `"8.879"` | HF 1 active frequency ("8.879": MHz with the kHz digits; "" when HF 1 is not fitted) |
+| `radio.hf1.amMode` | bool | switch | write | `0` | HF 1 AM mode (the RMP AM key with HF 1 selected): 1 = AM, 0 = SSB (the default); a change written by an external panel sets the mode; reads the current mode |
+| `radio.hf1.standby` | string | output | read | `""` | HF 1 standby frequency ("" when HF 1 is not fitted) |
+| `radio.hf1.tuneActiveKhz` | float | analog | write | `0` | HF 1 tuned by an external RMP (its ARINC 429 output): a new value (kHz, 2800..23999; MHz accepted) becomes the active frequency; 0 = none |
+| `radio.hf1.tuneStandbyKhz` | float | analog | write | `0` | HF 1 standby frequency from an external RMP: a new value (kHz, 2800..23999; MHz accepted) becomes the standby frequency; 0 = none |
+| `radio.hf2.active` | string | output | read | `"8.879"` | HF 2 active frequency ("8.879": MHz with the kHz digits; "" when HF 2 is not fitted) |
+| `radio.hf2.amMode` | bool | switch | write | `0` | HF 2 AM mode (the RMP AM key with HF 2 selected): 1 = AM, 0 = SSB (the default); a change written by an external panel sets the mode; reads the current mode |
+| `radio.hf2.standby` | string | output | read | `""` | HF 2 standby frequency ("" when HF 2 is not fitted) |
+| `radio.hf2.tuneActiveKhz` | float | analog | write | `0` | HF 2 tuned by an external RMP (its ARINC 429 output): a new value (kHz, 2800..23999; MHz accepted) becomes the active frequency; 0 = none |
+| `radio.hf2.tuneStandbyKhz` | float | analog | write | `0` | HF 2 standby frequency from an external RMP: a new value (kHz, 2800..23999; MHz accepted) becomes the standby frequency; 0 = none |
 | `radio.marker` | int | output | read | `0` | Marker beacon received (0 none, 1 outer, 2 middle, 3 inner) |
 | `radio.mmr1.flsGs` | bool | output | read | `0` | MMR 1 vertical deviation from the FLS beam (FLS option, F-G/S): radio.mmr1.gsDeviationDots / gsValid are the F-G/S ones |
 | `radio.mmr1.flsLoc` | bool | output | read | `0` | MMR 1 lateral deviation from the FLS beam (FLS option, F-LOC): radio.mmr1.locDeviationDots / locValid are the F-LOC ones |
@@ -5708,6 +5729,8 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `calls.cabinCall` | int | output | read | `0` | Cabin calls to the cockpit received from the CIDS (counter, +1 per call, wraps at 65536; the sound is the cockpit buzzer) |
 | `calls.cockpitBuzzer` | bool | output | read | `0` | Cockpit call buzzer sounding (ground mechanic call held, or the CIDS cabin call buzzer) |
 | `calls.selcal` | bool | output | read | `0` | SELCAL buzzer sounding (continuous from a decoded call until ACP RESET or MASTER CAUT; silent in FWC phases 3-5 and 7-8) |
+| `radio.hf1.transmitting` | bool | output | read | `0` | HF 1 transceiver keyed (transmitting) |
+| `radio.hf2.transmitting` | bool | output | read | `0` | HF 2 transceiver keyed (transmitting) |
 | `radio.selcal.tones` | int | output | read | `0` | SELCAL tones received (counter, +1 per call heard on a working receiver, wraps at 65536): Audio plays them on that channel |
 | `radio.selcal.tonesChannel` | int | output | read | `0` | AMU channel of the last SELCAL tones (1..3 VHF n, 4..5 HF n) |
 | `radio.selcal.tonesCode` | string | output | read | `"AB-CD"` | Code of the last SELCAL tones ("AB-CD") |
@@ -6093,10 +6116,10 @@ for texts, else what a running Systems reported when the list was made (cold and
 
 | Dataref | Type | Kind | Access | Sample value | Description |
 | --- | --- | --- | --- | --- | --- |
-| `waste.levelL` | float | output | read | `0` | Toilet waste in the waste tank (l, 0..170 usable) |
+| `waste.levelL` | float | output | write | `0` | Toilet waste in the waste tank (l, 0..170 usable; a write sets the level at once, clamped: instructor preset) |
 | `waste.vacuumAvailable` | bool | output | read | `0` | Toilets can flush (VSC working, vacuum generator or differential pressure) |
 | `water.pressurized` | bool | output | read | `1` | Potable water system pressurized (ground air or bleed air) |
-| `water.quantityL` | float | output | read | `200` | Potable water in the tank (l, 0..200) |
+| `water.quantityL` | float | output | write | `200` | Potable water in the tank (l, 0..200; a write sets the level at once, clamped: instructor preset) |
 
 ## Weather radar
 
