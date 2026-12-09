@@ -5142,7 +5142,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 
 | Dataref | Type | Kind | Access | Sample value | Description |
 | --- | --- | --- | --- | --- | --- |
-| `ped.mcdu1.brightness` | float | output | read | `0` | MCDU 1 screen brightness (0 = off) |
+| `ped.mcdu1.brightness` | float | output | write | `0` | MCDU 1 screen brightness (0..1, 0 = off) as the BRT / DIM keys leave it; a write sets it (0 turns the screen off as DIM does, above 0 turns it on again through its power-up test as BRT does), for hardware with a brightness knob |
 | `ped.mcdu1.key.0` | bool | pushbutton | momentary | `0` | MCDU 1 key 0 (momentary: 1 while held) |
 | `ped.mcdu1.key.1` | bool | pushbutton | momentary | `0` | MCDU 1 key 1 (momentary: 1 while held) |
 | `ped.mcdu1.key.2` | bool | pushbutton | momentary | `0` | MCDU 1 key 2 (momentary: 1 while held) |
@@ -5262,7 +5262,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 
 | Dataref | Type | Kind | Access | Sample value | Description |
 | --- | --- | --- | --- | --- | --- |
-| `ped.mcdu2.brightness` | float | output | read | `0` | MCDU 2 screen brightness (0 = off) |
+| `ped.mcdu2.brightness` | float | output | write | `0` | MCDU 2 screen brightness (0..1, 0 = off) as the BRT / DIM keys leave it; a write sets it (0 turns the screen off as DIM does, above 0 turns it on again through its power-up test as BRT does), for hardware with a brightness knob |
 | `ped.mcdu2.key.0` | bool | pushbutton | momentary | `0` | MCDU 2 key 0 (momentary: 1 while held) |
 | `ped.mcdu2.key.1` | bool | pushbutton | momentary | `0` | MCDU 2 key 1 (momentary: 1 while held) |
 | `ped.mcdu2.key.2` | bool | pushbutton | momentary | `0` | MCDU 2 key 2 (momentary: 1 while held) |
