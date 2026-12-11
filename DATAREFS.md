@@ -1,6 +1,6 @@
 # Datarefs
 
-Every dataref of NVAN A320 Professional (4897), grouped by panel or system. Generated from Systems' catalog;
+Every dataref of NVAN A320 Professional (4903), grouped by panel or system. Generated from Systems' catalog;
 a running Systems lists the same at `http://<address>:8080/api` and over the WebSocket (`{"op":"catalog"}`).
 
 Access: **read** (only Systems writes it), **write** (a plugin or client may write it), **momentary** (a
@@ -18,7 +18,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 - [Air systems (indications)](#air-systems-indications) (23)
 - [Aircraft](#aircraft) (12)
 - [Aircraft (sound sources)](#aircraft-sound-sources) (22)
-- [Aircraft options](#aircraft-options) (30)
+- [Aircraft options](#aircraft-options) (31)
 - [APU (indications)](#apu-indications) (14)
 - [ATSU](#atsu) (7)
 - [Audio management (AMU)](#audio-management-amu) (70)
@@ -79,7 +79,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 - [Failures / Navigation](#failures--navigation) (2)
 - [Failures / Oxygen](#failures--oxygen) (6)
 - [Failures / Pneumatic](#failures--pneumatic) (38)
-- [Failures / Pressurization](#failures--pressurization) (6)
+- [Failures / Pressurization](#failures--pressurization) (7)
 - [Failures / Probe / window heat](#failures--probe--window-heat) (23)
 - [Failures / Radio](#failures--radio) (29)
 - [Failures / Recorders](#failures--recorders) (3)
@@ -90,7 +90,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 - [FG (indications)](#fg-indications) (48)
 - [Fire protection (indications)](#fire-protection-indications) (16)
 - [Flight controls / State (read-only)](#flight-controls--state-read-only) (47)
-- [FMGC (indications)](#fmgc-indications) (39)
+- [FMGC (indications)](#fmgc-indications) (41)
 - [FMGS stand-in](#fmgs-stand-in) (3)
 - [Forward entrance](#forward-entrance) (1)
 - [Fuel (indications)](#fuel-indications) (85)
@@ -113,7 +113,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 - [Ground / EXTERNAL POWER panel](#ground--external-power-panel) (7)
 - [Ground / Refuel panel 800VU](#ground--refuel-panel-800vu) (23)
 - [Ground / Water and waste](#ground--water-and-waste) (3)
-- [Ground services](#ground-services) (68)
+- [Ground services](#ground-services) (69)
 - [Ground services / Fuel](#ground-services--fuel) (9)
 - [Ground services / Load](#ground-services--load) (12)
 - [Hydraulic (parameters)](#hydraulic-parameters) (12)
@@ -200,7 +200,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 - [Pedestal / THRUST LEVERS](#pedestal--thrust-levers) (4)
 - [Pedestal / WEATHER RADAR](#pedestal--weather-radar) (7)
 - [Performance](#performance) (30)
-- [Performance calculators (API)](#performance-calculators-api) (112)
+- [Performance calculators (API)](#performance-calculators-api) (113)
 - [Radio (receivers)](#radio-receivers) (60)
 - [Radio (simulator)](#radio-simulator) (4)
 - [Radio (transmission)](#radio-transmission) (12)
@@ -456,8 +456,9 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `radio.hf2.installed` | bool | service | write | `1` | Second HF transceiver installed (aircraft option; fitted on both airframes by default, HF 1 always fitted): the RMP HF 2 key, the ACP HF 2 transmission key and reception knob, C/B 1RE2 (121VU L13). Off: HF 2 keys inert, a blanking plug at the C/B |
 | `rcdr.cvr.recordingTimeOption` | int | service | write | `120` | CVR recording time (aircraft option), minutes: 120 CVR 120 min (default: keeps the last 2 h; CVR TEST: a short tone, then a beep every 4 s while held), 30 CVR 30 min (CVR TEST: a continuous tone while held). Another value is taken as the nearest of the two |
 | `rops.installed` | bool | service | write | `1` | ROW / ROP (runway overrun prevention) installed (aircraft option saved in systems.json, on by default: the aircraft of the 2019 FCOM have it; mandatory on the A320neo, where a write of 0 is refused): the PFD ROW / ROP messages and voices, SURV ROW/ROP LOST, STATUS INOP SYS ROW/ROP |
-| `rops.standard` | int | service | write | `0` | ROW / ROP standard (equipment piece saved in systems.json): 0 Step 2 (DRY and WET computed: amber IF WET: RWY TOO SHORT), 1 Step 2+ (ROW/ROP runway condition selector WXR / WET / DRY on the centre panel, ROW/ROP OFF pb on the overhead, runway condition on the NDs, amber RWY TOO SHORT). Step 2 on the A320ceo, Step 2+ on the A320neo by default |
+| `rops.standard` | int | service | write | `0` | ROW / ROP standard (equipment piece saved in systems.json): 0 Step 2 (DRY and WET computed: amber IF WET: RWY TOO SHORT), 1 Step 2+ (ROW/ROP runway condition selector WXR / WET / DRY on the centre panel, ROW/ROP OFF pb on the overhead, runway condition on the NDs, amber RWY TOO SHORT), 2 MCDU (no selector nor pb: the runway condition, six RWYCC, on the MCDU RWY COND FOR ROW/ROP page, ROW/ROP ON/OFF on the MCDU SURV CONTROLS page). Step 2 on the A320ceo, Step 2+ on the A320neo by default |
 | `signs.noPed.installed` | bool | service | write | `0` | Cabin sign switch on the SIGNS panel (aircraft option): 0 NO SMOKING (default; NO SMOKING memo and signs), 1 NO PORTABLE ELEC DEVICE (NO PED memo; the cabin's NO MOBILE signs, not forced on by the cabin altitude). overhead.signs.noSmoking, lights.cabin.noSmoking and cids.cabin.noSmoking are that switch and its signs either way |
+| `signs.seatBeltsAuto.installed` | bool | service | write | `0` | SEAT BELTS switch with an AUTO position (aircraft option saved in systems.json): 0 OFF / ON (default, the photographed 25VU: overhead.signs.seatBelts 1 and 2 are both ON), 1 OFF / AUTO / ON (1 AUTO: the signs on with the gear down-locked or the slats extended) |
 | `wheel.tpis.installed` | bool | service | write | `0` | Tire pressure indicating system installed (aircraft option saved in systems.json): WHEEL page tire pressures, WHEEL TYRE LO PR |
 | `wxr.hazard.installed` | bool | service | write | `0` | Weather radar hazard prediction installed (equipment item; the A320neo's): the WX+T+HZD mode and the hazard predictions on the ND |
 
@@ -2771,6 +2772,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `failures.press.outflowValveJammed` | bool | failure | write | `0` | Outflow valve jammed in its present position (all motors) |
 | `failures.press.safetyValve1Open` | bool | failure | write | `0` | Cabin safety valve 1 failed open |
 | `failures.press.safetyValve2Open` | bool | failure | write | `0` | Cabin safety valve 2 failed open |
+| `failures.press.windowBlowout` | bool | failure | write | `0` | Cabin window blown out: rapid decompression |
 
 ## Failures / Probe / window heat
 
@@ -3053,6 +3055,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `fmgc.perf.flexText` | string | output | read | `"63"` | PERF TAKE OFF FLEX TO TEMP "63" as the MCDU shows it ("" = none) |
 | `fmgc.perf.ldgConf` | string | output | read | `"FULL"` | PERF APPR LDG CONF "FULL" / "3" as the MCDU shows it ("" = none) |
 | `fmgc.perf.radioFt` | int | output | read | `-1` | PERF APPR RADIO minimum (DH, ft, -1 = not entered, -2 = NO) |
+| `fmgc.perf.rwyCondition` | int | output | read | `2` | ROW / ROP MCDU standard: the runway condition selected on the MCDU RWY COND FOR ROW/ROP page (0 none: another standard, 1 6-DRY, 2 5-WET (default), 3 4-COMP SNOW, 4 3-SNOW/SLIP, 5 2-WATER/SLUSH, 6 1-ICE; the condition ROW / ROP uses, after an RCDF downgrade too, is rops.runwayCondition) |
 | `fmgc.perf.thrRedAcc` | string | output | read | `"1510/1510"` | PERF TAKE OFF THR RED/ACC "1510/1510" as the MCDU shows it ("" = none) |
 | `fmgc.perf.thsDeg` | float | output | read |  | PERF TAKE OFF THS (°, + UP, NaN = not entered) |
 | `fmgc.perf.toShift` | string | output | read | `""` | PERF TAKE OFF TO SHIFT (m) as the MCDU shows it ("" = none) |
@@ -3061,6 +3064,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `fmgc.perf.v2` | int | output | read | `0` | PERF TAKE OFF V2 (kt, 0 = not entered) |
 | `fmgc.perf.vapp` | string | output | read | `""` | PERF APPR VAPP (kt, entered or computed) as the MCDU shows it ("" = none) |
 | `fmgc.perf.vr` | int | output | read | `0` | PERF TAKE OFF VR (kt, 0 = not entered) |
+| `fmgc.surv.rowRop` | bool | output | read | `1` | ROW / ROP MCDU standard: the MCDU SURV CONTROLS page ROW/ROP ON (1) or OFF (0: ROW / ROP inhibited, ROW/ROP OFF memo); ON at power up |
 | `fmgc.to.bearingTrueDeg` | float | output | read | `0` | True bearing from the FM position (captain side) to the TO waypoint |
 | `fmgc.to.distanceNm` | float | output | read | `0` | Distance from the FM position (captain side) to the TO waypoint (NM) |
 | `fmgc.to.ident` | string | output | read | `""` | TO waypoint of the active flight plan ("" = none) |
@@ -3522,6 +3526,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `ground.nwsTowing` | bool | service | write | `0` | Nose wheel steering bypass pin (tow pin) inserted: steering disconnected for towing |
 | `ground.oxygen.paxRestow` | bool | service | momentary | `0` | Maintenance: restow the passenger oxygen masks and replace the used generators (on ground; then TMR RESET) |
 | `ground.pushback.activeOption` | int | service | read | `0` | Pushback: the option being flown (1..3) from start until idle again, else 0 |
+| `ground.pushback.crewVoice` | int | output | read | `0` | Pushback ground crew voice on the interphone (Systems option): sequence * 64 + speaker (0..4) * 8 + phrase (1 hello captain / set parking brake: its words from pedestal.parkingBrake.set and ground.pushback.state, 2 may we disconnect external power, 3 tug connected release parking brake, 4 commencing push, 5 pushback complete set parking brake, 6 bypass pin removed, 7 connecting tug); Audio says the phrase on each change. 0: nothing said yet |
 | `ground.pushback.debug.airport` | string | service | read | `""` | Pushback tuning: the airport those lines belong to |
 | `ground.pushback.debug.crossTrackM` | float | service | read | `0` | Pushback tuning: main gear off the path (m, + = right of it facing the direction of travel) |
 | `ground.pushback.debug.finalCrossTrackM` | float | service | read | `0` | Pushback tuning: main gear off the line when the last push ended (m) |
@@ -3565,7 +3570,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `ground.pushback.request` | bool | service | write | `0` | Pushback: work out the options for where the aircraft stands (written back to 0) |
 | `ground.pushback.source` | int | service | read | `0` | Pushback: where the line comes from: 0 none, 1 taxi network, 2 painted centerline, 3 no line found (generic options) |
 | `ground.pushback.start` | int | service | write | `0` | Pushback: start with this option (1..3; only when ready; written back to 0) |
-| `ground.pushback.state` | int | service | read | `0` | Pushback: 0 idle, 1 planning, 2 ready, 3 connecting, 4 waiting for parking brake release, 5 pushing, 6 waiting for parking brake set, 7 disconnecting, 8 complete |
+| `ground.pushback.state` | int | service | read | `0` | Pushback: 0 idle, 1 planning, 2 ready, 3 connecting, 4 waiting for parking brake release, 5 pushing, 6 waiting for parking brake set, 7 disconnecting, 8 complete, 9 waiting for external power disconnection (started with the GPU connected: the ground crew asks; ground.gpu.connected = 0 goes on), 10 waiting for parking brake set to connect the tug (started with the parking brake released: setting it goes on) |
 | `ground.pushback.stop` | bool | service | write | `0` | Pushback: stop now (the tug brakes, then waits for the parking brake and disconnects; written back to 0) |
 | `ground.pushback.taxiway` | string | service | read | `""` | Pushback: name of the taxi line, when the scenery gives one |
 | `ground.ratStow` | bool | service | momentary | `0` | Stow the RAT (on ground only; 1 while stowing) |
@@ -4598,7 +4603,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `overhead.signs.emerExitLt` | int | switch | write | `0` | EMER EXIT LT selector (0 = OFF, 1 = ARM, 2 = ON) |
 | `overhead.signs.emerExitLtOff` | bool | light | read | `0` | EMER EXIT LT OFF light (amber) |
 | `overhead.signs.noSmoking` | int | switch | write | `0` | NO SMOKING switch, or NO PORTABLE ELEC DEVICE with the option signs.noPed.installed (0 = OFF, 1 = AUTO, 2 = ON) |
-| `overhead.signs.seatBelts` | int | switch | write | `0` | SEAT BELTS switch (0 = OFF, 1 = AUTO, 2 = ON; the photographed panel has OFF / ON only) |
+| `overhead.signs.seatBelts` | int | switch | write | `0` | SEAT BELTS switch (0 = OFF, 1 = AUTO, 2 = ON) with the option signs.seatBeltsAuto.installed; without it (OFF / ON, the photographed panel, the default) 1 and 2 are both ON |
 
 ## Overhead / SURV 21VU
 
@@ -5608,6 +5613,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `perf.calc.takeoff.result.conf` | string | output | read | `"1+f"` | Takeoff calculator: CONF retained "1+f", "2", "3" ("" none) |
 | `perf.calc.takeoff.result.count` | int | output | read | `0` | Takeoff calculator: results published since Systems started (+1 each, also with errors) |
 | `perf.calc.takeoff.result.crosswindKt` | float | output | read |  | Takeoff calculator: crosswind component (kt, + from the right) |
+| `perf.calc.takeoff.result.engOutAccFt` | float | output | read |  | Takeoff calculator: ENG OUT ACC altitude (ft above sea level, the MCDU PERF TAKE OFF field): the lowest engine-out acceleration altitude, straight out (no EOSID), net flight path 35 ft above the terrain and obstacles; NaN unless valid and computed (no terrain database, manual runway data, or not achievable: warning engOutAccNotAchievable) |
 | `perf.calc.takeoff.result.eprFlex` | float | output | read |  | Takeoff calculator: FLEX EPR (IAE; NaN otherwise) |
 | `perf.calc.takeoff.result.eprToga` | float | output | read |  | Takeoff calculator: TOGA EPR (IAE; NaN on CFM / LEAP) |
 | `perf.calc.takeoff.result.errors` | string | output | read | `"tooHeavy,tailwindTooStrong"` | Takeoff calculator: error codes, comma separated ("tooHeavy,tailwindTooStrong"; HTTP API codes) |
@@ -5816,7 +5822,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `rops.messages` | int | output | read | `0` | ROW / ROP messages on both PFDs (bit mask, before the DMCs' 9 s flashing): 1 amber IF WET: RWY TOO SHORT (Step 2), 2 red RWY TOO SHORT, 4 red MAX BRAKING, 8 red MAX REVERSE, 16 amber RWY TOO SHORT (Step 2+, between 400 and 200 ft) |
 | `rops.ropStopM` | float | output | read |  | ROP: predicted stop point from the threshold with the 15 % margin (m; NaN: ROP not active) |
 | `rops.runway` | string | output | read | `"24L"` | Landing runway detected by ROW / ROP (designator, e.g. "24L"; empty: none) |
-| `rops.runwayCondition` | int | output | read | `0` | ROW / ROP Step 2+: the runway condition computed for and shown at the top of the NDs: 0 none (Step 2, not fitted, ROW/ROP OFF, inhibited or lost), 1 DRY ("DRY - 6"), 2 WET ("WET - 5") |
+| `rops.runwayCondition` | int | output | read | `0` | ROW / ROP Step 2+ / MCDU: the runway condition computed for and shown at the top of the NDs: 0 none (Step 2, not fitted, ROW/ROP OFF, inhibited or lost), 1 DRY ("DRY - 6"), 2 WET ("WET - 5"); MCDU standard also 3 COMP SNOW, 4 SNOW/SLIP, 5 WATER/SLUSH, 6 ICE (after an RCDF downgrade too; the MCDU standard's NDs show it only in descent / approach, autobrake armed or gear down) |
 | `rops.wetLandingM` | float | output | read |  | ROW: wet landing distance from the threshold with the 15 % margin (m; NaN: ROW not armed) |
 
 ## Sidesticks
