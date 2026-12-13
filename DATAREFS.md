@@ -1,6 +1,6 @@
 # Datarefs
 
-Every dataref of NVAN A320 Professional (4903), grouped by panel or system. Generated from Systems' catalog;
+Every dataref of NVAN A320 Professional (4904), grouped by panel or system. Generated from Systems' catalog;
 a running Systems lists the same at `http://<address>:8080/api` and over the WebSocket (`{"op":"catalog"}`).
 
 Access: **read** (only Systems writes it), **write** (a plugin or client may write it), **momentary** (a
@@ -18,7 +18,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 - [Air systems (indications)](#air-systems-indications) (23)
 - [Aircraft](#aircraft) (12)
 - [Aircraft (sound sources)](#aircraft-sound-sources) (22)
-- [Aircraft options](#aircraft-options) (31)
+- [Aircraft options](#aircraft-options) (32)
 - [APU (indications)](#apu-indications) (14)
 - [ATSU](#atsu) (7)
 - [Audio management (AMU)](#audio-management-amu) (70)
@@ -444,6 +444,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `elec.acEssFeedAuto` | bool | service | write | `1` | AC ESS FEED auto switching (aircraft option saved in systems.json): 1 = installed (AC BUS 2 supplies the AC ESS BUS automatically when AC BUS 1 is lost), 0 = not installed (the crew selects AC ESS FEED ALTN) |
 | `fg.apFdTcas.installed` | bool | service | write | `1` | AP/FD TCAS mode installed (aircraft option; fitted on both by default): the AP / FDs fly a TCAS RA (TCAS FMA mode). Off: no TCAS mode, the crew flies the RA by hand (AP off, both FDs off); the TCAS voices and PFD RA indications are the same |
 | `fg.fmaEnhancement.installed` | bool | service | write | `1` | FMA enhancement function installed (aircraft option, mod P7790; fitted on both by default): most FG mode reversions give the triple click at once, the new mode boxed and the FD bars flashing for 10 s (2026 FCOM DSC-22_30-40). Off: the 2019 FCOM alerts, a 5 s confirmation before the triple click |
+| `fire.setwa.installed` | bool | service | write | `0` | Single engine taxi without APU (SETWA, aircraft option saved in systems.json): 0 not fitted (default: on batteries only the engine fire bottles 2 are lost with DC BUS 2), 1 fitted (the bottle 2 squibs keep a battery supply while AC BUS 1 and AC BUS 2 are both lost) |
 | `fmgc.fls.installed` | bool | service | write | `0` | FLS function in the FMS installed (equipment item; the A320neo's, off on the ceo): F-LOC / F-G/S on the FLS beam of a non-precision approach |
 | `footHeating.type` | int | service | write | `0` | Cockpit foot heating fitted, one choice (equipment piece): 0 none, 1 pedal foot warmer (FOOT WARMER switches on 301VU / 500VU), 2 cockpit foot heaters (HEATER CAPT / F/O on the AIR COND panel). A320ceo: none by default; A320neo: the heaters by default. The foot warmer is refused while ATSAW is fitted (the TRAFFIC SELECTOR's place); fitting ATSAW with the warmer chosen gives the heaters. footWarmer.installed / aircond.footHeaters.installed are its views |
 | `footWarmer.installed` | bool | service | write | `0` | Pedal foot warmer installed (footHeating.type 1; not on our ceo or neo; one foot heating: fitting it removes the foot heaters): FOOT WARMER ON/OFF switches on 301VU / 500VU in the TRAFFIC SELECTORs' place, so not with ATSAW (a write of 1 with atsaw.installed is refused; fitting ATSAW gives the foot heaters), C/B FOOT WARMER 1DR |
