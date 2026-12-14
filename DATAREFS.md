@@ -1,6 +1,6 @@
 # Datarefs
 
-Every dataref of NVAN A320 Professional (4904), grouped by panel or system. Generated from Systems' catalog;
+Every dataref of NVAN A320 Professional (4860), grouped by panel or system. Generated from Systems' catalog;
 a running Systems lists the same at `http://<address>:8080/api` and over the WebSocket (`{"op":"catalog"}`).
 
 Access: **read** (only Systems writes it), **write** (a plugin or client may write it), **momentary** (a
@@ -18,13 +18,12 @@ for texts, else what a running Systems reported when the list was made (cold and
 - [Air systems (indications)](#air-systems-indications) (23)
 - [Aircraft](#aircraft) (12)
 - [Aircraft (sound sources)](#aircraft-sound-sources) (22)
-- [Aircraft options](#aircraft-options) (32)
+- [Aircraft options](#aircraft-options) (33)
 - [APU (indications)](#apu-indications) (14)
 - [ATSU](#atsu) (7)
 - [Audio management (AMU)](#audio-management-amu) (70)
 - [Cabin / PURSER panel](#cabin--purser-panel) (1)
 - [CIDS / Cabin](#cids--cabin) (16)
-- [CIDS / FAP (cabin)](#cids--fap-cabin) (32)
 - [Circuit breakers / 105VU](#circuit-breakers--105vu) (16)
 - [Circuit breakers / 106VU](#circuit-breakers--106vu) (14)
 - [Circuit breakers / 121VU](#circuit-breakers--121vu) (189)
@@ -113,7 +112,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 - [Ground / EXTERNAL POWER panel](#ground--external-power-panel) (7)
 - [Ground / Refuel panel 800VU](#ground--refuel-panel-800vu) (23)
 - [Ground / Water and waste](#ground--water-and-waste) (3)
-- [Ground services](#ground-services) (69)
+- [Ground services](#ground-services) (57)
 - [Ground services / Fuel](#ground-services--fuel) (9)
 - [Ground services / Load](#ground-services--load) (12)
 - [Hydraulic (parameters)](#hydraulic-parameters) (12)
@@ -214,7 +213,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 - [State (values)](#state-values) (25)
 - [Surveillance](#surveillance) (15)
 - [Water / waste](#water--waste) (4)
-- [Weather radar](#weather-radar) (7)
+- [Weather radar](#weather-radar) (6)
 
 ## ADIRS (parameters)
 
@@ -430,6 +429,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 
 | Dataref | Type | Kind | Access | Sample value | Description |
 | --- | --- | --- | --- | --- | --- |
+| `aircond.cargoHeat.installed` | bool | service | write | `0` | Cargo heating (aircraft option saved in systems.json): 0 not fitted (default: 22VU CARGO VENT panel, FWD / AFT ISOL VALVE only), 1 fitted (22VU CARGO HEAT panel: HOT AIR pb, FWD / AFT temperature selectors, the cargo heat controllers, trim air valves and their alerts) |
 | `aircond.footHeaters.installed` | bool | service | write | `0` | Cockpit foot heaters installed (footHeating.type 2; the A320neo's default, an option of the ceo; one foot heating: fitting them removes the foot warmer): HEATER CAPT / F/O HI/LO/OFF switches on the AIR COND panel, C/B CKPT FOOT HEATERS 1HE |
 | `aircond.packControllerK9965.installed` | bool | service | write | `0` | Older pack controllers installed (aircraft option, K9965: MSN 01021-02563 in the 2026 FCOM; off by default): PACK FAULT and PACK OVHT also when the compressor outlet passes 230 °C four times in a flight, the PACK pb FAULT light and the SD BLEED compressor temperature amber from 230 °C |
 | `atsaw.installed` | bool | service | write | `0` | ATSAW (ADS-B IN) installed (equipment item; the A320neo's): traffic track, flight ID and labels on the ND, MCDU TRAFFIC pages, TRAFFIC SELECTORs |
@@ -595,43 +595,6 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `cids.cabin.smokeAlert` | bool | output | read | `0` | Lavatory smoke indications in the cabin (chime, lavatory call light, AIPs, ACPs) until SMOKE RESET or the smoke is gone |
 | `cids.cockpit.evacHorn` | bool | output | read | `0` | EVAC horn sounding in the cockpit |
 | `cids.paInUse` | bool | output | read | `0` | PA in use (PA IN USE light) |
-
-## CIDS / FAP (cabin)
-
-| Dataref | Type | Kind | Access | Sample value | Description |
-| --- | --- | --- | --- | --- | --- |
-| `cids.fap.activeDirector` | int | output | read | `0` | Active CIDS director (0 none, 1, 2) |
-| `cids.fap.cabinReady` | bool | switch | write | `0` | CABIN READY set on the FAP (the CIDS resets it at lift-off and touchdown) |
-| `cids.fap.callCockpit` | bool | pushbutton | momentary | `0` | Attendant CAPT key: call the cockpit (1 = pressed) |
-| `cids.fap.captainCallAft` | bool | output | read | `0` | "CAPTAIN CALL" on the aft attendant indication panel (until hang-up) |
-| `cids.fap.captainCallFwd` | bool | output | read | `0` | "CAPTAIN CALL" on the forward attendant indication panel (until hang-up) |
-| `cids.fap.emerCallCockpit` | bool | pushbutton | momentary | `0` | Attendant EMER CALL key: emergency call to the cockpit (1 = pressed) |
-| `cids.fap.emerCallToCockpitActive` | bool | output | read | `0` | The cabin's emergency call to the cockpit is active (until hang-up) |
-| `cids.fap.emergencyCall` | bool | output | read | `0` | "EMERGENCY CALL" from the cockpit on every attendant indication panel (until hang-up) |
-| `cids.fap.evac` | bool | output | read | `0` | Evacuation alert active (EVAC lights flash at the FWD / AFT attendant panels) |
-| `cids.fap.evacCommand` | bool | pushbutton | momentary | `0` | Attendant EVAC CMD pb (starts / stops the alert with CAPT & PURS; 1 = pressed) |
-| `cids.fap.evacReset` | bool | pushbutton | momentary | `0` | Attendant EVAC RESET pb: silences the evacuation tone (1 = pressed) |
-| `cids.fap.hangUp` | bool | pushbutton | momentary | `0` | Attendant handset hung up: resets the call indications (1 = pressed) |
-| `cids.fap.lavMaint` | bool | pushbutton | write | `0` | FAP LAV MAINT hard key (alternate action): lavatory lights full bright for maintenance |
-| `cids.fap.lights.aftEntry` | int | rotary | write | `0` | FAP CABIN LIGHTING, AFT ENTRY zone (0 OFF, 1 DIM 2, 2 DIM 1, 3 BRT) |
-| `cids.fap.lights.fwdEntry` | int | rotary | write | `0` | FAP CABIN LIGHTING, FWD ENTRY zone (0 OFF, 1 DIM 2, 2 DIM 1, 3 BRT) |
-| `cids.fap.lightsMain` | bool | pushbutton | momentary | `0` | FAP LIGHTS MAIN ON/OFF hard key: every cabin zone (CABIN, FWD / AFT ENTRY) OFF when one is lit, else BRT (1 = pressed) |
-| `cids.fap.mainLights` | int | rotary | write | `0` | Cabin main lights (0 OFF, 1 DIM 2, 2 DIM 1, 3 BRT; placeholder) |
-| `cids.fap.operative` | bool | output | read | `0` | CIDS working (a director active): the FAP has data |
-| `cids.fap.paInUse` | bool | switch | write | `0` | An attendant (or a prerecorded announcement) uses the PA |
-| `cids.fap.readingLights` | bool | switch | write | `0` | Passenger reading lights enabled (placeholder) |
-| `cids.fap.smoke.lavDetFault` | bool | output | read | `0` | FAP SMOKE DETECTION: lavatory smoke detection fault |
-| `cids.fap.smoke.lavSmoke` | bool | output | read | `0` | FAP SMOKE DETECTION: lavatory smoke detected (shown while detected, whatever SMOKE RESET) |
-| `cids.fap.smokeReset` | bool | pushbutton | momentary | `0` | FAP SMOKE RESET hard key: resets the cabin lavatory smoke indications (the FAP keeps showing the smoke; 1 = pressed) |
-| `cids.fap.starting` | bool | output | read | `0` | CIDS powering up: a director powered and starting, none working yet (about 1.2 s; about 4 min after a CIDS reset, C/Bs pulled); the FAP shows its power-up screen |
-| `cids.fap.tempTrimAft` | float | analog | write | `0` | FAP cabin temperature control, AFT CABIN zone: offset to the cockpit selection (°C, -2.5..+2.5; reset to 0 when the CIDS is lost) |
-| `cids.fap.tempTrimFwd` | float | analog | write | `0` | FAP cabin temperature control, FWD CABIN zone: offset to the cockpit selection (°C, -2.5..+2.5; reset to 0 when the CIDS is lost) |
-| `cids.fap.waste.levelPct` | float | output | read | `-1` | Waste tank level on the FAP (%, -1 = not available) |
-| `cids.fap.waste.tankFull` | bool | output | read | `0` | Waste tank full (toilets inoperative) |
-| `cids.fap.waste.vscFault` | bool | output | read | `0` | Vacuum system controller fault reported |
-| `cids.fap.water.indicationFault` | bool | output | read | `0` | Water quantity indication fault |
-| `cids.fap.water.preselectPct` | int | rotary | write | `100` | FAP potable water preselection: quantity the water service fills to (%, 25 / 50 / 75 / 100) |
-| `cids.fap.water.quantityPct` | float | output | read | `-1` | Potable water quantity on the FAP (%, -1 = not available) |
 
 ## Circuit breakers / 105VU
 
@@ -3528,18 +3491,6 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `ground.oxygen.paxRestow` | bool | service | momentary | `0` | Maintenance: restow the passenger oxygen masks and replace the used generators (on ground; then TMR RESET) |
 | `ground.pushback.activeOption` | int | service | read | `0` | Pushback: the option being flown (1..3) from start until idle again, else 0 |
 | `ground.pushback.crewVoice` | int | output | read | `0` | Pushback ground crew voice on the interphone (Systems option): sequence * 64 + speaker (0..4) * 8 + phrase (1 hello captain / set parking brake: its words from pedestal.parkingBrake.set and ground.pushback.state, 2 may we disconnect external power, 3 tug connected release parking brake, 4 commencing push, 5 pushback complete set parking brake, 6 bypass pin removed, 7 connecting tug); Audio says the phrase on each change. 0: nothing said yet |
-| `ground.pushback.debug.airport` | string | service | read | `""` | Pushback tuning: the airport those lines belong to |
-| `ground.pushback.debug.crossTrackM` | float | service | read | `0` | Pushback tuning: main gear off the path (m, + = right of it facing the direction of travel) |
-| `ground.pushback.debug.finalCrossTrackM` | float | service | read | `0` | Pushback tuning: main gear off the line when the last push ended (m) |
-| `ground.pushback.debug.finalHeadingErrorDeg` | float | service | read | `0` | Pushback tuning: heading against the line when the last push ended (deg) |
-| `ground.pushback.debug.forceN` | float | service | read | `0` | Pushback tuning: tug force sent to the simulator (N, + = forward: negative while pushing back) |
-| `ground.pushback.debug.headingErrorDeg` | float | service | read | `0` | Pushback tuning: aircraft heading against the path (deg, + = clockwise) |
-| `ground.pushback.debug.lineSegments` | int | service | read | `0` | Pushback tuning: taxi line pieces the simulator gave for the last plan |
-| `ground.pushback.debug.measuredReferenceOffsetM` | float | service | read | `0` | Pushback tuning: the same, measured from the aircraft's motion in the turn (m; 0 until it has turned 12 deg) |
-| `ground.pushback.debug.referenceOffsetM` | float | service | read | `1.36` | Pushback tuning: main gear behind the simulator's position reference, as used (m) |
-| `ground.pushback.debug.speedMs` | float | service | read | `0` | Pushback tuning: speed along the path (m/s) |
-| `ground.pushback.debug.steeringDeg` | float | service | read | `0` | Pushback tuning: nose wheel angle sent to the simulator (deg, + = right) |
-| `ground.pushback.debug.targetSpeedMs` | float | service | read | `0` | Pushback tuning: speed ordered along the path (m/s, backwards for the aircraft) |
 | `ground.pushback.lineDistanceM` | float | service | read | `0` | Pushback: from the main gear to the line along the aircraft axis (m, 0 with the generic options) |
 | `ground.pushback.manualDistanceM` | float | service | write | `50` | Pushback: straight travel of the generic options (m, 20..150) |
 | `ground.pushback.message` | string | service | read | `""` | Pushback: one line for the crew / instructor |
@@ -6132,7 +6083,6 @@ for texts, else what a running Systems reported when the list was made (cold and
 
 | Dataref | Type | Kind | Access | Sample value | Description |
 | --- | --- | --- | --- | --- | --- |
-| `wxr.debug.pattern` | int | service | write | `0` | Debug: 1 = synthetic echo picture in place of the simulator's (development only) |
 | `wxr.pwsActive` | bool | output | read | `0` | Predictive windshear detection active |
 | `wxr.pwsAlert` | int | output | read | `0` | Predictive windshear area: 0 = none, 1 = advisory (ND only), 2 = caution, 3 = warning |
 | `wxr.pwsOff` | bool | output | read | `1` | PWS switch OFF (PRED W/S OFF memo, for the FWC) |
