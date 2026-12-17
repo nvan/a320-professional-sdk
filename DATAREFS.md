@@ -1,6 +1,6 @@
 # Datarefs
 
-Every dataref of NVAN A320 Professional (5084), grouped by panel or system. Generated from Systems' catalog;
+Every dataref of NVAN A320 Professional (5142), grouped by panel or system. Generated from Systems' catalog;
 a running Systems lists the same at `http://<address>:8080/api` and over the WebSocket (`{"op":"catalog"}`).
 
 Access: **read** (only Systems writes it), **write** (a plugin or client may write it), **momentary** (a
@@ -14,11 +14,11 @@ for texts, else what a running Systems reported when the list was made (cold and
 - [ADIRS (parameters)](#adirs-parameters) (81)
 - [ADIRS / ATT heading (MCDU IRS MONITOR SET HDG)](#adirs--att-heading-mcdu-irs-monitor-set-hdg) (3)
 - [ADIRS / IR state](#adirs--ir-state) (6)
-- [Air (parameters)](#air-parameters) (28)
+- [Air (parameters)](#air-parameters) (29)
 - [Air systems (indications)](#air-systems-indications) (23)
 - [Aircraft](#aircraft) (13)
 - [Aircraft (sound sources)](#aircraft-sound-sources) (22)
-- [Aircraft options](#aircraft-options) (33)
+- [Aircraft options](#aircraft-options) (39)
 - [APU (indications)](#apu-indications) (14)
 - [ATSU](#atsu) (7)
 - [Audio management (AMU)](#audio-management-amu) (70)
@@ -45,13 +45,13 @@ for texts, else what a running Systems reported when the list was made (cold and
 - [EIS (parameters)](#eis-parameters) (2)
 - [Electrical (parameters)](#electrical-parameters) (26)
 - [Electrical contactors](#electrical-contactors) (22)
-- [Engines (parameters)](#engines-parameters) (12)
-- [Equipment](#equipment) (4)
+- [Engines (parameters)](#engines-parameters) (14)
+- [Equipment](#equipment) (6)
 - [FADEC (parameters)](#fadec-parameters) (6)
-- [Failures / ADIRS](#failures--adirs) (46)
+- [Failures / ADIRS](#failures--adirs) (50)
 - [Failures / Air conditioning](#failures--air-conditioning) (23)
 - [Failures / APU](#failures--apu) (22)
-- [Failures / ATSU](#failures--atsu) (1)
+- [Failures / ATSU](#failures--atsu) (3)
 - [Failures / CFDS](#failures--cfds) (1)
 - [Failures / Circuit breakers](#failures--circuit-breakers) (505)
 - [Failures / Clock](#failures--clock) (1)
@@ -60,15 +60,15 @@ for texts, else what a running Systems reported when the list was made (cold and
 - [Failures / EIS](#failures--eis) (17)
 - [Failures / Electrical](#failures--electrical) (30)
 - [Failures / Electrical contactors](#failures--electrical-contactors) (66)
-- [Failures / Engines](#failures--engines) (85)
-- [Failures / Engines (CFM)](#failures--engines-cfm) (6)
+- [Failures / Engines](#failures--engines) (90)
+- [Failures / Engines (CFM)](#failures--engines-cfm) (4)
 - [Failures / Engines (IAE)](#failures--engines-iae) (28)
-- [Failures / Engines (LEAP)](#failures--engines-leap) (41)
+- [Failures / Engines (LEAP)](#failures--engines-leap) (53)
 - [Failures / FCU](#failures--fcu) (2)
 - [Failures / Fire](#failures--fire) (52)
-- [Failures / Flight controls](#failures--flight-controls) (66)
+- [Failures / Flight controls](#failures--flight-controls) (76)
 - [Failures / FMGC](#failures--fmgc) (4)
-- [Failures / Fuel](#failures--fuel) (34)
+- [Failures / Fuel](#failures--fuel) (36)
 - [Failures / FWS](#failures--fws) (4)
 - [Failures / Hydraulic](#failures--hydraulic) (18)
 - [Failures / Ice and rain](#failures--ice-and-rain) (8)
@@ -81,9 +81,9 @@ for texts, else what a running Systems reported when the list was made (cold and
 - [Failures / Pneumatic](#failures--pneumatic) (46)
 - [Failures / Pressurization](#failures--pressurization) (7)
 - [Failures / Probe / window heat](#failures--probe--window-heat) (23)
-- [Failures / Radio](#failures--radio) (29)
+- [Failures / Radio](#failures--radio) (35)
 - [Failures / Recorders](#failures--recorders) (3)
-- [Failures / Surveillance](#failures--surveillance) (9)
+- [Failures / Surveillance](#failures--surveillance) (11)
 - [Failures / Ventilation](#failures--ventilation) (13)
 - [Failures / Water / waste](#failures--water--waste) (13)
 - [Failures / Weather radar](#failures--weather-radar) (7)
@@ -173,7 +173,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 - [Overhead / OXYGEN 21VU](#overhead--oxygen-21vu) (6)
 - [Overhead / RCDR 21VU](#overhead--rcdr-21vu) (4)
 - [Overhead / READING LT](#overhead--reading-lt) (2)
-- [Overhead / RMP 3](#overhead--rmp-3) (32)
+- [Overhead / RMP 3](#overhead--rmp-3) (34)
 - [Overhead / SIGNS 25VU](#overhead--signs-25vu) (4)
 - [Overhead / SURV 21VU](#overhead--surv-21vu) (2)
 - [Overhead / VENTILATION 22VU](#overhead--ventilation-22vu) (8)
@@ -194,8 +194,8 @@ for texts, else what a running Systems reported when the list was made (cold and
 - [Pedestal / MCDU 2](#pedestal--mcdu-2) (115)
 - [Pedestal / PARKING BRK](#pedestal--parking-brk) (1)
 - [Pedestal / PRINTER](#pedestal--printer) (3)
-- [Pedestal / RMP 1](#pedestal--rmp-1) (32)
-- [Pedestal / RMP 2](#pedestal--rmp-2) (32)
+- [Pedestal / RMP 1](#pedestal--rmp-1) (34)
+- [Pedestal / RMP 2](#pedestal--rmp-2) (34)
 - [Pedestal / SWITCHING](#pedestal--switching) (4)
 - [Pedestal / THRUST LEVERS](#pedestal--thrust-levers) (4)
 - [Pedestal / WEATHER RADAR](#pedestal--weather-radar) (7)
@@ -332,11 +332,11 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `aircond.pack1.bypassValve` | float | output | read | `1` | PACK 1 bypass (temperature control) valve position (0 cold, closed .. 1 hot, open) |
 | `aircond.pack1.flowRatio` | float | output | read | `0` | PACK 1 flow as a fraction of the nominal flow (0.5675 kg/s = 1; LO 0.8, NORM 1.0, HI 1.2, single pack or APU bleed 1.2) |
 | `aircond.pack1.flowValve` | float | output | read | `0` | PACK 1 flow control valve position (0 closed .. 1 open; 2 s travel) |
-| `aircond.pack1.ramInlet` | float | output | read | `0.2` | PACK 1 ram air inlet flap position (0 closed .. 1 open) |
+| `aircond.pack1.ramInlet` | float | output | read | `0.94` | PACK 1 ram air inlet flap position (0 closed .. 1 open) |
 | `aircond.pack2.bypassValve` | float | output | read | `1` | PACK 2 bypass (temperature control) valve position (0 cold, closed .. 1 hot, open) |
 | `aircond.pack2.flowRatio` | float | output | read | `0` | PACK 2 flow as a fraction of the nominal flow (0.5675 kg/s = 1; LO 0.8, NORM 1.0, HI 1.2, single pack or APU bleed 1.2) |
 | `aircond.pack2.flowValve` | float | output | read | `0` | PACK 2 flow control valve position (0 closed .. 1 open; 2 s travel) |
-| `aircond.pack2.ramInlet` | float | output | read | `0.2` | PACK 2 ram air inlet flap position (0 closed .. 1 open) |
+| `aircond.pack2.ramInlet` | float | output | read | `0.94` | PACK 2 ram air inlet flap position (0 closed .. 1 open) |
 | `aircond.ramAirValve` | float | output | read | `0` | Emergency RAM AIR inlet position (0 closed .. 1 open) |
 | `bleed.eng1.hpValve` | float | output | read | `0` | ENG 1 HP valve position (0 closed .. 1 open) |
 | `bleed.eng1.prv` | float | output | read | `0` | ENG 1 bleed valve (pressure regulating valve) position (0 closed .. 1 open) |
@@ -347,11 +347,12 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `press.safetyValve` | float | output | read | `0` | Cabin safety valves position (the most open of the two; 0 closed .. 1 open) |
 | `press.safetyValve1` | float | output | read | `0` | Cabin safety valve 1 position (0 closed .. 1 open; opens at 8.6 psi or -1 psi ΔP; held open by failure PRESS.SAFETY_VALVE1_OPEN) |
 | `press.safetyValve2` | float | output | read | `0` | Cabin safety valve 2 position (0 closed .. 1 open; opens at 8.6 psi or -1 psi ΔP; held open by failure PRESS.SAFETY_VALVE2_OPEN) |
-| `vent.aircondInletValve` | float | output | read | `0` | Avionics ventilation air conditioning inlet valve position (air conditioning air to the avionics bay; 0 closed .. 1 open) |
-| `vent.extractValve` | float | output | read | `1` | Avionics ventilation skin air outlet (extract) valve position (0 closed .. 1 open; 0.15 partially open) |
-| `vent.inletValve` | float | output | read | `1` | Avionics ventilation skin air inlet valve position (0 closed .. 1 open) |
+| `vent.aircondInletValve` | float | output | read | `0.08` | Avionics ventilation air conditioning inlet valve position (air conditioning air to the avionics bay; 0 closed .. 1 open) |
+| `vent.ductTempC` | float | output | read | `15` | Avionics duct temperature (°C, ESTIMATED model: the air entering the equipment plus its heat); the A320neo AEVC opens the skin valves on ground at 40 °C or above |
+| `vent.extractValve` | float | output | read | `0.08` | Avionics ventilation skin air outlet (extract) valve position (0 closed .. 1 open; 0.15 partially open) |
+| `vent.inletValve` | float | output | read | `0` | Avionics ventilation skin air inlet valve position (0 closed .. 1 open) |
 | `vent.skinExchInletBypassValve` | float | output | read | `0` | Avionics ventilation skin exchange inlet bypass valve position (to the cargo underfloor; 0 closed .. 1 open) |
-| `vent.skinExchIsolationValve` | float | output | read | `0` | Avionics ventilation skin exchange isolation valve position (skin heat exchanger connected; 0 closed .. 1 open) |
+| `vent.skinExchIsolationValve` | float | output | read | `0.08` | Avionics ventilation skin exchange isolation valve position (skin heat exchanger connected; 0 closed .. 1 open) |
 | `vent.skinExchOutletBypassValve` | float | output | read | `0` | Avionics ventilation skin exchange outlet bypass valve position (from the avionics bay; 0 closed .. 1 open) |
 
 ## Air systems (indications)
@@ -404,7 +405,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 
 | Dataref | Type | Kind | Access | Sample value | Description |
 | --- | --- | --- | --- | --- | --- |
-| `aircond.cabinFans.running` | bool | output | read | `1` | Cabin recirculation fans running |
+| `aircond.cabinFans.running` | bool | output | read | `0` | Cabin recirculation fans running |
 | `aircraft.groundSpeedKt` | float | output | read | `0` | Ground speed (kt, simulator truth) |
 | `aircraft.iasKt` | float | output | read | `0` | Indicated airspeed (kt, simulator truth) |
 | `aircraft.verticalSpeedFpm` | float | output | read | `0` | Vertical speed (ft/min, simulator truth) |
@@ -424,8 +425,8 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `hyd.ptu.deltaPsi` | float | output | read | `0` | Pressure difference between the green and yellow systems across the PTU (psi, absolute) |
 | `hyd.ptu.running` | bool | output | read | `0` | PTU running (transferring power between green and yellow) |
 | `hyd.yellowElecPump.running` | bool | output | read | `0` | Yellow electric pump running |
-| `vent.blower.running` | bool | output | read | `1` | Avionics ventilation blower fan running |
-| `vent.extract.running` | bool | output | read | `1` | Avionics ventilation extract fan running |
+| `vent.blower.running` | bool | output | read | `0` | Avionics ventilation blower fan running |
+| `vent.extract.running` | bool | output | read | `0` | Avionics ventilation extract fan running |
 
 ## Aircraft options
 
@@ -444,17 +445,23 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `ddrmi.vorOnly` | bool | service | write | `0` | DDRMI type (aircraft option saved in systems.json): 0 = VOR/ADF (selectors for each pointer), 1 = VOR-only (both pointers always VOR 1 / VOR 2, no selectors) |
 | `efis.qfe.installed` | bool | service | write | `0` | QFE BARO setting option (aircraft option saved in systems.json, off by default): the BARO knob push alternates QNH and QFE; PFD "QFE" and heights above the field; FMGC and EGPWS QFE pin program |
 | `elec.acEssFeedAuto` | bool | service | write | `1` | AC ESS FEED auto switching (aircraft option saved in systems.json): 1 = installed (AC BUS 2 supplies the AC ESS BUS automatically when AC BUS 1 is lost), 0 = not installed (the crew selects AC ESS FEED ALTN) |
+| `fac.stopRudderInputPfd.installed` | bool | service | write | `0` | STOP RUDDER INPUT PFD message (aircraft option saved in systems.json; mod 31-1482, Iberia FCOM 2026 DSC-31-40 00024316.0004001: MSN 02736-02756, 06244-06328 and the A320neo, required there; off on the ceo by default: MSN 01516-02242): with the FAC's STOP RUDDER INPUT the red PFD message and the MASTER WARNING light besides the synthetic voice (the voice alone without it, every aircraft) |
+| `fac.vfeNext20000.installed` | bool | service | write | `0` | VFE NEXT display altitude (aircraft option saved in systems.json; Iberia FCOM 2026 DSC-31-40 VFE NEXT: "below 15 000 ft or 20 000 ft depending upon the FAC standard"): 0 below 15 000 ft (default), 1 below 20 000 ft |
+| `fg.alphaFloorNoTogaLock.installed` | bool | service | write | `0` | Alpha floor without TOGA LK (aircraft option saved in systems.json; Iberia FCOM 2026 DSC-22_30-50-50 00025394.0002001, MSN 06244-06328 and the A320neo, required there; off on the ceo by default: TOGA LK, 00025394.0001001, MSN 01021-05692): once the alpha floor conditions are gone and the speed is above VLS, manual thrust (A/THR not active before) or the A/THR mode of the AP/FD (active before). Off: TOGA LK until the A/THR is disconnected |
 | `fg.apFdTcas.installed` | bool | service | write | `1` | AP/FD TCAS mode installed (aircraft option; fitted on both by default): the AP / FDs fly a TCAS RA (TCAS FMA mode). Off: no TCAS mode, the crew flies the RA by hand (AP off, both FDs off); the TCAS voices and PFD RA indications are the same |
+| `fg.athrOverspeed.installed` | bool | service | write | `0` | A/THR in overspeed (aircraft option saved in systems.json; Iberia FCOM 2026 DSC-22_30-50-30 00025631.0001001 / 00025848.0001001, MSN 06244-06328 and the A320neo, required there; off on the ceo by default: MSN 01516-02242): above 400 ft RA, beyond VMAX + 5 kt clean or VMAX + 9 kt with slats / flaps, the A/THR arms (triple click) and, active, targets the lowest of the speed bug, VMAX - 5 kt clean, VMAX with slats / flaps; SPEED / MACH with a flashing amber box; LVR CLB / LVR MCT inhibited |
 | `fg.fmaEnhancement.installed` | bool | service | write | `1` | FMA enhancement function installed (aircraft option, mod P7790; fitted on both by default): most FG mode reversions give the triple click at once, the new mode boxed and the FD bars flashing for 10 s (2026 FCOM DSC-22_30-40). Off: the 2019 FCOM alerts, a 5 s confirmation before the triple click |
 | `fire.setwa.installed` | bool | service | write | `0` | Single engine taxi without APU (SETWA, aircraft option saved in systems.json): 0 not fitted (default: on batteries only the engine fire bottles 2 are lost with DC BUS 2), 1 fitted (the bottle 2 squibs keep a battery supply while AC BUS 1 and AC BUS 2 are both lost) |
 | `fmgc.fls.installed` | bool | service | write | `0` | FLS function in the FMS installed (equipment item; the A320neo's, off on the ceo): F-LOC / F-G/S on the FLS beam of a non-precision approach |
 | `footHeating.type` | int | service | write | `0` | Cockpit foot heating fitted, one choice (equipment piece): 0 none, 1 pedal foot warmer (FOOT WARMER switches on 301VU / 500VU), 2 cockpit foot heaters (HEATER CAPT / F/O on the AIR COND panel). A320ceo: none by default; A320neo: the heaters by default. The foot warmer is refused while ATSAW is fitted (the TRAFFIC SELECTOR's place); fitting ATSAW with the warmer chosen gives the heaters. footWarmer.installed / aircond.footHeaters.installed are its views |
 | `footWarmer.installed` | bool | service | write | `0` | Pedal foot warmer installed (footHeating.type 1; not on our ceo or neo; one foot heating: fitting it removes the foot heaters): FOOT WARMER ON/OFF switches on 301VU / 500VU in the TRAFFIC SELECTORs' place, so not with ATSAW (a write of 1 with atsaw.installed is refused; fitting ATSAW gives the foot heaters), C/B FOOT WARMER 1DR |
 | `fuel.centerTransfer.installed` | bool | service | write | `0` | Centre tank transfer installed (aircraft option, mod J3527: the late A320ceo, the A320neo's, required there): the centre tank fuel goes to the inner tanks through two transfer valves and jet pumps (CTR TK L XFR / R XFR pbs, MODE SEL) instead of the CTR TK PUMP 1 / 2 feeding the engines |
+| `fuel.inerting.installed` | bool | service | write | `1` | Fuel tank inerting system installed (aircraft option saved in systems.json; 2019 FCOM DSC-28-10-90 "Applicable to: ALL", fitted by default; off: the Iberia 2026 FCOM's MSN 01516, 01809, 02225-02242 without it): makes oxygen-depleted air for the centre tank from engine bleed air with an engine running (fuel.inerting.active); FUEL INERTING SYS FAULT |
 | `isis.hpaOnly` | bool | service | write | `0` | ISIS BARO (aircraft option): 0 hPa/inHg (default: hPa and inHg values, the BARO knob steps 0.01 inHg), 1 hPa only (the hPa value in the same place, no inHg, the BARO knob steps 1 hPa) |
 | `oans.installed` | bool | service | write | `1` | OANS (On-board Airport Navigation System: the airport moving map on the ND, EFIS range selector ZOOM, the cursor control devices) installed (aircraft option saved in systems.json, on by default) |
 | `overhead.adirs.cdu.installed` | bool | service | write | `0` | ADIRS panel variant (aircraft option saved in systems.json): 0 = the panel without CDU (2019 FCOM: IR pbs FAULT/OFF), 1 = the older panel with the ADIRS CDU (2006 FCOM 1.34.10: display, DATA and SYS selectors, keyboard, IR lights FAULT/ALIGN) |
 | `oxygen.secondBottle.installed` | bool | service | write | `0` | Fixed second cockpit oxygen bottle installed (equipment item; the A320neo's): CAPT and F/O bottles, two pressures on the SD DOOR/OXY page |
+| `pfd.metricAlt.installed` | bool | service | write | `0` | PFD metric altitude (aircraft option saved in systems.json; Iberia FCOM 2026 DSC-31-40 METRIC ALTITUDE INDICATION, MSN 03209, mods 22-1269 / 31-1132 "DMC - display altitude in metric units on the PFD"; off by default, not in the 2019 FCOM): with the FCU METRIC ALT pb, the PFDs also show the altitude (green, in a yellow box under the baro reference) and the altitude target (blue / magenta, above the altitude scale) in meters. Off: METRIC ALT on the ECAM only |
 | `radio.gls.installed` | bool | service | write | `0` | GLS (GBAS landing system) installed (aircraft option saved in systems.json, off by default: not on the aircraft of the 2019 FCOM): MMR GLS channels, GLS approaches with LOC / G/S and the FMA AUTOLAND capability |
 | `radio.hf2.installed` | bool | service | write | `1` | Second HF transceiver installed (aircraft option; fitted on both airframes by default, HF 1 always fitted): the RMP HF 2 key, the ACP HF 2 transmission key and reception knob, C/B 1RE2 (121VU L13). Off: HF 2 keys inert, a blanking plug at the C/B |
 | `rcdr.cvr.recordingTimeOption` | int | service | write | `120` | CVR recording time (aircraft option), minutes: 120 CVR 120 min (default: keeps the last 2 h; CVR TEST: a short tone, then a beep every 4 s while held), 30 CVR 30 min (CVR TEST: a continuous tone while held). Another value is taken as the nearest of the two |
@@ -507,17 +514,17 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `amu.capt.cab` | float | output | read | `0` | Captain headset: CAB reception gain (0..1; 0 = not selected, lost or not received) |
 | `amu.capt.hf1` | float | output | read | `0` | Captain headset: HF 1 reception gain (0..1; 0 = not selected, lost or not received) |
 | `amu.capt.hf2` | float | output | read | `0` | Captain headset: HF 2 reception gain (0..1; 0 = not selected, lost or not received) |
-| `amu.capt.int` | float | output | read | `0.6` | Captain headset: INT reception gain (0..1; 0 = not selected, lost or not received) |
+| `amu.capt.int` | float | output | read | `0` | Captain headset: INT reception gain (0..1; 0 = not selected, lost or not received) |
 | `amu.capt.ls` | float | output | read | `0` | Captain headset: LS reception gain (0..1; 0 = not selected, lost or not received) |
 | `amu.capt.maskFlow` | float | output | read | `0` | Captain oxygen flow noise picked up by the mask microphone (0..1; only with the mask microphone selected) |
 | `amu.capt.mic` | int | output | read | `0` | Captain: microphone destination (0 none, 1..3 VHF n, 4..5 HF n, 6 INT, 7 CAB, 8 PA) |
 | `amu.capt.micMask` | bool | output | read | `0` | Captain station microphone: 1 = the oxygen mask microphone (mask out, until RESET), 0 = the boom microphone |
 | `amu.capt.mkr` | float | output | read | `0` | Captain headset: MKR reception gain (0..1; 0 = not selected, lost or not received) |
 | `amu.capt.mls` | float | output | read | `0` | Captain headset: MLS reception gain (0..1; 0 = not selected, lost or not received) |
-| `amu.capt.ok` | bool | output | read | `1` | Captain: audio channel working (ACP and AMU card) |
+| `amu.capt.ok` | bool | output | read | `0` | Captain: audio channel working (ACP and AMU card) |
 | `amu.capt.pa` | float | output | read | `0` | Captain headset: PA reception gain (0..1; 0 = not selected, lost or not received) |
 | `amu.capt.side` | int | output | read | `1` | Captain: onside LS / MKR receivers of its ACP (1 or 2; 0 = no ACP) |
-| `amu.capt.vhf1` | float | output | read | `0.6` | Captain headset: VHF 1 reception gain (0..1; 0 = not selected, lost or not received) |
+| `amu.capt.vhf1` | float | output | read | `0` | Captain headset: VHF 1 reception gain (0..1; 0 = not selected, lost or not received) |
 | `amu.capt.vhf2` | float | output | read | `0` | Captain headset: VHF 2 reception gain (0..1; 0 = not selected, lost or not received) |
 | `amu.capt.vhf3` | float | output | read | `0` | Captain headset: VHF 3 reception gain (0..1; 0 = not selected, lost or not received) |
 | `amu.capt.voice` | bool | output | read | `0` | Captain: VOICE filter (navaid idents filtered out) |
@@ -529,39 +536,39 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `amu.fo.cab` | float | output | read | `0` | F/O headset: CAB reception gain (0..1; 0 = not selected, lost or not received) |
 | `amu.fo.hf1` | float | output | read | `0` | F/O headset: HF 1 reception gain (0..1; 0 = not selected, lost or not received) |
 | `amu.fo.hf2` | float | output | read | `0` | F/O headset: HF 2 reception gain (0..1; 0 = not selected, lost or not received) |
-| `amu.fo.int` | float | output | read | `0.6` | F/O headset: INT reception gain (0..1; 0 = not selected, lost or not received) |
+| `amu.fo.int` | float | output | read | `0` | F/O headset: INT reception gain (0..1; 0 = not selected, lost or not received) |
 | `amu.fo.ls` | float | output | read | `0` | F/O headset: LS reception gain (0..1; 0 = not selected, lost or not received) |
 | `amu.fo.maskFlow` | float | output | read | `0` | First officer oxygen flow noise picked up by the mask microphone (0..1; only with the mask microphone selected) |
 | `amu.fo.mic` | int | output | read | `0` | F/O: microphone destination (0 none, 1..3 VHF n, 4..5 HF n, 6 INT, 7 CAB, 8 PA) |
 | `amu.fo.micMask` | bool | output | read | `0` | First officer station microphone: 1 = the oxygen mask microphone (mask out, until RESET), 0 = the boom microphone |
 | `amu.fo.mkr` | float | output | read | `0` | F/O headset: MKR reception gain (0..1; 0 = not selected, lost or not received) |
 | `amu.fo.mls` | float | output | read | `0` | F/O headset: MLS reception gain (0..1; 0 = not selected, lost or not received) |
-| `amu.fo.ok` | bool | output | read | `1` | F/O: audio channel working (ACP and AMU card) |
+| `amu.fo.ok` | bool | output | read | `0` | F/O: audio channel working (ACP and AMU card) |
 | `amu.fo.pa` | float | output | read | `0` | F/O headset: PA reception gain (0..1; 0 = not selected, lost or not received) |
 | `amu.fo.side` | int | output | read | `2` | F/O: onside LS / MKR receivers of its ACP (1 or 2; 0 = no ACP) |
 | `amu.fo.vhf1` | float | output | read | `0` | F/O headset: VHF 1 reception gain (0..1; 0 = not selected, lost or not received) |
-| `amu.fo.vhf2` | float | output | read | `0.6` | F/O headset: VHF 2 reception gain (0..1; 0 = not selected, lost or not received) |
+| `amu.fo.vhf2` | float | output | read | `0` | F/O headset: VHF 2 reception gain (0..1; 0 = not selected, lost or not received) |
 | `amu.fo.vhf3` | float | output | read | `0` | F/O headset: VHF 3 reception gain (0..1; 0 = not selected, lost or not received) |
 | `amu.fo.voice` | bool | output | read | `0` | F/O: VOICE filter (navaid idents filtered out) |
 | `amu.fo.vor1` | float | output | read | `0` | F/O headset: VOR 1 reception gain (0..1; 0 = not selected, lost or not received) |
 | `amu.fo.vor2` | float | output | read | `0` | F/O headset: VOR 2 reception gain (0..1; 0 = not selected, lost or not received) |
-| `amu.loudspeaker.capt` | float | output | read | `0.5` | Captain loudspeaker gain (knob × supply; plays the captain's selected radio, navaid and INT receptions) |
-| `amu.loudspeaker.fo` | float | output | read | `0.5` | F/O loudspeaker gain (knob × supply; plays the F/O's selected radio, navaid and INT receptions) |
-| `amu.mech.int` | float | output | read | `1` | Ground mechanic (external power panel jack): interphone available (1) or not (0) |
+| `amu.loudspeaker.capt` | float | output | read | `0` | Captain loudspeaker gain (knob × supply; plays the captain's selected radio, navaid and INT receptions) |
+| `amu.loudspeaker.fo` | float | output | read | `0` | F/O loudspeaker gain (knob × supply; plays the F/O's selected radio, navaid and INT receptions) |
+| `amu.mech.int` | float | output | read | `0` | Ground mechanic (external power panel jack): interphone available (1) or not (0) |
 | `amu.obs.acp` | int | output | read | `3` | Third occupant: ACP in use (1..3; 0 = none: ACP 3 taken by AUDIO SWITCHING) |
 | `amu.obs.adf1` | float | output | read | `0` | Third occupant headset: ADF 1 reception gain (0..1; 0 = not selected, lost or not received) |
 | `amu.obs.adf2` | float | output | read | `0` | Third occupant headset: ADF 2 reception gain (0..1; 0 = not selected, lost or not received) |
 | `amu.obs.cab` | float | output | read | `0` | Third occupant headset: CAB reception gain (0..1; 0 = not selected, lost or not received) |
 | `amu.obs.hf1` | float | output | read | `0` | Third occupant headset: HF 1 reception gain (0..1; 0 = not selected, lost or not received) |
 | `amu.obs.hf2` | float | output | read | `0` | Third occupant headset: HF 2 reception gain (0..1; 0 = not selected, lost or not received) |
-| `amu.obs.int` | float | output | read | `0.6` | Third occupant headset: INT reception gain (0..1; 0 = not selected, lost or not received) |
+| `amu.obs.int` | float | output | read | `0` | Third occupant headset: INT reception gain (0..1; 0 = not selected, lost or not received) |
 | `amu.obs.ls` | float | output | read | `0` | Third occupant headset: LS reception gain (0..1; 0 = not selected, lost or not received) |
 | `amu.obs.maskFlow` | float | output | read | `0` | Third occupant oxygen flow noise picked up by the mask microphone (0..1; only with the mask microphone selected) |
 | `amu.obs.mic` | int | output | read | `0` | Third occupant: microphone destination (0 none, 1..3 VHF n, 4..5 HF n, 6 INT, 7 CAB, 8 PA) |
 | `amu.obs.micMask` | bool | output | read | `0` | Third occupant station microphone: 1 = the oxygen mask microphone (mask out, until RESET), 0 = the boom microphone |
 | `amu.obs.mkr` | float | output | read | `0` | Third occupant headset: MKR reception gain (0..1; 0 = not selected, lost or not received) |
 | `amu.obs.mls` | float | output | read | `0` | Third occupant headset: MLS reception gain (0..1; 0 = not selected, lost or not received) |
-| `amu.obs.ok` | bool | output | read | `1` | Third occupant: audio channel working (ACP and AMU card) |
+| `amu.obs.ok` | bool | output | read | `0` | Third occupant: audio channel working (ACP and AMU card) |
 | `amu.obs.pa` | float | output | read | `0` | Third occupant headset: PA reception gain (0..1; 0 = not selected, lost or not received) |
 | `amu.obs.side` | int | output | read | `1` | Third occupant: onside LS / MKR receivers of its ACP (1 or 2; 0 = no ACP) |
 | `amu.obs.vhf1` | float | output | read | `0` | Third occupant headset: VHF 1 reception gain (0..1; 0 = not selected, lost or not received) |
@@ -587,13 +594,13 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `cids.cabin.evacTone` | bool | output | read | `0` | Evacuation tone sounding in the cabin |
 | `cids.cabin.exit` | bool | output | read | `0` | EXIT signs lit in the cabin |
 | `cids.cabin.fwdEntryLights` | float | output | read | `0` | Forward entrance area lights (0 off .. 1 bright) |
-| `cids.cabin.lavLights` | float | output | read | `0.3` | Lavatory lights (0 off, dimmed, 1 full bright: LAV MAINT or the masks released) |
+| `cids.cabin.lavLights` | float | output | read | `0` | Lavatory lights (0 off, dimmed, 1 full bright: LAV MAINT or the masks released) |
 | `cids.cabin.mainLights` | float | output | read | `0` | Cabin main lights (0 off .. 1 bright; placeholder) |
 | `cids.cabin.noSmoking` | bool | output | read | `0` | NO SMOKING signs lit in the cabin (with the NO PED option, signs.noPed.installed: the NO MOBILE signs) |
 | `cids.cabin.oxygenAnnouncement` | bool | output | read | `0` | Prerecorded oxygen mask announcement playing on the PA (passenger oxygen masks released) |
 | `cids.cabin.readingLights` | bool | output | read | `0` | Passenger reading lights available (placeholder) |
 | `cids.cabin.seatBelts` | bool | output | read | `0` | FASTEN SEAT BELT / RETURN TO SEAT signs lit in the cabin |
-| `cids.cabin.signChime` | int | output | read | `2` | Low chime in the cabin: a sign went on or off (counter, wraps at 65536) |
+| `cids.cabin.signChime` | int | output | read | `0` | Low chime in the cabin: a sign went on or off (counter, wraps at 65536) |
 | `cids.cabin.smokeAlert` | bool | output | read | `0` | Lavatory smoke indications in the cabin (chime, lavatory call light, AIPs, ACPs) until SMOKE RESET or the smoke is gone |
 | `cids.cockpit.evacHorn` | bool | output | read | `0` | EVAC horn sounding in the cockpit |
 | `cids.paInUse` | bool | output | read | `0` | PA in use (PA IN USE light) |
@@ -602,8 +609,8 @@ for texts, else what a running Systems reported when the list was made (cold and
 
 | Dataref | Type | Kind | Access | Sample value | Description |
 | --- | --- | --- | --- | --- | --- |
-| `cids.fap.activeDirector` | int | output | read | `1` | Active CIDS director (0 none, 1 or 2) |
-| `cids.fap.audio.prerecordedAvailable` | bool | output | read | `1` | FAP AUDIO: prerecorded announcements available (else NO PRERECORDED AUDIO AVAILABLE) |
+| `cids.fap.activeDirector` | int | output | read | `0` | Active CIDS director (0 none, 1 or 2) |
+| `cids.fap.audio.prerecordedAvailable` | bool | output | read | `0` | FAP AUDIO: prerecorded announcements available (else NO PRERECORDED AUDIO AVAILABLE) |
 | `cids.fap.cabinReady` | bool | switch | write | `0` | CABIN READY sent from the FAP (CABIN READY memo in the cockpit; reset at lift-off and at touchdown) |
 | `cids.fap.callCockpit` | bool | pushbutton | momentary | `0` | FAP CAPT key: the cabin crew calls the cockpit (1 = pressed) |
 | `cids.fap.captainCallAft` | bool | output | read | `0` | "CAPTAIN CALL" on the aft attendant indication panel (until hang-up) |
@@ -627,7 +634,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `cids.fap.lights.fwdEntry` | int | rotary | write | `0` | FAP CABIN LIGHTING, FWD ENTRY zone (0 OFF, 1 DIM 2, 2 DIM 1, 3 BRT) |
 | `cids.fap.lightsMain` | bool | pushbutton | momentary | `0` | FAP LIGHTS MAIN ON/OFF key: every cabin lighting zone (cabin, FWD / AFT ENTRY) OFF when one is lit, else all BRT (1 = pressed) |
 | `cids.fap.mainLights` | int | rotary | write | `0` | FAP CABIN LIGHTING, main cabin zone (0 OFF, 1 DIM 2, 2 DIM 1, 3 BRT) |
-| `cids.fap.operative` | bool | output | read | `1` | CIDS working (a director active): the FAP shows its data |
+| `cids.fap.operative` | bool | output | read | `0` | CIDS working (a director active): the FAP shows its data |
 | `cids.fap.paInUse` | bool | switch | write | `0` | A cabin crew member uses the PA from the cabin (PA IN USE) |
 | `cids.fap.readingLights` | bool | switch | write | `0` | FAP R/L Set / Reset: passenger reading lights enabled |
 | `cids.fap.smoke.lavADetFault` | bool | output | read | `0` | FAP SMOKE DETECTION: lavatory A smoke sensor inoperative (SENSOR INOP / NO DATA AVAILABLE) |
@@ -642,15 +649,15 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `cids.fap.starting` | bool | output | read | `0` | CIDS powering up: a director powered and starting, none working yet (about 1.2 s; about 4 min after a CIDS reset by its C/Bs); the FAP shows its power-up screen |
 | `cids.fap.temp.aftActualC` | float | output | read | `15` | FAP CABIN TEMPERATURE, AFT CABIN zone: zone temperature (°C) |
 | `cids.fap.temp.aftControl` | bool | output | read | `0` | FAP CABIN TEMPERATURE, AFT CABIN zone: adjustable from the FAP (data available and the zone at 18..30 °C; else offset changes are refused) |
-| `cids.fap.temp.aftIndicated` | bool | output | read | `1` | FAP CABIN TEMPERATURE: AFT cabin zone temperature indicated (zone data and its sensor; else "-") |
+| `cids.fap.temp.aftIndicated` | bool | output | read | `0` | FAP CABIN TEMPERATURE: AFT cabin zone temperature indicated (zone data and its sensor; else "-") |
 | `cids.fap.temp.aftMaxC` | float | output | read | `26.5` | FAP CABIN TEMPERATURE, AFT CABIN zone: highest temperature the FAP may select (the cockpit selection + 2.5 °C) |
 | `cids.fap.temp.aftMinC` | float | output | read | `21.5` | FAP CABIN TEMPERATURE, AFT CABIN zone: lowest temperature the FAP may select (the cockpit selection - 2.5 °C) |
 | `cids.fap.temp.aftSelectedC` | float | output | read | `24` | FAP CABIN TEMPERATURE, AFT CABIN zone: cockpit selector temperature (°C, 18..30) |
 | `cids.fap.temp.aftTargetC` | float | output | read | `24` | FAP CABIN TEMPERATURE, AFT CABIN zone: regulated temperature: the cockpit selection + the FAP offset (°C) |
-| `cids.fap.temp.available` | bool | output | read | `1` | FAP CABIN TEMPERATURE: cabin zone data available from the air conditioning (CIDS working, cabin zones regulated) |
+| `cids.fap.temp.available` | bool | output | read | `0` | FAP CABIN TEMPERATURE: cabin zone data available from the air conditioning (CIDS working, cabin zones regulated) |
 | `cids.fap.temp.fwdActualC` | float | output | read | `15` | FAP CABIN TEMPERATURE, FWD CABIN zone: zone temperature (°C) |
 | `cids.fap.temp.fwdControl` | bool | output | read | `0` | FAP CABIN TEMPERATURE, FWD CABIN zone: adjustable from the FAP (data available and the zone at 18..30 °C; else offset changes are refused) |
-| `cids.fap.temp.fwdIndicated` | bool | output | read | `1` | FAP CABIN TEMPERATURE: FWD cabin zone temperature indicated (zone data and its sensor; else "-") |
+| `cids.fap.temp.fwdIndicated` | bool | output | read | `0` | FAP CABIN TEMPERATURE: FWD cabin zone temperature indicated (zone data and its sensor; else "-") |
 | `cids.fap.temp.fwdMaxC` | float | output | read | `26.5` | FAP CABIN TEMPERATURE, FWD CABIN zone: highest temperature the FAP may select (the cockpit selection + 2.5 °C) |
 | `cids.fap.temp.fwdMinC` | float | output | read | `21.5` | FAP CABIN TEMPERATURE, FWD CABIN zone: lowest temperature the FAP may select (the cockpit selection - 2.5 °C) |
 | `cids.fap.temp.fwdSelectedC` | float | output | read | `24` | FAP CABIN TEMPERATURE, FWD CABIN zone: cockpit selector temperature (°C, 18..30) |
@@ -660,16 +667,16 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `cids.fap.waste.lavAInop` | bool | output | read | `0` | FAP WATER / WASTE: lavatory A inoperative (amber mark) |
 | `cids.fap.waste.lavDInop` | bool | output | read | `0` | FAP WATER / WASTE: lavatory D inoperative (amber mark) |
 | `cids.fap.waste.lavEInop` | bool | output | read | `0` | FAP WATER / WASTE: lavatory E inoperative (amber mark) |
-| `cids.fap.waste.levelPct` | float | output | read | `0` | FAP WATER / WASTE: waste tank level (%, -1 = not available) |
+| `cids.fap.waste.levelPct` | float | output | read | `-1` | FAP WATER / WASTE: waste tank level (%, -1 = not available) |
 | `cids.fap.waste.tankFull` | bool | output | read | `0` | FAP WATER / WASTE: waste tank full (toilets inoperative) |
 | `cids.fap.waste.vscFault` | bool | output | read | `0` | FAP WATER / WASTE: vacuum system controller fault |
 | `cids.fap.water.depressurize` | bool | switch | write | `0` | FAP WATER / WASTE Water Depr. key: the potable water system depressurized (NO WATER PRESSURE, toilets inoperative; through a working CIDS) |
 | `cids.fap.water.indicationFault` | bool | output | read | `0` | FAP WATER / WASTE: water quantity indication fault |
-| `cids.fap.water.messages` | string | output | read | `"VACUUM SYSTEM DISABLED- WATER DEPRESS ACTIVE"` | FAP WATER / WASTE MESSAGE box (messages separated by an empty line, "SYSTEM OK" without one, empty without the CIDS) |
-| `cids.fap.water.noPressure` | bool | output | read | `1` | FAP WATER / WASTE: NO WATER PRESSURE (no bleed or ground air pressure, water depressurization or its failure) |
-| `cids.fap.water.preselectAvailable` | bool | output | read | `1` | FAP WATER / WASTE: water preselection available (else NO WATER PRESELECT AVAILABLE: the fill goes to 100 %) |
+| `cids.fap.water.messages` | string | output | read | `"SYSTEM OK"` | FAP WATER / WASTE MESSAGE box (messages separated by an empty line, "SYSTEM OK" without one, empty without the CIDS) |
+| `cids.fap.water.noPressure` | bool | output | read | `0` | FAP WATER / WASTE: NO WATER PRESSURE (no bleed or ground air pressure, water depressurization or its failure) |
+| `cids.fap.water.preselectAvailable` | bool | output | read | `0` | FAP WATER / WASTE: water preselection available (else NO WATER PRESELECT AVAILABLE: the fill goes to 100 %) |
 | `cids.fap.water.preselectPct` | int | rotary | write | `100` | FAP WATER / WASTE preselection: potable water quantity the water service fills to (%, 25 / 50 / 75 / 100) |
-| `cids.fap.water.quantityPct` | float | output | read | `100` | FAP WATER / WASTE: potable water quantity (%, -1 = not available) |
+| `cids.fap.water.quantityPct` | float | output | read | `-1` | FAP WATER / WASTE: potable water quantity (%, -1 = not available) |
 
 ## Circuit breakers / 105VU
 
@@ -1308,15 +1315,15 @@ for texts, else what a running Systems reported when the list was made (cold and
 | Dataref | Type | Kind | Access | Sample value | Description |
 | --- | --- | --- | --- | --- | --- |
 | `ddrmi.dme1` | float | output | read | `-1` | DDRMI DME 1 window distance (NM as shown: tenths below 20 NM, whole NM above; -1 when not a distance) |
-| `ddrmi.dme1Text` | string | output | read | `"----"` | DDRMI DME 1 LCD as shown ("012.4", "240", "----" no computed data, "888.8" ANN LT TEST, "" blank) |
+| `ddrmi.dme1Text` | string | output | read | `"012.4"` | DDRMI DME 1 LCD as shown ("012.4", "240", "----" no computed data, "888.8" ANN LT TEST, "" blank) |
 | `ddrmi.dme1Valid` | bool | output | read | `0` | DDRMI DME 1 window shows a distance |
 | `ddrmi.dme2` | float | output | read | `-1` | DDRMI DME 2 window distance (NM as shown; -1 when not a distance) |
-| `ddrmi.dme2Text` | string | output | read | `"----"` | DDRMI DME 2 LCD as shown (same format as ddrmi.dme1Text) |
+| `ddrmi.dme2Text` | string | output | read | `""` | DDRMI DME 2 LCD as shown (same format as ddrmi.dme1Text) |
 | `ddrmi.dme2Valid` | bool | output | read | `0` | DDRMI DME 2 window shows a distance |
 | `ddrmi.hdgFlag` | bool | output | read | `1` | DDRMI HDG flag in view (heading not valid, unpowered, failed) |
 | `ddrmi.heading` | float | output | read | `0` | DDRMI compass card: magnetic heading under the lubber line (degrees 0..360, servo position; frozen when unpowered or flagged) |
-| `ddrmi.light` | float | output | read | `1` | DDRMI dial and LCD lighting (its lamps on the main panel integral lighting, INTEG LT MAIN PNL & PED: 0 off, 0.27 .. 1) |
-| `ddrmi.powered` | bool | output | read | `1` | DDRMI powered (115 V AC ESS, C/B 12FN) and working |
+| `ddrmi.light` | float | output | read | `0` | DDRMI dial and LCD lighting (its lamps on the main panel integral lighting, INTEG LT MAIN PNL & PED: 0 off, 0.27 .. 1) |
+| `ddrmi.powered` | bool | output | read | `0` | DDRMI powered (115 V AC ESS, C/B 12FN) and working |
 | `ddrmi.ptr1Bearing` | float | output | read | `90` | DDRMI single dotted bar pointer (VOR 1 / ADF 1): bearing it points to on the card (degrees 0..360); its angle on the dial from the lubber line = ptr1Bearing - heading (90 = parked at 3 o'clock) |
 | `ddrmi.ptr1Flag` | bool | output | read | `1` | DDRMI VOR 1/ADF 1 flag in view (receiver failed, heading not valid, unpowered) |
 | `ddrmi.ptr1Valid` | bool | output | read | `0` | DDRMI single bar pointer shows a received station (else parked at 3 o'clock) |
@@ -1375,9 +1382,9 @@ for texts, else what a running Systems reported when the list was made (cold and
 | Dataref | Type | Kind | Access | Sample value | Description |
 | --- | --- | --- | --- | --- | --- |
 | `doors.cockpit.buzzer` | bool | output | read | `0` | Cockpit door access request buzzer sounding in the cockpit |
-| `doors.cockpit.cdlsPowered` | bool | output | read | `1` | CDLS control unit powered and working (else the latches are unlocked) |
+| `doors.cockpit.cdlsPowered` | bool | output | read | `0` | CDLS control unit powered and working (else the latches are unlocked) |
 | `doors.cockpit.cdss.display` | int | output | read | `0` | CDSS screen (0 standby / off, 1 camera 1, 2 cameras 2 and 3 split screen) |
-| `doors.cockpit.cdss.powered` | bool | output | read | `1` | CDSS energized (overhead COCKPIT DOOR VIDEO pb not OFF, supply powered) |
+| `doors.cockpit.cdss.powered` | bool | output | read | `0` | CDSS energized (overhead COCKPIT DOOR VIDEO pb not OFF, supply powered) |
 | `doors.cockpit.close` | bool | service | momentary | `0` | The cockpit door is closed (momentary): the latches lock it again when commanded locked |
 | `doors.cockpit.emergencyPending` | bool | output | read | `0` | Emergency access request waiting for the flight crew (the door unlocks at the end of the time delay) |
 | `doors.cockpit.keypad.emergency` | bool | service | momentary | `0` | Keypad: emergency access code + '#' entered (momentary): continuous buzzer, OPEN flashing, auto unlock after the delay |
@@ -1385,13 +1392,13 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `doors.cockpit.keypad.red` | bool | output | read | `0` | Keypad red light (access denied: LOCK selected, keypad inhibited) |
 | `doors.cockpit.keypad.request` | bool | service | momentary | `0` | Keypad: routine access code + '#' entered (momentary: 1 while pressed): the cockpit buzzer for 3 s |
 | `doors.cockpit.lockInhibitS` | float | output | read | `0` | Time left of the LOCK inhibition of the keypad, buzzer and emergency access (s, 0 = none) |
-| `doors.cockpit.locked` | bool | output | read | `1` | Cockpit door closed and locked (at least one strike engaged): cannot be pushed open from the cabin |
+| `doors.cockpit.locked` | bool | output | read | `0` | Cockpit door closed and locked (at least one strike engaged): cannot be pushed open from the cabin |
 | `doors.cockpit.open` | bool | output | read | `0` | Cockpit door open (not closed) |
 | `doors.cockpit.openFromCockpit` | bool | service | momentary | `0` | A pilot opens the cockpit door from the cockpit side (handle / mechanical override; momentary): always opens |
 | `doors.cockpit.pushFromCabin` | bool | service | momentary | `0` | Someone in the cabin pushes the cockpit door (momentary): it opens only when unlocked |
-| `doors.cockpit.strikeBotLocked` | bool | output | read | `1` | Cockpit door BOT strike engaged (locked) |
-| `doors.cockpit.strikeMidLocked` | bool | output | read | `1` | Cockpit door MID strike engaged (locked) |
-| `doors.cockpit.strikeTopLocked` | bool | output | read | `1` | Cockpit door TOP strike engaged (locked) |
+| `doors.cockpit.strikeBotLocked` | bool | output | read | `0` | Cockpit door BOT strike engaged (locked) |
+| `doors.cockpit.strikeMidLocked` | bool | output | read | `0` | Cockpit door MID strike engaged (locked) |
+| `doors.cockpit.strikeTopLocked` | bool | output | read | `0` | Cockpit door TOP strike engaged (locked) |
 
 ## EFB
 
@@ -1403,8 +1410,8 @@ for texts, else what a running Systems reported when the list was made (cold and
 
 | Dataref | Type | Kind | Access | Sample value | Description |
 | --- | --- | --- | --- | --- | --- |
-| `eis.sdUtc` | string | output | read | `"00:13"` | UTC on the lower part of the SD as "HH:MM" ("23:12"; the SD writes "23 H 12"), "" before the CFDIU has a time |
-| `eis.sdUtcSeconds` | int | output | read | `785` | UTC on the lower part of the SD (seconds since midnight; -1 none): the CFDIU's time, synchronized with the cockpit clock while it sends a time (GPS, internal or set), running on its own when the clock fails or shows dashes |
+| `eis.sdUtc` | string | output | read | `"HH:MM"` | UTC on the lower part of the SD as "HH:MM" ("23:12"; the SD writes "23 H 12"), "" before the CFDIU has a time |
+| `eis.sdUtcSeconds` | int | output | read | `-1` | UTC on the lower part of the SD (seconds since midnight; -1 none): the CFDIU's time, synchronized with the cockpit clock while it sends a time (GPS, internal or set), running on its own when the clock fails or shows dashes |
 
 ## Electrical (parameters)
 
@@ -1414,13 +1421,13 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `elec.apuGen.loadPercent` | float | output | read | `0` | APU GEN load (%, ELEC page) |
 | `elec.apuGen.volts` | float | output | read | `0` | APU GEN voltage (V, ELEC page) |
 | `elec.bat1.amps` | float | output | read | `0` | BAT 1 current (A, ELEC page; + discharging, − charging, 0 with its contactor open) |
-| `elec.bat1.volts` | float | output | read | `26.16` | BAT 1 voltage (V, ELEC page) |
+| `elec.bat1.volts` | float | output | read | `26.326` | BAT 1 voltage (V, ELEC page) |
 | `elec.bat2.amps` | float | output | read | `0` | BAT 2 current (A, ELEC page; + discharging, − charging, 0 with its contactor open) |
-| `elec.bat2.volts` | float | output | read | `26.16` | BAT 2 voltage (V, ELEC page) |
+| `elec.bat2.volts` | float | output | read | `26.326` | BAT 2 voltage (V, ELEC page) |
 | `elec.emerGen.hz` | float | output | read | `0` | EMER GEN frequency (Hz, ELEC page) |
 | `elec.emerGen.volts` | float | output | read | `0` | EMER GEN voltage (V, ELEC page) |
 | `elec.essTr.amps` | float | output | read | `0` | ESS TR current (A, ELEC page) |
-| `elec.essTr.inputPowered` | bool | output | read | `1` | ESS TR input supplied: from the AC ESS BUS (not while the AC ESS BUS is on the static inverter) or the EMER GEN (elec.contactor.emerGenLine); the ESS TR feeds DC ESS when elec.contactor.essTr is closed. The aircraft has no separate ESS TR input contactor (C/B 4PE) |
+| `elec.essTr.inputPowered` | bool | output | read | `0` | ESS TR input supplied: from the AC ESS BUS (not while the AC ESS BUS is on the static inverter) or the EMER GEN (elec.contactor.emerGenLine); the ESS TR feeds DC ESS when elec.contactor.essTr is closed. The aircraft has no separate ESS TR input contactor (C/B 4PE) |
 | `elec.essTr.volts` | float | output | read | `0` | ESS TR voltage (V, ELEC page) |
 | `elec.extPwr.hz` | float | output | read | `400` | EXT PWR frequency (Hz, ELEC page) |
 | `elec.extPwr.volts` | float | output | read | `115` | EXT PWR voltage (V, ELEC page) |
@@ -1432,48 +1439,50 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `elec.gen2.volts` | float | output | read | `0` | GEN 2 voltage (V, ELEC page) |
 | `elec.statInv.hz` | float | output | read | `0` | STAT INV frequency (Hz, ELEC page) |
 | `elec.statInv.volts` | float | output | read | `0` | STAT INV voltage (V, ELEC page) |
-| `elec.tr1.amps` | float | output | read | `125` | TR 1 current (A, ELEC page) |
-| `elec.tr1.volts` | float | output | read | `28.8` | TR 1 voltage (V, ELEC page) |
-| `elec.tr2.amps` | float | output | read | `70` | TR 2 current (A, ELEC page) |
-| `elec.tr2.volts` | float | output | read | `28.8` | TR 2 voltage (V, ELEC page) |
+| `elec.tr1.amps` | float | output | read | `0` | TR 1 current (A, ELEC page) |
+| `elec.tr1.volts` | float | output | read | `0` | TR 1 voltage (V, ELEC page) |
+| `elec.tr2.amps` | float | output | read | `0` | TR 2 current (A, ELEC page) |
+| `elec.tr2.volts` | float | output | read | `0` | TR 2 voltage (V, ELEC page) |
 
 ## Electrical contactors
 
 | Dataref | Type | Kind | Access | Sample value | Description |
 | --- | --- | --- | --- | --- | --- |
 | `elec.contactor.acEssFeedAltn` | bool | output | read | `0` | AC ESS feed contactor from AC BUS 2 (3XC2) closed |
-| `elec.contactor.acEssFeedNormal` | bool | output | read | `1` | AC ESS feed contactor from AC BUS 1 (3XC1) closed |
-| `elec.contactor.acEssShed` | bool | output | read | `1` | AC ESS SHED contactor (8XH) closed |
+| `elec.contactor.acEssFeedNormal` | bool | output | read | `0` | AC ESS feed contactor from AC BUS 1 (3XC1) closed |
+| `elec.contactor.acEssShed` | bool | output | read | `0` | AC ESS SHED contactor (8XH) closed |
 | `elec.contactor.apuGlc` | bool | output | read | `0` | APU GEN line contactor (3XS) closed |
 | `elec.contactor.bat1` | bool | output | read | `0` | Battery 1 line contactor (6PB1) closed |
 | `elec.contactor.bat2` | bool | output | read | `0` | Battery 2 line contactor (6PB2) closed |
-| `elec.contactor.btc1` | bool | output | read | `1` | Bus tie contactor 1 (11XU1) closed |
-| `elec.contactor.btc2` | bool | output | read | `1` | Bus tie contactor 2 (11XU2) closed |
-| `elec.contactor.dcEssShed` | bool | output | read | `1` | DC ESS SHED contactor (8PH) closed |
-| `elec.contactor.dcTie1` | bool | output | read | `1` | DC BUS 1 - DC BAT BUS tie contactor (1PC1) closed |
+| `elec.contactor.btc1` | bool | output | read | `0` | Bus tie contactor 1 (11XU1) closed |
+| `elec.contactor.btc2` | bool | output | read | `0` | Bus tie contactor 2 (11XU2) closed |
+| `elec.contactor.dcEssShed` | bool | output | read | `0` | DC ESS SHED contactor (8PH) closed |
+| `elec.contactor.dcTie1` | bool | output | read | `0` | DC BUS 1 - DC BAT BUS tie contactor (1PC1) closed |
 | `elec.contactor.dcTie2` | bool | output | read | `0` | DC BUS 2 - DC BAT BUS tie contactor (1PC2) closed |
 | `elec.contactor.emerGenLine` | bool | output | read | `0` | Emergency generator line contactor (2XE) closed |
-| `elec.contactor.essDcTie` | bool | output | read | `1` | DC BAT BUS - DC ESS BUS tie contactor (4PC) closed |
+| `elec.contactor.essDcTie` | bool | output | read | `0` | DC BAT BUS - DC ESS BUS tie contactor (4PC) closed |
 | `elec.contactor.essTr` | bool | output | read | `0` | ESS TR contactor (3PE) closed |
-| `elec.contactor.extPwr` | bool | output | read | `1` | External power contactor (3XG) closed |
+| `elec.contactor.extPwr` | bool | output | read | `0` | External power contactor (3XG) closed |
 | `elec.contactor.glc1` | bool | output | read | `0` | GEN 1 line contactor (9XU1) closed |
 | `elec.contactor.glc2` | bool | output | read | `0` | GEN 2 line contactor (9XU2) closed |
 | `elec.contactor.maintBus` | bool | output | read | `0` | Maintenance bus (GND/FLT) contactor (12XX) closed |
 | `elec.contactor.statInv` | bool | output | read | `0` | Static inverter contactor (2XB) closed |
 | `elec.contactor.statInvToAcEss` | bool | output | read | `0` | AC ESS BUS switching contactor at its static inverter position (15XE) closed |
-| `elec.contactor.tr1` | bool | output | read | `1` | TR 1 contactor (5PU1) closed |
-| `elec.contactor.tr2` | bool | output | read | `1` | TR 2 contactor (5PU2) closed |
+| `elec.contactor.tr1` | bool | output | read | `0` | TR 1 contactor (5PU1) closed |
+| `elec.contactor.tr2` | bool | output | read | `0` | TR 2 contactor (5PU2) closed |
 
 ## Engines (parameters)
 
 | Dataref | Type | Kind | Access | Sample value | Description |
 | --- | --- | --- | --- | --- | --- |
+| `engine1.coolingS` | float | output | read | `0` | Engine 1 E/WD COOLING time (s; A320neo LEAP-1A: pre-start motoring expected or left, FADEC powered on ground; 0 none) |
 | `engine1.egtC` | float | output | read | `15` | Engine 1 EGT (°C) |
 | `engine1.fuelFlowKgH` | float | output | read | `0` | Engine 1 fuel flow (kg/h) |
 | `engine1.nacelleTempC` | float | output | read | `0` | Engine 1 nacelle temperature (°C; ESTIMATED first-order model, as on the ENG SD page) |
 | `engine1.oilPressurePsi` | float | output | read | `0` | Engine 1 oil pressure (psi) |
 | `engine1.oilQuantityQt` | float | output | read | `17` | Engine 1 oil quantity (qt) |
 | `engine1.oilTempC` | float | output | read | `0` | Engine 1 oil temperature (°C) |
+| `engine2.coolingS` | float | output | read | `0` | Engine 2 E/WD COOLING time (s; A320neo LEAP-1A: pre-start motoring expected or left, FADEC powered on ground; 0 none) |
 | `engine2.egtC` | float | output | read | `15` | Engine 2 EGT (°C) |
 | `engine2.fuelFlowKgH` | float | output | read | `0` | Engine 2 fuel flow (kg/h) |
 | `engine2.nacelleTempC` | float | output | read | `0` | Engine 2 nacelle temperature (°C; ESTIMATED first-order model, as on the ENG SD page) |
@@ -1489,6 +1498,8 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `footWarmer.captPlateTempC` | float | output | read | `15` | captain rudder pedal heating plate temperature (°C): the cockpit air, about 20 °C with the foot warmer ON |
 | `footWarmer.foHeating` | bool | output | read | `0` | first officer pedal foot warmer heating now (thermostat at 20 °C; fitted, switch ON, C/B 1DR supplied) |
 | `footWarmer.foPlateTempC` | float | output | read | `15` | first officer rudder pedal heating plate temperature (°C): the cockpit air, about 20 °C with the foot warmer ON |
+| `fuel.inerting.active` | bool | output | read | `0` | Fuel tank inerting system (fuel.inerting.installed) making oxygen-depleted air for the centre tank: an engine running, engine bleed air, not failed |
+| `fuel.inerting.fault` | bool | output | read | `0` | Fuel tank inerting system failed: CSAS or IGGS (FUEL INERTING SYS FAULT condition) |
 
 ## FADEC (parameters)
 
@@ -1505,6 +1516,9 @@ for texts, else what a running Systems reported when the list was made (cold and
 
 | Dataref | Type | Kind | Access | Sample value | Description |
 | --- | --- | --- | --- | --- | --- |
+| `failures.adirs.adiru1DelayMaint` | bool | failure | write | `0` | ADIRU 1 failure not affecting the IR (ADIRS CDU STS DELAY MAINT; no effect without the CDU) |
+| `failures.adirs.adiru2DelayMaint` | bool | failure | write | `0` | ADIRU 2 failure not affecting the IR (ADIRS CDU STS DELAY MAINT; no effect without the CDU) |
+| `failures.adirs.adiru3DelayMaint` | bool | failure | write | `0` | ADIRU 3 failure not affecting the IR (ADIRS CDU STS DELAY MAINT; no effect without the CDU) |
 | `failures.adirs.adr1AltFrozen` | bool | failure | write | `0` | ADR 1 static pressure measurement frozen, undetected: altitude frozen, CAS / Mach erroneous |
 | `failures.adirs.adr1Fault` | bool | failure | write | `0` | ADR 1 fault (detected: FAULT light and ECAM caution) |
 | `failures.adirs.adr1SpeedError` | bool | failure | write | `0` | ADR 1 airspeed erroneous, undetected (Value: kt CAS error, default -30): unreliable speed / ADR DISAGREE |
@@ -1520,6 +1534,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `failures.adirs.aoaFoStuck` | bool | failure | write | `0` | F/O AOA vane stuck (undetected): at its present angle, or at Value degrees (a damaged vane, e.g. 35 for the spurious normal law stall warning); ADR 2 AOA erroneous |
 | `failures.adirs.aoaStbyFault` | bool | failure | write | `0` | STBY AOA sensor failed: ADR 3 AOA not available (NAV STBY AOA FAULT) |
 | `failures.adirs.aoaStbyStuck` | bool | failure | write | `0` | STBY AOA vane stuck (undetected): at its present angle, or at Value degrees (a damaged vane, e.g. 35 for the spurious normal law stall warning); ADR 3 AOA erroneous |
+| `failures.adirs.cduFault` | bool | failure | write | `0` | ADIRS CDU fault (STS CDU FAULT on the CDU; only with the ADIRS CDU option) |
 | `failures.adirs.ir1AlignFault` | bool | failure | write | `0` | IR 1 alignment fault: alignment cannot complete (NAV IR NOT ALIGNED) |
 | `failures.adirs.ir1AttDrift` | bool | failure | write | `0` | IR 1 attitude drift, undetected (Value: °/min, default 1): pitch and roll errors grow (ATT DISCREPANCY, IR DISAGREE) |
 | `failures.adirs.ir1Fault` | bool | failure | write | `0` | IR 1 hard fault: IR lost in every mode (FAULT steady) |
@@ -1611,6 +1626,8 @@ for texts, else what a running Systems reported when the list was made (cold and
 
 | Dataref | Type | Kind | Access | Sample value | Description |
 | --- | --- | --- | --- | --- | --- |
+| `failures.atsu.aoc` | bool | failure | write | `0` | ATSU AOC communication failure (DATALINK COMPANY FAULT) |
+| `failures.atsu.atc` | bool | failure | write | `0` | ATSU ATC applications failure (DATALINK ATC FAULT: ATC COM VOICE ONLY) |
 | `failures.atsu.atsu` | bool | failure | write | `0` | ATSU failure (no datalink) |
 
 ## Failures / CFDS
@@ -2353,10 +2370,15 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `failures.eng.ffSensorB2` | bool | failure | write | `0` | Engine 2 FADEC channel B fuel flow sensor error (Value: bias kg/h, default 800) |
 | `failures.eng.flameout1` | bool | failure | write | `0` | Engine 1 flameout: combustion lost, the engine runs down (the FADEC's relight succeeds once the failure is cleared) |
 | `failures.eng.flameout2` | bool | failure | write | `0` | Engine 2 flameout: combustion lost, the engine runs down (the FADEC's relight succeeds once the failure is cleared) |
+| `failures.eng.fuelContamination` | bool | failure | write | `0` | Fuel contamination: both engines' fuel filters clogged (ENG 1 + 2 FUEL FILTER CLOG, ENG FUEL CONTAMINATED) |
 | `failures.eng.fuelCtl1` | bool | failure | write | `0` | Engine 1 fuel metering valve control failure |
 | `failures.eng.fuelCtl2` | bool | failure | write | `0` | Engine 2 fuel metering valve control failure |
 | `failures.eng.fuelFilter1` | bool | failure | write | `0` | Engine 1 fuel filter clogged |
 | `failures.eng.fuelFilter2` | bool | failure | write | `0` | Engine 2 fuel filter clogged |
+| `failures.eng.fuelReturnValve1` | bool | failure | write | `0` | Engine 1 fuel return valve failed closed (CFM56 / LEAP-1A: ENG FUEL RETURN VALVE, VALVE NOT OPEN; no effect on the V2500) |
+| `failures.eng.fuelReturnValve2` | bool | failure | write | `0` | Engine 2 fuel return valve failed closed (CFM56 / LEAP-1A: ENG FUEL RETURN VALVE, VALVE NOT OPEN; no effect on the V2500) |
+| `failures.eng.fuelReturnValveOpen1` | bool | failure | write | `0` | Engine 1 fuel return valve failed open (CFM56 / LEAP-1A: ENG FUEL RETURN VALVE, VALVE NOT CLOSED; no effect on the V2500) |
+| `failures.eng.fuelReturnValveOpen2` | bool | failure | write | `0` | Engine 2 fuel return valve failed open (CFM56 / LEAP-1A: ENG FUEL RETURN VALVE, VALVE NOT CLOSED; no effect on the V2500) |
 | `failures.eng.hpFuelValve1` | bool | failure | write | `0` | Engine 1 HP fuel valve failed closed |
 | `failures.eng.hpFuelValve2` | bool | failure | write | `0` | Engine 2 HP fuel valve failed closed |
 | `failures.eng.ignA1` | bool | failure | write | `0` | Engine 1 ignition circuit A (igniter A) failure |
@@ -2414,8 +2436,6 @@ for texts, else what a running Systems reported when the list was made (cold and
 | --- | --- | --- | --- | --- | --- |
 | `failures.eng.ctlValve1` | bool | failure | write | `0` | Engine 1 burner staging / clearance control valve failure (CFM) |
 | `failures.eng.ctlValve2` | bool | failure | write | `0` | Engine 2 burner staging / clearance control valve failure (CFM) |
-| `failures.eng.fuelReturnValve1` | bool | failure | write | `0` | Engine 1 fuel return valve failure (CFM) |
-| `failures.eng.fuelReturnValve2` | bool | failure | write | `0` | Engine 2 fuel return valve failure (CFM) |
 | `failures.eng.probes1` | bool | failure | write | `0` | Engine 1 inlet probes lost on both channels (T12, P0, PT2; CFM) |
 | `failures.eng.probes2` | bool | failure | write | `0` | Engine 2 inlet probes lost on both channels (T12, P0, PT2; CFM) |
 
@@ -2456,6 +2476,8 @@ for texts, else what a running Systems reported when the list was made (cold and
 
 | Dataref | Type | Kind | Access | Sample value | Description |
 | --- | --- | --- | --- | --- | --- |
+| `failures.eng.bowedRotorProt1` | bool | failure | write | `0` | Engine 1 bowed rotor protection (pre-start dry motoring) failure: the FADEC aborts a ground start (LEAP-1A: ENG START FAULT BOWED ROTOR PROTECTION) |
+| `failures.eng.bowedRotorProt2` | bool | failure | write | `0` | Engine 2 bowed rotor protection (pre-start dry motoring) failure: the FADEC aborts a ground start (LEAP-1A: ENG START FAULT BOWED ROTOR PROTECTION) |
 | `failures.eng.fadecBlower1` | bool | failure | write | `0` | Engine 1 FADEC blower failure (LEAP-1A: ENG FADEC BLOWER FAULT) |
 | `failures.eng.fadecBlower2` | bool | failure | write | `0` | Engine 2 FADEC blower failure (LEAP-1A: ENG FADEC BLOWER FAULT) |
 | `failures.eng.fadecIdent1` | bool | failure | write | `0` | Engine 1 engine data storage unit (DSU) failure (LEAP-1A: ENG FADEC IDENT FAULT) |
@@ -2468,6 +2490,8 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `failures.eng.fuelFilterPartly2` | bool | failure | write | `0` | Engine 2 fuel filter partly clogged, impending bypass (LEAP-1A: ENG FUEL FILTER - PARTLY CLOGGED) |
 | `failures.eng.fuelLeak1` | bool | failure | write | `0` | Engine 1 fuel leak downstream of the fuel metering valve: metered fuel flow, F.USED and the tank burn higher (Value: kg/h, default 1000; LEAP-1A: ENG FUEL LEAK) |
 | `failures.eng.fuelLeak2` | bool | failure | write | `0` | Engine 2 fuel leak downstream of the fuel metering valve: metered fuel flow, F.USED and the tank burn higher (Value: kg/h, default 1000; LEAP-1A: ENG FUEL LEAK) |
+| `failures.eng.fuelReturnValveSensor1` | bool | failure | write | `0` | Engine 1 fuel return valve position signal invalid on both FADEC channels (LEAP-1A: ENG FUEL RETURN VALVE, SENSOR FAULT) |
+| `failures.eng.fuelReturnValveSensor2` | bool | failure | write | `0` | Engine 2 fuel return valve position signal invalid on both FADEC channels (LEAP-1A: ENG FUEL RETURN VALVE, SENSOR FAULT) |
 | `failures.eng.fuelSensorFilter1` | bool | failure | write | `0` | Engine 1 fuel filter clogging sensor failure: FUEL FILTER CLOG no longer detected (LEAP-1A: ENG FUEL SENSOR FAULT, FUEL FILTER SENSOR) |
 | `failures.eng.fuelSensorFilter2` | bool | failure | write | `0` | Engine 2 fuel filter clogging sensor failure: FUEL FILTER CLOG no longer detected (LEAP-1A: ENG FUEL SENSOR FAULT, FUEL FILTER SENSOR) |
 | `failures.eng.fuelSensorStrainer1` | bool | failure | write | `0` | Engine 1 fuel strainer clogging sensor failure: FUEL STRAINER CLOG no longer detected (LEAP-1A: ENG FUEL SENSOR FAULT, FUEL STRAINER SENSOR) |
@@ -2478,6 +2502,8 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `failures.eng.fuelStrainer2` | bool | failure | write | `0` | Engine 2 fuel strainer clogged (LEAP-1A: ENG FUEL STRAINER CLOG) |
 | `failures.eng.hotAirDet1` | bool | failure | write | `0` | Engine 1 nacelle anti-ice hot air leak (burst duct) detection failure (LEAP-1A: ENG HOT AIR DET FAULT) |
 | `failures.eng.hotAirDet2` | bool | failure | write | `0` | Engine 2 nacelle anti-ice hot air leak (burst duct) detection failure (LEAP-1A: ENG HOT AIR DET FAULT) |
+| `failures.eng.hotAirLeak1` | bool | failure | write | `0` | Engine 1 nacelle anti-ice duct burst: hot air leak in the engine compartment, detected by the FADEC (LEAP-1A: ENG HOT AIR LEAK) |
+| `failures.eng.hotAirLeak2` | bool | failure | write | `0` | Engine 2 nacelle anti-ice duct burst: hot air leak in the engine compartment, detected by the FADEC (LEAP-1A: ENG HOT AIR LEAK) |
 | `failures.eng.minor1` | bool | failure | write | `0` | Engine 1 minor engine failure detected by the FADEC (LEAP-1A: ENG MINOR FAULT) |
 | `failures.eng.minor2` | bool | failure | write | `0` | Engine 2 minor engine failure detected by the FADEC (LEAP-1A: ENG MINOR FAULT) |
 | `failures.eng.oilChip1` | bool | failure | write | `0` | Engine 1 chip in the engine oil system (LEAP-1A: ENG OIL CHIP DETECTED) |
@@ -2488,12 +2514,18 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `failures.eng.oilSensor2` | bool | failure | write | `0` | Engine 2 oil system monitoring failure (LEAP-1A: ENG OIL SENSOR FAULT) |
 | `failures.eng.ovthrProt1` | bool | failure | write | `0` | Engine 1 overthrust protection (thrust control malfunction) failure (LEAP-1A: ENG OVTHR PROT FAULT) |
 | `failures.eng.ovthrProt2` | bool | failure | write | `0` | Engine 2 overthrust protection (thrust control malfunction) failure (LEAP-1A: ENG OVTHR PROT FAULT) |
+| `failures.eng.pmv1` | bool | failure | write | `0` | Engine 1 pressurizing and metering valve (PMV) failure (LEAP-1A: ENG FUEL CTL FAULT) |
+| `failures.eng.pmv2` | bool | failure | write | `0` | Engine 2 pressurizing and metering valve (PMV) failure (LEAP-1A: ENG FUEL CTL FAULT) |
 | `failures.eng.revCtl1` | bool | failure | write | `0` | Engine 1 thrust reverser control system failure: no deployment (LEAP-1A: ENG REVERSER CTL FAULT) |
 | `failures.eng.revCtl2` | bool | failure | write | `0` | Engine 2 thrust reverser control system failure: no deployment (LEAP-1A: ENG REVERSER CTL FAULT) |
 | `failures.eng.revLocked1` | bool | failure | write | `0` | Engine 1 thrust reverser system failed in the stowed position: no deployment (LEAP-1A: ENG REV LOCKED) |
 | `failures.eng.revLocked2` | bool | failure | write | `0` | Engine 2 thrust reverser system failed in the stowed position: no deployment (LEAP-1A: ENG REV LOCKED) |
 | `failures.eng.revMinor1` | bool | failure | write | `0` | Engine 1 minor thrust reverser failure, reverser stowed (LEAP-1A: ENG REV MINOR FAULT) |
 | `failures.eng.revMinor2` | bool | failure | write | `0` | Engine 2 minor thrust reverser failure, reverser stowed (LEAP-1A: ENG REV MINOR FAULT) |
+| `failures.eng.startPressSensor1` | bool | failure | write | `0` | Engine 1 start valve pressure sensors failed (dual fault): the FADEC aborts an automatic start, manual start only (LEAP-1A: ENG START VALVE FAULT PRESSURE SENSOR FAULT) |
+| `failures.eng.startPressSensor2` | bool | failure | write | `0` | Engine 2 start valve pressure sensors failed (dual fault): the FADEC aborts an automatic start, manual start only (LEAP-1A: ENG START VALVE FAULT PRESSURE SENSOR FAULT) |
+| `failures.eng.starterShaftShear1` | bool | failure | write | `0` | Engine 1 air starter shaft sheared: the starter no longer turns the engine (LEAP-1A: ENG START FAULT STARTER SHAFT SHEAR; in flight windmill start only) |
+| `failures.eng.starterShaftShear2` | bool | failure | write | `0` | Engine 2 air starter shaft sheared: the starter no longer turns the engine (LEAP-1A: ENG START FAULT STARTER SHAFT SHEAR; in flight windmill start only) |
 | `failures.eng.tipCtl1` | bool | failure | write | `0` | Engine 1 HP turbine active clearance control failure (LEAP-1A: ENG TIP CTL FAULT) |
 | `failures.eng.tipCtl2` | bool | failure | write | `0` | Engine 2 HP turbine active clearance control failure (LEAP-1A: ENG TIP CTL FAULT) |
 | `failures.fg.softGa` | bool | failure | write | `0` | A320neo soft go-around function lost (ENG GA SOFT FAULT: GA THR TOGA ONLY) |
@@ -2621,15 +2653,25 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `failures.fctl.slatWtb` | bool | failure | write | `0` | Slat wing tip brakes applied (SLATS LOCKED) |
 | `failures.fctl.slatWtbFault` | bool | failure | write | `0` | One slat wing tip brake failed: cannot be applied (F/CTL SLAT TIP BRK FAULT) |
 | `failures.fctl.splr1L` | bool | failure | write | `0` | Left spoiler 1 servo failed |
+| `failures.fctl.splr1LRunaway` | bool | failure | write | `0` | Left spoiler 1 runaway: jammed fully extended (F/CTL SPLR FAULT) |
 | `failures.fctl.splr1R` | bool | failure | write | `0` | Right spoiler 1 servo failed |
+| `failures.fctl.splr1RRunaway` | bool | failure | write | `0` | Right spoiler 1 runaway: jammed fully extended (F/CTL SPLR FAULT) |
 | `failures.fctl.splr2L` | bool | failure | write | `0` | Left spoiler 2 servo failed |
+| `failures.fctl.splr2LRunaway` | bool | failure | write | `0` | Left spoiler 2 runaway: jammed fully extended (F/CTL SPLR FAULT) |
 | `failures.fctl.splr2R` | bool | failure | write | `0` | Right spoiler 2 servo failed |
+| `failures.fctl.splr2RRunaway` | bool | failure | write | `0` | Right spoiler 2 runaway: jammed fully extended (F/CTL SPLR FAULT) |
 | `failures.fctl.splr3L` | bool | failure | write | `0` | Left spoiler 3 servo failed |
+| `failures.fctl.splr3LRunaway` | bool | failure | write | `0` | Left spoiler 3 runaway: jammed fully extended (F/CTL SPLR FAULT) |
 | `failures.fctl.splr3R` | bool | failure | write | `0` | Right spoiler 3 servo failed |
+| `failures.fctl.splr3RRunaway` | bool | failure | write | `0` | Right spoiler 3 runaway: jammed fully extended (F/CTL SPLR FAULT) |
 | `failures.fctl.splr4L` | bool | failure | write | `0` | Left spoiler 4 servo failed |
+| `failures.fctl.splr4LRunaway` | bool | failure | write | `0` | Left spoiler 4 runaway: jammed fully extended (F/CTL SPLR FAULT) |
 | `failures.fctl.splr4R` | bool | failure | write | `0` | Right spoiler 4 servo failed |
+| `failures.fctl.splr4RRunaway` | bool | failure | write | `0` | Right spoiler 4 runaway: jammed fully extended (F/CTL SPLR FAULT) |
 | `failures.fctl.splr5L` | bool | failure | write | `0` | Left spoiler 5 servo failed |
+| `failures.fctl.splr5LRunaway` | bool | failure | write | `0` | Left spoiler 5 runaway: jammed fully extended (F/CTL SPLR FAULT) |
 | `failures.fctl.splr5R` | bool | failure | write | `0` | Right spoiler 5 servo failed |
+| `failures.fctl.splr5RRunaway` | bool | failure | write | `0` | Right spoiler 5 runaway: jammed fully extended (F/CTL SPLR FAULT) |
 | `failures.fctl.thsJam` | bool | failure | write | `0` | Stabilizer jammed (STABILIZER JAM) |
 | `failures.fctl.yawDamper` | bool | failure | write | `0` | Yaw damper servo actuator failed (YAW DAMPER SYS) |
 
@@ -2664,6 +2706,8 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `failures.fuel.fqiProbeROuter` | bool | failure | write | `0` | FQI probes of the right outer cell failed (FQI degraded mode: quantity and FOB dashed) |
 | `failures.fuel.idg1Cool` | bool | failure | write | `0` | IDG 1 fuel recirculation (cooling) command equipment failure (A320neo: FUEL IDG 1 COOL FAULT; no effect on the A320ceo) |
 | `failures.fuel.idg2Cool` | bool | failure | write | `0` | IDG 2 fuel recirculation (cooling) command equipment failure (A320neo: FUEL IDG 2 COOL FAULT; no effect on the A320ceo) |
+| `failures.fuel.inertingCsas` | bool | failure | write | `0` | Fuel tank inerting: conditioned service air system (CSAS) failure (FUEL INERTING SYS FAULT; with fuel.inerting.installed) |
+| `failures.fuel.inertingIggs` | bool | failure | write | `0` | Fuel tank inerting: inert gas generation system (IGGS, air separation module) failure (FUEL INERTING SYS FAULT; with fuel.inerting.installed) |
 | `failures.fuel.lTkPump1` | bool | failure | write | `0` | Left tank pump 1 failure |
 | `failures.fuel.lTkPump2` | bool | failure | write | `0` | Left tank pump 2 failure |
 | `failures.fuel.leakEng1` | bool | failure | write | `0` | Fuel leak on engine 1, downstream of its LP valve (2000 kg/h) |
@@ -2929,14 +2973,20 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `failures.radio.dme2` | bool | failure | write | `0` | DME 2 interrogator failure |
 | `failures.radio.fls1` | bool | failure | write | `0` | FLS 1 failure (FLS option): MMR 1 computes no F-LOC / F-G/S deviation (NAV FLS 1 FAULT) |
 | `failures.radio.fls2` | bool | failure | write | `0` | FLS 2 failure (FLS option): MMR 2 computes no F-LOC / F-G/S deviation (NAV FLS 2 FAULT) |
+| `failures.radio.gls1` | bool | failure | write | `0` | GLS 1 failure (GLS option): MMR 1 computes no GLS deviation (NAV GLS 1 FAULT) |
+| `failures.radio.gls2` | bool | failure | write | `0` | GLS 2 failure (GLS option): MMR 2 computes no GLS deviation (NAV GLS 2 FAULT) |
 | `failures.radio.hf1` | bool | failure | write | `0` | HF 1 transceiver failure |
 | `failures.radio.hf2` | bool | failure | write | `0` | HF 2 transceiver failure |
 | `failures.radio.mmr1` | bool | failure | write | `0` | MMR 1 failure |
 | `failures.radio.mmr2` | bool | failure | write | `0` | MMR 2 failure |
 | `failures.radio.ra1` | bool | failure | write | `0` | Radio altimeter 1 failure |
+| `failures.radio.ra1Bias` | bool | failure | write | `0` | Radio altimeter 1 erroneous: reads 800 ft high (NAV RA DEGRADED) |
 | `failures.radio.ra2` | bool | failure | write | `0` | Radio altimeter 2 failure |
+| `failures.radio.ra2Bias` | bool | failure | write | `0` | Radio altimeter 2 erroneous: reads 800 ft high (NAV RA DEGRADED) |
 | `failures.radio.rmp1` | bool | failure | write | `0` | RMP 1 failure |
+| `failures.radio.rmp1AmuLink` | bool | failure | write | `0` | DRAIMS 1 (RMP 1) - AMU link failure (DRAIMS only) |
 | `failures.radio.rmp2` | bool | failure | write | `0` | RMP 2 failure |
+| `failures.radio.rmp2AmuLink` | bool | failure | write | `0` | DRAIMS 2 (RMP 2) - AMU link failure (DRAIMS only) |
 | `failures.radio.rmp3` | bool | failure | write | `0` | RMP 3 failure |
 | `failures.radio.vhf1` | bool | failure | write | `0` | VHF 1 transceiver failure |
 | `failures.radio.vhf2` | bool | failure | write | `0` | VHF 2 transceiver failure |
@@ -2957,6 +3007,8 @@ for texts, else what a running Systems reported when the list was made (cold and
 | Dataref | Type | Kind | Access | Sample value | Description |
 | --- | --- | --- | --- | --- | --- |
 | `failures.autoFlt.tcasMode` | bool | failure | write | `0` | AP/FD TCAS mode inoperative (AUTO FLT TCAS MODE FAULT) |
+| `failures.nav.adsBRptg1` | bool | failure | write | `0` | ADS-B reporting (ADS-B OUT) of transponder 1 lost (NAV ADS-B RPTG 1 FAULT) |
+| `failures.nav.adsBRptg2` | bool | failure | write | `0` | ADS-B reporting (ADS-B OUT) of transponder 2 lost (NAV ADS-B RPTG 2 FAULT) |
 | `failures.nav.adsBTraf` | bool | failure | write | `0` | ATSAW (ADS-B IN) internal failure (NAV ADS-B TRAF FAULT, A320neo) |
 | `failures.nav.gpws` | bool | failure | write | `0` | GPWS failure: basic modes 1 to 5 lost (SYS FAULT, NAV GPWS FAULT) |
 | `failures.nav.gpwsTerr` | bool | failure | write | `0` | EGPWS terrain functions (TAD / TCF) lost (TERR FAULT, NAV GPWS TERR DET FAULT) |
@@ -3057,13 +3109,13 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `fg.fma.col5.line2` | string | output | read | `""` | FMA column 5, line 2 text ("" = blank) |
 | `fg.fma.col5.line3` | string | output | read | `""` | FMA column 5, line 3 text ("" = blank) |
 | `fg.landMode` | bool | output | read | `0` | LAND engaged (FMA columns 2-3 LAND, then FLARE with fg.verticalMode 17, ROLL OUT with fg.lateralMode 9) |
-| `fg.landingInop` | int | output | read | `7` | FMGC landing capability inop discretes from the equipment (bit flags; the FWC STATUS INOP SYS CAT lines): 1 CAT 2 inop (LAND 2), 2 CAT 3 inop (LAND 3 FAIL PASSIVE), 4 CAT 3 DUAL inop (LAND 3 FAIL OPERATIVE), 8 GLS AUTOLAND inop (GLS option); 0 none |
+| `fg.landingInop` | int | output | read | `0` | FMGC landing capability inop discretes from the equipment (bit flags; the FWC STATUS INOP SYS CAT lines): 1 CAT 2 inop (LAND 2), 2 CAT 3 inop (LAND 3 FAIL PASSIVE), 4 CAT 3 DUAL inop (LAND 3 FAIL OPERATIVE), 8 GLS AUTOLAND inop (GLS option); 0 none |
 | `fg.lateralArmed` | int | output | read | `0` | Armed lateral modes (bit flags, FMA column 3 line 2): 1 NAV (APP NAV with fg.appNav), 2 LOC; 0 none |
 | `fg.lateralMode` | int | output | read | `0` | Engaged lateral mode: 0 none, 1 HDG, 2 TRK, 3 NAV (APP NAV with fg.appNav), 4 RWY, 5 RWY TRK, 6 GA TRK, 7 LOC*, 8 LOC, 9 ROLL OUT |
 | `fg.locCaptureAssist` | int | output | read | `0` | LOC capture assistance now (DSC-22_30-80-30-10): 0 none, 1 LOC convergence (NAV engaged, LOC armed: 20° converging track), 2 LOC* in the pre-capture zone (beyond 2.3 dots, GPS PRIMARY: 15° convergence), 3 LOC* from a pre-capture on the beam |
 | `fg.pitchCommandDeg` | float | output | read | `0` | Ordered pitch attitude (degrees, + nose up) of the engaged vertical mode, AP or FD. Without a pitch order (no AP / FD, no vertical mode, on ground) it is not an order (about the present pitch); frozen while both FMGCs are lost. Whether a bar is shown: fg.fd.capt / fo.pitchBar |
 | `fg.rollCommandDeg` | float | output | read | `0` | Ordered bank angle (degrees, + right wing down) of the engaged lateral mode, AP or FD. Without a roll order (no AP / FD, no lateral mode, RWY, ROLL OUT, on ground) it is not an order: 0 without a lateral law, else the law's bank; frozen while both FMGCs are lost. Whether a bar is shown: fg.fd.capt / fo.rollBar |
-| `fg.speedTargetKt` | float | output | read | `100` | Speed target as a CAS (managed or selected) |
+| `fg.speedTargetKt` | float | output | read | `0` | Speed target as a CAS (managed or selected) |
 | `fg.verticalArmed` | int | output | read | `0` | Armed vertical modes (bit flags, FMA column 2 line 2): 1 CLB, 2 DES, 4 ALT (blue: FCU altitude), 8 ALT as a constraint (magenta; shown instead of the blue ALT), 16 G/S, 32 FINAL; 0 none |
 | `fg.verticalMode` | int | output | read | `0` | Engaged vertical mode: 0 none, 1 SRS, 2 CLB, 3 OP CLB, 4 DES, 5 OP DES, 6 EXP CLB, 7 EXP DES, 8 ALT*, 9 ALT, 10 ALT CST*, 11 ALT CST, 12 ALT CRZ, 13 V/S, 14 FPA, 15 G/S*, 16 G/S, 17 FLARE, 18 FINAL, 19 TCAS (V/S 0 after a level-off shows ALT; LAND / FINAL APP span columns 2-3: fg.landMode, fg.appNav) |
 
@@ -3096,11 +3148,11 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `fac.alphaMaxKt` | float | output | read | `0` | FAC VαMAX (kt) |
 | `fac.alphaProtKt` | float | output | read | `0` | FAC VαPROT (kt) |
 | `fac.betaTargetDeg` | float | output | read |  | FAC β target (degrees, same sign as fac.sideslipDeg): the blue PFD index (engine-out asymmetry at takeoff / go-around thrust); NaN when not shown |
-| `fac.greenDotKt` | float | output | read | `213` | FAC green dot (kt): always computed (from the weight and altitude, whatever the configuration; the PFD shows it with the FLAPS lever at 0); 0 with both FACs lost |
+| `fac.greenDotKt` | float | output | read | `0` | FAC green dot (kt): always computed (from the weight and altitude, whatever the configuration; the PFD shows it with the FLAPS lever at 0); 0 with both FACs lost |
 | `fac.sideslipDeg` | float | output | read |  | FAC sideslip (degrees; the PFD sideslip index in flight is the lateral acceleration −0.015 g per degree, limited to ±0.3 g; negative with the wind from the right or an engine 1 failure: index to the right); NaN when not valid (no ADR or IR). On ground the PFD index shows minus the IR lateral acceleration instead (adirs.irN.lateralAccelG) |
-| `fac.vfeNextKt` | float | output | read | `230` | FAC VFE of the next FLAPS lever position (kt; 0 = none: lever FULL, or above 15000 ft; the PFD shows it in flight) |
-| `fac.vlsKt` | float | output | read | `199.4` | FAC VLS (kt) |
-| `fac.vmaxKt` | float | output | read | `280` | FAC VMAX (kt) |
+| `fac.vfeNextKt` | float | output | read | `0` | FAC VFE of the next FLAPS lever position (kt; 0 = none: lever FULL, or above 15000 ft; the PFD shows it in flight) |
+| `fac.vlsKt` | float | output | read | `0` | FAC VLS (kt) |
+| `fac.vmaxKt` | float | output | read | `0` | FAC VMAX (kt) |
 | `fac.vswKt` | float | output | read | `0` | FAC VSW (kt) |
 | `fac.windshear` | bool | output | read | `0` | FAC reactive windshear warning (WINDSHEAR) |
 | `fac.windshearActive` | bool | output | read | `0` | FAC reactive windshear detection armed (takeoff / approach window, CONF 1 or more) |
@@ -3119,7 +3171,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `fctl.highSpeedProtection` | bool | output | read | `0` | High speed protection active |
 | `fctl.manualPitchTrim` | bool | output | read | `0` | Manual pitch trim order active (trim wheel / buttons accepted: gates.pitchTrimMotorEnabled 0) |
 | `fctl.pitchLaw` | int | output | read | `0` | Pitch law: 0 mechanical, 1 normal, 2 alternate, 3 alternate without protection, 4 direct |
-| `fctl.rollLaw` | int | output | read | `2` | Roll law: 0 none, 1 normal, 2 direct |
+| `fctl.rollLaw` | int | output | read | `0` | Roll law: 0 none, 1 normal, 2 direct |
 | `fctl.rudderDeg` | float | output | read | `0` | Actual rudderDeg (sign conventions: SystemsCommands) |
 | `fctl.rudderTrimDeg` | float | output | read | `0` | Actual rudderTrimDeg (sign conventions: SystemsCommands) |
 | `fctl.slatsDeg` | float | output | read | `0` | Actual slatsDeg (sign conventions: SystemsCommands) |
@@ -3254,13 +3306,13 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `fuel.ctrXfr.left` | float | light | read | `0` | A320neo center tank L transfer valve (jet pump) position (0 closed .. 1 open; always 0 on the A320ceo) |
 | `fuel.ctrXfr.right` | float | light | read | `0` | A320neo center tank R transfer valve (jet pump) position (0 closed .. 1 open; always 0 on the A320ceo) |
 | `fuel.engine1Fed` | bool | light | read | `1` | Fuel reaches engine 1 (pump pressure or suction feed); 0 = starved |
-| `fuel.engine1Suction` | bool | light | read | `0` | Engine 1 fed by suction (gravity) only |
+| `fuel.engine1Suction` | bool | light | read | `1` | Engine 1 fed by suction (gravity) only |
 | `fuel.engine2Fed` | bool | light | read | `1` | Fuel reaches engine 2 (pump pressure or suction feed); 0 = starved |
-| `fuel.engine2Suction` | bool | light | read | `0` | Engine 2 fed by suction (gravity) only |
-| `fuel.fobKg` | float | light | read | `12494` | Fuel on board (kg, FQI; -1 without the FQI) |
+| `fuel.engine2Suction` | bool | light | read | `1` | Engine 2 fed by suction (gravity) only |
+| `fuel.fobKg` | float | light | read | `-1` | Fuel on board (kg, FQI; -1 without the FQI) |
 | `fuel.fqiDegraded` | bool | light | read | `0` | FQI in degraded mode: the FOB's last two digits dashed (DSC-28-20) |
 | `fuel.fqiDegradedTanks` | int | light | read | `0` | Tanks in FQI degraded mode, bit mask (1 L outer, 2 L inner, 4 center, 8 R inner, 16 R outer): quantity dashed on the FUEL page |
-| `fuel.fqiValid` | bool | light | read | `1` | FQI computing (a channel powered and working) |
+| `fuel.fqiValid` | bool | light | read | `0` | FQI computing (a channel powered and working) |
 | `fuel.frv1Open` | bool | light | read | `0` | Engine 1 IDG fuel return valve open |
 | `fuel.frv2Open` | bool | light | read | `0` | Engine 2 IDG fuel return valve open |
 | `fuel.gravityCeilingFt` | float | light | read | `15000` | Gravity (suction) feed ceiling (ft; 99999 with the fuel deaerated) |
@@ -3268,14 +3320,14 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `fuel.pump.ctr1.running` | bool | light | read | `0` | Pump ctr1 running |
 | `fuel.pump.ctr2.pressure` | bool | light | read | `0` | Pump ctr2 delivery pressure normal |
 | `fuel.pump.ctr2.running` | bool | light | read | `0` | Pump ctr2 running |
-| `fuel.pump.l1.pressure` | bool | light | read | `1` | Pump l1 delivery pressure normal |
-| `fuel.pump.l1.running` | bool | light | read | `1` | Pump l1 running |
-| `fuel.pump.l2.pressure` | bool | light | read | `1` | Pump l2 delivery pressure normal |
-| `fuel.pump.l2.running` | bool | light | read | `1` | Pump l2 running |
-| `fuel.pump.r1.pressure` | bool | light | read | `1` | Pump r1 delivery pressure normal |
-| `fuel.pump.r1.running` | bool | light | read | `1` | Pump r1 running |
-| `fuel.pump.r2.pressure` | bool | light | read | `1` | Pump r2 delivery pressure normal |
-| `fuel.pump.r2.running` | bool | light | read | `1` | Pump r2 running |
+| `fuel.pump.l1.pressure` | bool | light | read | `0` | Pump l1 delivery pressure normal |
+| `fuel.pump.l1.running` | bool | light | read | `0` | Pump l1 running |
+| `fuel.pump.l2.pressure` | bool | light | read | `0` | Pump l2 delivery pressure normal |
+| `fuel.pump.l2.running` | bool | light | read | `0` | Pump l2 running |
+| `fuel.pump.r1.pressure` | bool | light | read | `0` | Pump r1 delivery pressure normal |
+| `fuel.pump.r1.running` | bool | light | read | `0` | Pump r1 running |
+| `fuel.pump.r2.pressure` | bool | light | read | `0` | Pump r2 delivery pressure normal |
+| `fuel.pump.r2.running` | bool | light | read | `0` | Pump r2 running |
 | `fuel.qty.centerKg` | float | light | read | `0` | Fuel in the center tank cell (kg) |
 | `fuel.qty.lInnerKg` | float | light | read | `5567` | Fuel in the lInner tank cell (kg) |
 | `fuel.qty.lOuterKg` | float | light | read | `680` | Fuel in the lOuter tank cell (kg) |
@@ -3313,16 +3365,16 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `fwc.aural.tripleClick` | int | output | read | `0` | Triple click requests (counter, +1 per triple click, wraps at 65536) |
 | `fwc.aural.voice` | int | output | read | `0` | Synthetic voice: sequence * 128 + AuralVoice id of the last message started (a change: say it now) |
 | `fwc.callouts` | int | service | write | `262137` | Automatic callouts (FWC pin programming, setting saved in systems.json): bit mask 0 TWO THOUSAND FIVE HUNDRED, 1 retired (former TWENTY FIVE HUNDRED, read as bit 0), 2 2000, 3 1000, 4 500, 5 400, 6 300, 7 200, 8 100, 9 50, 10 40, 11 30, 12 20, 13 10, 14 5, 15 HUNDRED ABOVE, 16 MINIMUM, 17 intermediate callout |
-| `fwc.flightPhase` | int | output | read | `1` | FWC flight phase (1-10, 0 = FWCs lost) |
+| `fwc.flightPhase` | int | output | read | `0` | FWC flight phase (1-10, 0 = FWCs lost) |
 
 ## Gates
 
 | Dataref | Type | Kind | Access | Sample value | Description |
 | --- | --- | --- | --- | --- | --- |
-| `gates.gearDownLocked` | bool | gate | read | `1` | Every gear down and locked (LGCIU) |
-| `gates.gearDownLocked.leftMain` | bool | gate | read | `1` | Left main gear down and locked (LGCIU) |
-| `gates.gearDownLocked.nose` | bool | gate | read | `1` | Nose gear down and locked (LGCIU) |
-| `gates.gearDownLocked.rightMain` | bool | gate | read | `1` | Right main gear down and locked (LGCIU) |
+| `gates.gearDownLocked` | bool | gate | read | `0` | Every gear down and locked (LGCIU) |
+| `gates.gearDownLocked.leftMain` | bool | gate | read | `0` | Left main gear down and locked (LGCIU) |
+| `gates.gearDownLocked.nose` | bool | gate | read | `0` | Nose gear down and locked (LGCIU) |
+| `gates.gearDownLocked.rightMain` | bool | gate | read | `0` | Right main gear down and locked (LGCIU) |
 | `gates.gearUpLocked` | bool | gate | read | `0` | Every gear up and locked (LGCIU) |
 | `gates.pitchTrimMotorEnabled` | bool | gate | read | `0` | Electric pitch trim motor owns the THS (1: in flight with autotrim, and on ground after landing until the THS reset to 0 is done and the wheel reports 0, manual trim ignored; 0: on ground, direct law, mechanical back-up...: manual trim accepted) |
 | `gates.slatsExtended` | bool | gate | read | `0` | Slats extended (SFCC: slats beyond the retracted position) |
@@ -3386,13 +3438,13 @@ for texts, else what a running Systems reported when the list was made (cold and
 
 | Dataref | Type | Kind | Access | Sample value | Description |
 | --- | --- | --- | --- | --- | --- |
-| `glare.fcu.displayBrightness` | float | output | read | `0.8` | FCU displays brightness (0 = dark, FCU not displaying .. 1 = full): the knob while the FCU displays |
+| `glare.fcu.displayBrightness` | float | output | read | `0` | FCU displays brightness (0 = dark, FCU not displaying .. 1 = full): the knob while the FCU displays |
 | `glare.fcu.displayBrt` | float | analog | write | `0.8` | FCU displays brightness knob (0 = dimmest .. 1 = BRT) |
 | `glare.fcu.hdgDashed` | bool | output | read | `0` | HDG/TRK window dashed (managed lateral; 0 dark; glare.fcu.hdgValue -1 with this 0 = dark; also during ANN LT TEST) |
 | `glare.fcu.metricAlt.on` | bool | output | read | `0` | METRIC ALT selected (the ECAM and PFD altitudes also in meters; the pushbutton has no light) |
 | `glare.fcu.spdDashed` | bool | output | read | `0` | SPD/MACH window dashed (managed speed; the FCU's state: 0 with the window dark, also during ANN LT TEST) |
 | `glare.fcu.trkFpa.on` | bool | output | read | `0` | TRK-FPA selected (HDG-V/S / TRK-FPA pushbutton state, not the legend: no ANN LT TEST) |
-| `glare.fcu.vsDashed` | bool | output | read | `1` | V/S-FPA window dashed (0 dark; also during ANN LT TEST) |
+| `glare.fcu.vsDashed` | bool | output | read | `0` | V/S-FPA window dashed (0 dark; also during ANN LT TEST) |
 
 ## Glareshield / FCU 13VU (AFS control panel)
 
@@ -3400,10 +3452,10 @@ for texts, else what a running Systems reported when the list was made (cold and
 | --- | --- | --- | --- | --- | --- |
 | `glare.fcu.altIncrement` | int | rotary | write | `1` | ALT knob outer ring (0 = 100 ft, 1 = 1000 ft) |
 | `glare.fcu.altKnob` | int | encoder | write | `0` | ALT knob rotation counter (+1 per clockwise click) |
-| `glare.fcu.altLabel` | bool | light | read | `1` | ALT legend of the AFS display |
+| `glare.fcu.altLabel` | bool | light | read | `0` | ALT legend of the AFS display |
 | `glare.fcu.altPull` | bool | pushbutton | momentary | `0` | ALT knob pulled (open climb / descent) (momentary: 1 while held) |
 | `glare.fcu.altPush` | bool | pushbutton | momentary | `0` | ALT knob pushed (managed climb / descent) (momentary: 1 while held) |
-| `glare.fcu.altWindow` | string | light | read | `"00100"` | ALT window: "24000" (never dashed), "" dark |
+| `glare.fcu.altWindow` | string | light | read | `"24000"` | ALT window: "24000" (never dashed), "" dark |
 | `glare.fcu.ap1.on` | bool | light | read | `0` | AP 1 ON light |
 | `glare.fcu.ap1.pressed` | bool | pushbutton | momentary | `0` | AP 1 pushbutton (momentary: 1 while held) |
 | `glare.fcu.ap2.on` | bool | light | read | `0` | AP 2 ON light |
@@ -3416,35 +3468,35 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `glare.fcu.exped.pressed` | bool | pushbutton | momentary | `0` | EXPED pushbutton (momentary: 1 while held) |
 | `glare.fcu.fpaLabel` | bool | light | read | `0` | FPA legend of the AFS display |
 | `glare.fcu.hdgKnob` | int | encoder | write | `0` | HDG/TRK knob rotation counter (+1 per clockwise click) |
-| `glare.fcu.hdgLabel` | bool | light | read | `1` | HDG legend of the AFS display |
+| `glare.fcu.hdgLabel` | bool | light | read | `0` | HDG legend of the AFS display |
 | `glare.fcu.hdgPull` | bool | pushbutton | momentary | `0` | HDG/TRK knob pulled (selected heading / track) (momentary: 1 while held) |
 | `glare.fcu.hdgPush` | bool | pushbutton | momentary | `0` | HDG/TRK knob pushed (NAV) (momentary: 1 while held) |
-| `glare.fcu.hdgValue` | int | analog | write | `0` | HDG/TRK value as the window shows it (an absolute value, not a counter: degrees 0..359, heading or track: glare.fcu.trkFpa.on; a preview while managed; kept through ANN LT TEST; -1 dashed or dark: glare.fcu.hdgDashed tells them apart). Writable for external FCU panels: a new value acts as the knob turned to it (while managed: the 45 s preview, a pull selects it), nothing without FCU power; 360 = 0 |
-| `glare.fcu.hdgVsLabel` | bool | light | read | `1` | HDG V/S legend of the AFS display |
+| `glare.fcu.hdgValue` | int | analog | write | `-1` | HDG/TRK value as the window shows it (an absolute value, not a counter: degrees 0..359, heading or track: glare.fcu.trkFpa.on; a preview while managed; kept through ANN LT TEST; -1 dashed or dark: glare.fcu.hdgDashed tells them apart). Writable for external FCU panels: a new value acts as the knob turned to it (while managed: the 45 s preview, a pull selects it), nothing without FCU power; 360 = 0 |
+| `glare.fcu.hdgVsLabel` | bool | light | read | `0` | HDG V/S legend of the AFS display |
 | `glare.fcu.hdgVsTrkFpa.pressed` | bool | pushbutton | momentary | `0` | HDG-V/S / TRK-FPA pushbutton (momentary: 1 while held) |
-| `glare.fcu.hdgWindow` | string | light | read | `"000"` | HDG/TRK window: "005", "---" (managed), "" dark |
+| `glare.fcu.hdgWindow` | string | light | read | `"005"` | HDG/TRK window: "005", "---" (managed), "" dark |
 | `glare.fcu.latDot` | bool | light | read | `0` | Managed lateral dot |
-| `glare.fcu.latLabel` | bool | light | read | `1` | LAT legend of the AFS display |
+| `glare.fcu.latLabel` | bool | light | read | `0` | LAT legend of the AFS display |
 | `glare.fcu.loc.on` | bool | light | read | `0` | LOC ON light |
 | `glare.fcu.loc.pressed` | bool | pushbutton | momentary | `0` | LOC pushbutton (momentary: 1 while held) |
 | `glare.fcu.lvlChDot` | bool | light | read | `0` | Managed level change dot |
-| `glare.fcu.lvlChLabel` | bool | light | read | `1` | LVL/CH legend of the AFS display |
+| `glare.fcu.lvlChLabel` | bool | light | read | `0` | LVL/CH legend of the AFS display |
 | `glare.fcu.machLabel` | bool | light | read | `0` | MACH legend of the AFS display |
 | `glare.fcu.metricAlt.pressed` | bool | pushbutton | momentary | `0` | METRIC ALT pushbutton (momentary: 1 while held) |
 | `glare.fcu.spdDot` | bool | light | read | `0` | Managed speed dot |
 | `glare.fcu.spdKnob` | int | encoder | write | `0` | SPD/MACH knob rotation counter (+1 per clockwise click) |
-| `glare.fcu.spdLabel` | bool | light | read | `1` | SPD legend of the AFS display |
+| `glare.fcu.spdLabel` | bool | light | read | `0` | SPD legend of the AFS display |
 | `glare.fcu.spdMach.pressed` | bool | pushbutton | momentary | `0` | SPD/MACH pushbutton (momentary: 1 while held) |
 | `glare.fcu.spdPull` | bool | pushbutton | momentary | `0` | SPD/MACH knob pulled (selected speed) (momentary: 1 while held) |
 | `glare.fcu.spdPush` | bool | pushbutton | momentary | `0` | SPD/MACH knob pushed (managed speed) (momentary: 1 while held) |
-| `glare.fcu.spdWindow` | string | light | read | `"100"` | SPD/MACH window: "250", "0.78", "---" (managed), "" dark |
+| `glare.fcu.spdWindow` | string | light | read | `"250"` | SPD/MACH window: "250", "0.78", "---" (managed), "" dark |
 | `glare.fcu.trkFpaLabel` | bool | light | read | `0` | TRK FPA legend of the AFS display |
 | `glare.fcu.trkLabel` | bool | light | read | `0` | TRK legend of the AFS display |
 | `glare.fcu.vsKnob` | int | encoder | write | `0` | V/S-FPA knob rotation counter (+1 per clockwise click) |
-| `glare.fcu.vsLabel` | bool | light | read | `1` | V/S legend of the AFS display |
+| `glare.fcu.vsLabel` | bool | light | read | `0` | V/S legend of the AFS display |
 | `glare.fcu.vsPull` | bool | pushbutton | momentary | `0` | V/S-FPA knob pulled (V/S or FPA) (momentary: 1 while held) |
 | `glare.fcu.vsPush` | bool | pushbutton | momentary | `0` | V/S-FPA knob pushed (level off) (momentary: 1 while held) |
-| `glare.fcu.vsWindow` | string | light | read | `"-----"` | V/S-FPA window: "+25oo" (ft/min: sign, hundreds, the last two digits as small "oo"; "+00oo" at 0), "-1.5 " (FPA: sign, units, tenths and a trailing space; " 0.0 " at 0), "-----" dashed, "+8888" ANN LT TEST, "" dark |
+| `glare.fcu.vsWindow` | string | light | read | `"+25oo"` | V/S-FPA window: "+25oo" (ft/min: sign, hundreds, the last two digits as small "oo"; "+00oo" at 0), "-1.5 " (FPA: sign, units, tenths and a trailing space; " 0.0 " at 0), "-----" dashed, "+8888" ANN LT TEST, "" dark |
 
 ## Glareshield / FCU 13VU (EFIS control panels)
 
@@ -3453,13 +3505,13 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `efis.syncSides` | bool | service | write | `0` | Sync CPT and F/O EFIS (simulator setting saved in systems.json, for cockpits with one EFIS control panel): both EFIS control panels act as one; switching it on aligns the F/O side on the captain's |
 | `glare.efisCapt.arpt.on` | bool | light | read | `0` | Captain EFIS ARPT ON light |
 | `glare.efisCapt.arpt.pressed` | bool | pushbutton | momentary | `0` | Captain EFIS ARPT pushbutton (momentary: 1 while held) |
-| `glare.efisCapt.baroHpa` | float | analog | write | `1013` | Captain EFIS baro reference set (an absolute value, not a counter: hPa, the window's value in hPa whatever the unit; -1 in STD or dark; kept through ANN LT TEST while the window shows "8888"). Writable for external EFIS panels: a new value acts as the BARO knob turned to it (745..1050, in the window's unit and resolution; nothing in STD or without FCU power) |
-| `glare.efisCapt.baroInHg` | float | analog | write | `29.91` | Captain EFIS baro reference set (an absolute value: in Hg, the window's value in in Hg whatever the unit; -1 in STD or dark; kept through ANN LT TEST). Writable as baroHpa (21.99..31.00) |
+| `glare.efisCapt.baroHpa` | float | analog | write | `-1` | Captain EFIS baro reference set (an absolute value, not a counter: hPa, the window's value in hPa whatever the unit; -1 in STD or dark; kept through ANN LT TEST while the window shows "8888"). Writable for external EFIS panels: a new value acts as the BARO knob turned to it (745..1050, in the window's unit and resolution; nothing in STD or without FCU power) |
+| `glare.efisCapt.baroInHg` | float | analog | write | `-1` | Captain EFIS baro reference set (an absolute value: in Hg, the window's value in in Hg whatever the unit; -1 in STD or dark; kept through ANN LT TEST). Writable as baroHpa (21.99..31.00) |
 | `glare.efisCapt.baroKnob` | int | encoder | write | `0` | Captain EFIS BARO knob rotation counter (+1 per clockwise click: 1 hPa or 0.01 in Hg) |
 | `glare.efisCapt.baroPull` | bool | pushbutton | momentary | `0` | Captain EFIS BARO knob pulled (STD) (momentary: 1 while held) |
 | `glare.efisCapt.baroPush` | bool | pushbutton | momentary | `0` | Captain EFIS BARO knob pushed (QNH) (momentary: 1 while held) |
 | `glare.efisCapt.baroQfe` | bool | light | read | `0` | Captain EFIS QFE legend of the baro window (lit in QFE: QFE option, efis.qfe.installed) |
-| `glare.efisCapt.baroQnh` | bool | light | read | `1` | Captain EFIS QNH legend of the baro window (lit in QNH) |
+| `glare.efisCapt.baroQnh` | bool | light | read | `0` | Captain EFIS QNH legend of the baro window (lit in QNH) |
 | `glare.efisCapt.baroUnit` | int | rotary | write | `1` | Captain EFIS BARO outer ring (0 = in Hg, 1 = hPa) |
 | `glare.efisCapt.baroWindow` | string | light | read | `"1013"` | Captain EFIS baro reference window: "1013" (hPa, 4 digits: "0745".."1050"), "29.92" (in Hg, "21.99".."31.00"), "Std", "8888" ANN LT TEST, "" dark |
 | `glare.efisCapt.cstr.on` | bool | light | read | `0` | Captain EFIS CSTR ON light |
@@ -3478,7 +3530,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `glare.efisCapt.ndRangeLight160` | bool | light | read | `0` | Captain EFIS range indicator light 160 of the OANS EFIS control panel (lit: that range selected; only with the OANS fitted) |
 | `glare.efisCapt.ndRangeLight20` | bool | light | read | `0` | Captain EFIS range indicator light 20 of the OANS EFIS control panel (lit: that range selected; only with the OANS fitted) |
 | `glare.efisCapt.ndRangeLight320` | bool | light | read | `0` | Captain EFIS range indicator light 320 of the OANS EFIS control panel (lit: that range selected; only with the OANS fitted) |
-| `glare.efisCapt.ndRangeLight40` | bool | light | read | `1` | Captain EFIS range indicator light 40 of the OANS EFIS control panel (lit: that range selected; only with the OANS fitted) |
+| `glare.efisCapt.ndRangeLight40` | bool | light | read | `0` | Captain EFIS range indicator light 40 of the OANS EFIS control panel (lit: that range selected; only with the OANS fitted) |
 | `glare.efisCapt.ndRangeLight80` | bool | light | read | `0` | Captain EFIS range indicator light 80 of the OANS EFIS control panel (lit: that range selected; only with the OANS fitted) |
 | `glare.efisCapt.ndRangeLightZoom` | bool | light | read | `0` | Captain EFIS range indicator light ZOOM of the OANS EFIS control panel (lit: that range selected; only with the OANS fitted) |
 | `glare.efisCapt.ndb.on` | bool | light | read | `0` | Captain EFIS NDB ON light |
@@ -3489,13 +3541,13 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `glare.efisCapt.wpt.pressed` | bool | pushbutton | momentary | `0` | Captain EFIS WPT pushbutton (momentary: 1 while held) |
 | `glare.efisFo.arpt.on` | bool | light | read | `0` | First officer EFIS ARPT ON light |
 | `glare.efisFo.arpt.pressed` | bool | pushbutton | momentary | `0` | First officer EFIS ARPT pushbutton (momentary: 1 while held) |
-| `glare.efisFo.baroHpa` | float | analog | write | `1013` | First officer EFIS baro reference set (an absolute value, not a counter: hPa, the window's value in hPa whatever the unit; -1 in STD or dark; kept through ANN LT TEST while the window shows "8888"). Writable for external EFIS panels: a new value acts as the BARO knob turned to it (745..1050, in the window's unit and resolution; nothing in STD or without FCU power) |
-| `glare.efisFo.baroInHg` | float | analog | write | `29.91` | First officer EFIS baro reference set (an absolute value: in Hg, the window's value in in Hg whatever the unit; -1 in STD or dark; kept through ANN LT TEST). Writable as baroHpa (21.99..31.00) |
+| `glare.efisFo.baroHpa` | float | analog | write | `-1` | First officer EFIS baro reference set (an absolute value, not a counter: hPa, the window's value in hPa whatever the unit; -1 in STD or dark; kept through ANN LT TEST while the window shows "8888"). Writable for external EFIS panels: a new value acts as the BARO knob turned to it (745..1050, in the window's unit and resolution; nothing in STD or without FCU power) |
+| `glare.efisFo.baroInHg` | float | analog | write | `-1` | First officer EFIS baro reference set (an absolute value: in Hg, the window's value in in Hg whatever the unit; -1 in STD or dark; kept through ANN LT TEST). Writable as baroHpa (21.99..31.00) |
 | `glare.efisFo.baroKnob` | int | encoder | write | `0` | First officer EFIS BARO knob rotation counter (+1 per clockwise click: 1 hPa or 0.01 in Hg) |
 | `glare.efisFo.baroPull` | bool | pushbutton | momentary | `0` | First officer EFIS BARO knob pulled (STD) (momentary: 1 while held) |
 | `glare.efisFo.baroPush` | bool | pushbutton | momentary | `0` | First officer EFIS BARO knob pushed (QNH) (momentary: 1 while held) |
 | `glare.efisFo.baroQfe` | bool | light | read | `0` | First officer EFIS QFE legend of the baro window (lit in QFE: QFE option, efis.qfe.installed) |
-| `glare.efisFo.baroQnh` | bool | light | read | `1` | First officer EFIS QNH legend of the baro window (lit in QNH) |
+| `glare.efisFo.baroQnh` | bool | light | read | `0` | First officer EFIS QNH legend of the baro window (lit in QNH) |
 | `glare.efisFo.baroUnit` | int | rotary | write | `1` | First officer EFIS BARO outer ring (0 = in Hg, 1 = hPa) |
 | `glare.efisFo.baroWindow` | string | light | read | `"1013"` | First officer EFIS baro reference window: "1013" (hPa, 4 digits: "0745".."1050"), "29.92" (in Hg, "21.99".."31.00"), "Std", "8888" ANN LT TEST, "" dark |
 | `glare.efisFo.cstr.on` | bool | light | read | `0` | First officer EFIS CSTR ON light |
@@ -3514,7 +3566,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `glare.efisFo.ndRangeLight160` | bool | light | read | `0` | First officer EFIS range indicator light 160 of the OANS EFIS control panel (lit: that range selected; only with the OANS fitted) |
 | `glare.efisFo.ndRangeLight20` | bool | light | read | `0` | First officer EFIS range indicator light 20 of the OANS EFIS control panel (lit: that range selected; only with the OANS fitted) |
 | `glare.efisFo.ndRangeLight320` | bool | light | read | `0` | First officer EFIS range indicator light 320 of the OANS EFIS control panel (lit: that range selected; only with the OANS fitted) |
-| `glare.efisFo.ndRangeLight40` | bool | light | read | `1` | First officer EFIS range indicator light 40 of the OANS EFIS control panel (lit: that range selected; only with the OANS fitted) |
+| `glare.efisFo.ndRangeLight40` | bool | light | read | `0` | First officer EFIS range indicator light 40 of the OANS EFIS control panel (lit: that range selected; only with the OANS fitted) |
 | `glare.efisFo.ndRangeLight80` | bool | light | read | `0` | First officer EFIS range indicator light 80 of the OANS EFIS control panel (lit: that range selected; only with the OANS fitted) |
 | `glare.efisFo.ndRangeLightZoom` | bool | light | read | `0` | First officer EFIS range indicator light ZOOM of the OANS EFIS control panel (lit: that range selected; only with the OANS fitted) |
 | `glare.efisFo.ndb.on` | bool | light | read | `0` | First officer EFIS NDB ON light |
@@ -3583,7 +3635,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `ground.extPwrPanel.apuFire` | bool | light | read | `0` | APU FIRE light (red, 108VU; DSC-26-20-20 P5): an APU fire warning (or its TEST) on the ground, out once extinguished |
 | `ground.extPwrPanel.apuShutOff` | bool | service | momentary | `0` | APU SHUT OFF pb (108VU, guarded; ground crew): APU emergency shutdown, APU LP fuel valve closed while held, the external horn of an APU fire silenced (1 = pressed) |
 | `ground.extPwrPanel.extPwrAvail` | bool | light | read | `1` | EXT PWR AVAIL light (amber, 108VU; DSC-24-20 P8): GPU plugged in and within the GPCU limits, EXT PWR ON or not |
-| `ground.extPwrPanel.extPwrNotInUse` | bool | light | read | `0` | EXT PWR NOT IN USE light (white, 108VU; DSC-24-20 P8): GPU plugged in but not supplying the aircraft (EXT PWR contactor open, MAINT BUS switch not ON) |
+| `ground.extPwrPanel.extPwrNotInUse` | bool | light | read | `1` | EXT PWR NOT IN USE light (white, 108VU; DSC-24-20 P8): GPU plugged in but not supplying the aircraft (EXT PWR contactor open, MAINT BUS switch not ON) |
 | `ground.extPwrPanel.horn` | bool | light | read | `0` | External horn (nose gear bay): an ADIRU on battery on the ground (after 15 s), the avionics ventilation low pressure on the ground with the engines stopped (after 30 s), the cockpit MECH call, an APU fire on the ground |
 | `ground.extPwrPanel.lightTest` | bool | service | momentary | `0` | LIGHT TEST pb (108VU; ground crew; ASM 33-14-01): lights NOT IN USE, COCKPIT CALL, APU FIRE and ADIRU & AVNCS VENT, GPU plugged in (1 = pressed) |
 
@@ -3620,7 +3672,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 | Dataref | Type | Kind | Access | Sample value | Description |
 | --- | --- | --- | --- | --- | --- |
 | `ground.waste.drain` | bool | service | write | `0` | Waste tank draining and rinsing (on ground only, back to 0 when empty) |
-| `ground.water.panelQuantityPct` | float | output | read | `100` | Water quantity on the aft service panel indicator (%, -1 = no indication) |
+| `ground.water.panelQuantityPct` | float | output | read | `-1` | Water quantity on the aft service panel indicator (%, -1 = no indication) |
 | `ground.water.service` | int | service | write | `0` | Potable water service (0 idle, 1 fill, 2 drain; on ground only, back to 0 when full / empty) |
 
 ## Ground services
@@ -3845,10 +3897,10 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `lights.cockpit.flood.pedestal` | float | output | read | `0` | Pedestal flood light (0 .. 1) |
 | `lights.cockpit.floorCapt` | float | output | read | `0` | Captain floor light (0 .. 1) |
 | `lights.cockpit.floorFo` | float | output | read | `0` | First officer floor light (0 .. 1) |
-| `lights.cockpit.integral.glareshield` | float | output | read | `1` | Glareshield integral lighting (lamp voltage / maximum: 0 off, 0.27 .. 1) |
-| `lights.cockpit.integral.mainPanel` | float | output | read | `1` | Main instrument panel integral lighting, captain, center and first officer (lamp voltage / maximum: 0 off, 0.27 .. 1) |
-| `lights.cockpit.integral.overhead` | float | output | read | `1` | Overhead panel integral lighting (lamp voltage / maximum: 0 off, 0.27 .. 1) |
-| `lights.cockpit.integral.pedestal` | float | output | read | `1` | Pedestal integral lighting (lamp voltage / maximum: 0 off, 0.27 .. 1) |
+| `lights.cockpit.integral.glareshield` | float | output | read | `0` | Glareshield integral lighting (lamp voltage / maximum: 0 off, 0.27 .. 1) |
+| `lights.cockpit.integral.mainPanel` | float | output | read | `0` | Main instrument panel integral lighting, captain, center and first officer (lamp voltage / maximum: 0 off, 0.27 .. 1) |
+| `lights.cockpit.integral.overhead` | float | output | read | `0` | Overhead panel integral lighting (lamp voltage / maximum: 0 off, 0.27 .. 1) |
+| `lights.cockpit.integral.pedestal` | float | output | read | `0` | Pedestal integral lighting (lamp voltage / maximum: 0 off, 0.27 .. 1) |
 | `lights.cockpit.readingCapt` | float | output | read | `0` | Captain reading light (0 .. 1) |
 | `lights.cockpit.readingFo` | float | output | read | `0` | First officer reading light (0 .. 1) |
 
@@ -3941,7 +3993,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 
 | Dataref | Type | Kind | Access | Sample value | Description |
 | --- | --- | --- | --- | --- | --- |
-| `mip.dcdu1.brightness` | float | output | read | `0.8` | DCDU 1 screen brightness (0 = dark) |
+| `mip.dcdu1.brightness` | float | output | read | `0` | DCDU 1 screen brightness (0 = dark) |
 | `mip.dcdu1.key.brt` | bool | pushbutton | momentary | `0` | DCDU 1 key BRT (momentary: 1 while held) |
 | `mip.dcdu1.key.dim` | bool | pushbutton | momentary | `0` | DCDU 1 key DIM (momentary: 1 while held) |
 | `mip.dcdu1.key.lsk1l` | bool | pushbutton | momentary | `0` | DCDU 1 key LSK1L (momentary: 1 while held) |
@@ -3962,9 +4014,9 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `mip.dcdu1.line03.color` | string | output | read | `"WWWWWWWWWWWWWWWWWWWWWWWWWWWW"` | DCDU 1 screen line 3: one color letter per character (W C G A M Y R), upper case large, lower case small |
 | `mip.dcdu1.line03.reverse` | string | output | read | `"                            "` | DCDU 1 screen line 3: 'R' under the characters shown in reverse video (filled box of their color, black text) |
 | `mip.dcdu1.line03.text` | string | output | read | `"                            "` | DCDU 1 screen line 3: its 28 monospace characters (blank while dark; lines 2-6, the message, use the first 24), for hardware that shows text |
-| `mip.dcdu1.line04.color` | string | output | read | `"WWWAAAAAAAAAAAAAAAAAAWWWWWWW"` | DCDU 1 screen line 4: one color letter per character (W C G A M Y R), upper case large, lower case small |
+| `mip.dcdu1.line04.color` | string | output | read | `"WWWWWWWWWWWWWWWWWWWWWWWWWWWW"` | DCDU 1 screen line 4: one color letter per character (W C G A M Y R), upper case large, lower case small |
 | `mip.dcdu1.line04.reverse` | string | output | read | `"                            "` | DCDU 1 screen line 4: 'R' under the characters shown in reverse video (filled box of their color, black text) |
-| `mip.dcdu1.line04.text` | string | output | read | `"   DATALINK NOT AVAIL       "` | DCDU 1 screen line 4: its 28 monospace characters (blank while dark; lines 2-6, the message, use the first 24), for hardware that shows text |
+| `mip.dcdu1.line04.text` | string | output | read | `"                            "` | DCDU 1 screen line 4: its 28 monospace characters (blank while dark; lines 2-6, the message, use the first 24), for hardware that shows text |
 | `mip.dcdu1.line05.color` | string | output | read | `"WWWWWWWWWWWWWWWWWWWWWWWWWWWW"` | DCDU 1 screen line 5: one color letter per character (W C G A M Y R), upper case large, lower case small |
 | `mip.dcdu1.line05.reverse` | string | output | read | `"                            "` | DCDU 1 screen line 5: 'R' under the characters shown in reverse video (filled box of their color, black text) |
 | `mip.dcdu1.line05.text` | string | output | read | `"                            "` | DCDU 1 screen line 5: its 28 monospace characters (blank while dark; lines 2-6, the message, use the first 24), for hardware that shows text |
@@ -3985,7 +4037,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 
 | Dataref | Type | Kind | Access | Sample value | Description |
 | --- | --- | --- | --- | --- | --- |
-| `mip.dcdu2.brightness` | float | output | read | `0.8` | DCDU 2 screen brightness (0 = dark) |
+| `mip.dcdu2.brightness` | float | output | read | `0` | DCDU 2 screen brightness (0 = dark) |
 | `mip.dcdu2.key.brt` | bool | pushbutton | momentary | `0` | DCDU 2 key BRT (momentary: 1 while held) |
 | `mip.dcdu2.key.dim` | bool | pushbutton | momentary | `0` | DCDU 2 key DIM (momentary: 1 while held) |
 | `mip.dcdu2.key.lsk1l` | bool | pushbutton | momentary | `0` | DCDU 2 key LSK1L (momentary: 1 while held) |
@@ -4006,9 +4058,9 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `mip.dcdu2.line03.color` | string | output | read | `"WWWWWWWWWWWWWWWWWWWWWWWWWWWW"` | DCDU 2 screen line 3: one color letter per character (W C G A M Y R), upper case large, lower case small |
 | `mip.dcdu2.line03.reverse` | string | output | read | `"                            "` | DCDU 2 screen line 3: 'R' under the characters shown in reverse video (filled box of their color, black text) |
 | `mip.dcdu2.line03.text` | string | output | read | `"                            "` | DCDU 2 screen line 3: its 28 monospace characters (blank while dark; lines 2-6, the message, use the first 24), for hardware that shows text |
-| `mip.dcdu2.line04.color` | string | output | read | `"WWWAAAAAAAAAAAAAAAAAAWWWWWWW"` | DCDU 2 screen line 4: one color letter per character (W C G A M Y R), upper case large, lower case small |
+| `mip.dcdu2.line04.color` | string | output | read | `"WWWWWWWWWWWWWWWWWWWWWWWWWWWW"` | DCDU 2 screen line 4: one color letter per character (W C G A M Y R), upper case large, lower case small |
 | `mip.dcdu2.line04.reverse` | string | output | read | `"                            "` | DCDU 2 screen line 4: 'R' under the characters shown in reverse video (filled box of their color, black text) |
-| `mip.dcdu2.line04.text` | string | output | read | `"   DATALINK NOT AVAIL       "` | DCDU 2 screen line 4: its 28 monospace characters (blank while dark; lines 2-6, the message, use the first 24), for hardware that shows text |
+| `mip.dcdu2.line04.text` | string | output | read | `"                            "` | DCDU 2 screen line 4: its 28 monospace characters (blank while dark; lines 2-6, the message, use the first 24), for hardware that shows text |
 | `mip.dcdu2.line05.color` | string | output | read | `"WWWWWWWWWWWWWWWWWWWWWWWWWWWW"` | DCDU 2 screen line 5: one color letter per character (W C G A M Y R), upper case large, lower case small |
 | `mip.dcdu2.line05.reverse` | string | output | read | `"                            "` | DCDU 2 screen line 5: 'R' under the characters shown in reverse video (filled box of their color, black text) |
 | `mip.dcdu2.line05.text` | string | output | read | `"                            "` | DCDU 2 screen line 5: its 28 monospace characters (blank while dark; lines 2-6, the message, use the first 24), for hardware that shows text |
@@ -4074,8 +4126,8 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `mip.clock.etSelector` | int | rotary | write | `1` | ET selector (0 = RUN, 1 = STP, 2 = RST spring-loaded: write 1 again on release) |
 | `mip.clock.rst.pressed` | bool | pushbutton | momentary | `0` | RST pushbutton (momentary: 1 while held) |
 | `mip.clock.setKnob` | int | encoder | write | `0` | DATE/SET knob rotation counter (+1 per clockwise detent) |
-| `mip.clock.utc` | string | light | read | `"00:13"` | UTC counter hours and minutes: "14:32", date "1105" (month, day), "--:--" without GPS, "" dark; a blank field flashes in SET |
-| `mip.clock.utcSeconds` | string | light | read | `"05"` | UTC counter seconds "07", or the year "26" in date mode |
+| `mip.clock.utc` | string | light | read | `"--:--"` | UTC counter hours and minutes: "14:32", date "1105" (month, day), "--:--" without GPS, "" dark; a blank field flashes in SET |
+| `mip.clock.utcSeconds` | string | light | read | `"--"` | UTC counter seconds "07", or the year "26" in date mode |
 | `mip.clock.utcSelector` | int | rotary | write | `0` | UTC selector (0 = GPS, 1 = INT, 2 = SET) |
 
 ## MIP / DDRMI
@@ -4114,9 +4166,9 @@ for texts, else what a running Systems reported when the list was made (cold and
 
 | Dataref | Type | Kind | Access | Sample value | Description |
 | --- | --- | --- | --- | --- | --- |
-| `mip.brakes.accuPress` | float | light | read | `2170` | Triple indicator ACCU PRESS needle (psi) |
-| `mip.brakes.leftPress` | float | light | read | `2100` | Triple indicator BRAKES left needle (psi) |
-| `mip.brakes.rightPress` | float | light | read | `2100` | Triple indicator BRAKES right needle (psi) |
+| `mip.brakes.accuPress` | float | light | read | `0` | Triple indicator ACCU PRESS needle (psi) |
+| `mip.brakes.leftPress` | float | light | read | `0` | Triple indicator BRAKES left needle (psi) |
+| `mip.brakes.rightPress` | float | light | read | `0` | Triple indicator BRAKES right needle (psi) |
 | `mip.gear.lever` | bool | switch | write | `1` | L/G lever (0 = UP, 1 = DOWN; locked DOWN on ground) |
 | `mip.gear.leverSolenoid` | bool | output | read | `1` | L/G lever lock solenoid engaged: lever locked DOWN (either main gear compressed, DSC-32-10-40 B) |
 | `mip.gear.redArrow` | bool | light | read | `0` | L/G lever red arrow (gear not down in landing configuration) |
@@ -4140,11 +4192,11 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `mip.brkFan.pressed` | bool | pushbutton | write | `0` | BRK FAN pushbutton (1 = in) |
 | `mip.fo.terrOnNd.on` | bool | light | read | `0` | First officer TERR ON ND ON light |
 | `mip.fo.terrOnNd.pressed` | bool | pushbutton | momentary | `0` | First officer TERR ON ND pushbutton (momentary: 1 while held) |
-| `mip.ldgGear.left.down` | bool | light | read | `1` | LDG GEAR left green triangle (down and locked) |
+| `mip.ldgGear.left.down` | bool | light | read | `0` | LDG GEAR left green triangle (down and locked) |
 | `mip.ldgGear.left.unlk` | bool | light | read | `0` | LDG GEAR left UNLK light (red) |
-| `mip.ldgGear.nose.down` | bool | light | read | `1` | LDG GEAR nose green triangle (down and locked) |
+| `mip.ldgGear.nose.down` | bool | light | read | `0` | LDG GEAR nose green triangle (down and locked) |
 | `mip.ldgGear.nose.unlk` | bool | light | read | `0` | LDG GEAR nose UNLK light (red) |
-| `mip.ldgGear.right.down` | bool | light | read | `1` | LDG GEAR right green triangle (down and locked) |
+| `mip.ldgGear.right.down` | bool | light | read | `0` | LDG GEAR right green triangle (down and locked) |
 | `mip.ldgGear.right.unlk` | bool | light | read | `0` | LDG GEAR right UNLK light (red) |
 | `mip.rowRop.runwayCondition` | int | rotary | write | `1` | ROW/ROP runway condition selector (ROPS Step 2+, centre panel 402VU): 0 WXR (the condition from the weather, ESTIMATED), 1 WET, 2 DRY |
 
@@ -4174,7 +4226,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `oans.capt.shown` | bool | output | read | `0` | Captain ND shows the OANS airport map (ZOOM, ROSE NAV / ARC / PLAN, inboard DU, OANS installed and working) |
 | `oans.fo.range` | float | output | read | `0` | First officer OANS range in NM (the EFIS range selector's ZOOM detent: 5, 2, 1, 0.5, 0.2; 0 not in ZOOM) |
 | `oans.fo.shown` | bool | output | read | `0` | First officer ND shows the OANS airport map (ZOOM, ROSE NAV / ARC / PLAN, inboard DU, OANS installed and working) |
-| `oans.state` | int | output | read | `0` | OANS airport map (ARC / ROSE NAV airport): 0 = no airport, 1 = loading (PLEASE WAIT), 2 = shown, 3 = not in the airport database (ICAO NOT IN DATABASE), 4 = OANS failed or unpowered (NOT AVAIL, ECAM NAV ARPT NAV FAULT), 5 = OANS starting after power-up (NOT AVAIL) |
+| `oans.state` | int | output | read | `4` | OANS airport map (ARC / ROSE NAV airport): 0 = no airport, 1 = loading (PLEASE WAIT), 2 = shown, 3 = not in the airport database (ICAO NOT IN DATABASE), 4 = OANS failed or unpowered (NOT AVAIL, ECAM NAV ARPT NAV FAULT), 5 = OANS starting after power-up (NOT AVAIL) |
 
 ## OANS CCD
 
@@ -4285,10 +4337,10 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `overhead.airCond.hotAir.fault` | bool | light | read | `0` | HOT AIR FAULT light |
 | `overhead.airCond.hotAir.off` | bool | light | read | `0` | HOT AIR OFF light |
 | `overhead.airCond.hotAir.pressed` | bool | pushbutton | write | `1` | HOT AIR pushbutton (1 = in) |
-| `overhead.airCond.pack1.fault` | bool | light | read | `1` | PACK 1 FAULT light |
+| `overhead.airCond.pack1.fault` | bool | light | read | `0` | PACK 1 FAULT light |
 | `overhead.airCond.pack1.off` | bool | light | read | `0` | PACK 1 OFF light |
 | `overhead.airCond.pack1.pressed` | bool | pushbutton | write | `1` | PACK 1 pushbutton (1 = in) |
-| `overhead.airCond.pack2.fault` | bool | light | read | `1` | PACK 2 FAULT light |
+| `overhead.airCond.pack2.fault` | bool | light | read | `0` | PACK 2 FAULT light |
 | `overhead.airCond.pack2.off` | bool | light | read | `0` | PACK 2 OFF light |
 | `overhead.airCond.pack2.pressed` | bool | pushbutton | write | `1` | PACK 2 pushbutton (1 = in) |
 | `overhead.airCond.packFlow` | int | rotary | write | `1` | PACK FLOW selector (0 = LO, 1 = NORM, 2 = HI) |
@@ -4403,27 +4455,27 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `overhead.elec.apuGen.off` | bool | light | read | `0` | APU GEN OFF light |
 | `overhead.elec.apuGen.pressed` | bool | pushbutton | write | `1` | APU GEN pushbutton (1 = in) |
 | `overhead.elec.bat1.fault` | bool | light | read | `0` | BAT 1 FAULT light |
-| `overhead.elec.bat1.off` | bool | light | read | `1` | BAT 1 OFF light |
+| `overhead.elec.bat1.off` | bool | light | read | `0` | BAT 1 OFF light |
 | `overhead.elec.bat1.pressed` | bool | pushbutton | write | `0` | BAT 1 pushbutton (1 = in) |
-| `overhead.elec.bat1Voltmeter` | float | light | read | `26.2` | BAT 1 voltmeter (V, 0.1 resolution) |
+| `overhead.elec.bat1Voltmeter` | float | light | read | `26.3` | BAT 1 voltmeter (V, 0.1 resolution) |
 | `overhead.elec.bat2.fault` | bool | light | read | `0` | BAT 2 FAULT light |
-| `overhead.elec.bat2.off` | bool | light | read | `1` | BAT 2 OFF light |
+| `overhead.elec.bat2.off` | bool | light | read | `0` | BAT 2 OFF light |
 | `overhead.elec.bat2.pressed` | bool | pushbutton | write | `0` | BAT 2 pushbutton (1 = in) |
-| `overhead.elec.bat2Voltmeter` | float | light | read | `26.2` | BAT 2 voltmeter (V, 0.1 resolution) |
+| `overhead.elec.bat2Voltmeter` | float | light | read | `26.3` | BAT 2 voltmeter (V, 0.1 resolution) |
 | `overhead.elec.busTie.off` | bool | light | read | `0` | BUS TIE OFF light |
 | `overhead.elec.busTie.pressed` | bool | pushbutton | write | `1` | BUS TIE pushbutton (1 = in) |
 | `overhead.elec.commercial.off` | bool | light | read | `0` | COMMERCIAL OFF light |
 | `overhead.elec.commercial.pressed` | bool | pushbutton | write | `1` | COMMERCIAL pushbutton (1 = in) |
-| `overhead.elec.extPwr.avail` | bool | light | read | `0` | EXT PWR AVAIL light |
-| `overhead.elec.extPwr.on` | bool | light | read | `1` | EXT PWR ON light |
+| `overhead.elec.extPwr.avail` | bool | light | read | `1` | EXT PWR AVAIL light |
+| `overhead.elec.extPwr.on` | bool | light | read | `0` | EXT PWR ON light |
 | `overhead.elec.extPwr.pressed` | bool | pushbutton | momentary | `0` | EXT PWR pushbutton (momentary: 1 while held) |
 | `overhead.elec.galyCab.fault` | bool | light | read | `0` | GALY & CAB FAULT light |
 | `overhead.elec.galyCab.off` | bool | light | read | `0` | GALY & CAB OFF light |
 | `overhead.elec.galyCab.pressed` | bool | pushbutton | write | `1` | GALY & CAB pushbutton (1 = in) |
-| `overhead.elec.gen1.fault` | bool | light | read | `1` | GEN 1 FAULT light |
+| `overhead.elec.gen1.fault` | bool | light | read | `0` | GEN 1 FAULT light |
 | `overhead.elec.gen1.off` | bool | light | read | `0` | GEN 1 OFF light |
 | `overhead.elec.gen1.pressed` | bool | pushbutton | write | `1` | GEN 1 pushbutton (1 = in) |
-| `overhead.elec.gen2.fault` | bool | light | read | `1` | GEN 2 FAULT light |
+| `overhead.elec.gen2.fault` | bool | light | read | `0` | GEN 2 FAULT light |
 | `overhead.elec.gen2.off` | bool | light | read | `0` | GEN 2 OFF light |
 | `overhead.elec.gen2.pressed` | bool | pushbutton | write | `1` | GEN 2 pushbutton (1 = in) |
 | `overhead.elec.idg1.fault` | bool | light | read | `0` | IDG 1 FAULT light |
@@ -4646,7 +4698,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 
 | Dataref | Type | Kind | Access | Sample value | Description |
 | --- | --- | --- | --- | --- | --- |
-| `overhead.oxygen.crewSupply.off` | bool | light | read | `1` | OXYGEN CREW SUPPLY OFF light |
+| `overhead.oxygen.crewSupply.off` | bool | light | read | `0` | OXYGEN CREW SUPPLY OFF light |
 | `overhead.oxygen.crewSupply.pressed` | bool | pushbutton | write | `0` | OXYGEN CREW SUPPLY pushbutton (1 = in) |
 | `overhead.oxygen.highAltLanding.on` | bool | light | read | `0` | HIGH ALT LANDING ON light |
 | `overhead.oxygen.highAltLanding.pressed` | bool | pushbutton | write | `0` | HIGH ALT LANDING pushbutton (1 = in) |
@@ -4680,6 +4732,8 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `pedestal.rmp3.am.pressed` | bool | pushbutton | momentary | `0` | RMP 3 AM key (momentary) |
 | `pedestal.rmp3.bfo.on` | bool | light | read | `0` | RMP 3 BFO green light |
 | `pedestal.rmp3.bfo.pressed` | bool | pushbutton | momentary | `0` | RMP 3 BFO key (momentary) |
+| `pedestal.rmp3.gls.on` | bool | light | read | `0` | RMP 3 GLS (GLS option) green light |
+| `pedestal.rmp3.gls.pressed` | bool | pushbutton | momentary | `0` | RMP 3 GLS (GLS option) key (momentary) |
 | `pedestal.rmp3.hf1.on` | bool | light | read | `0` | RMP 3 HF 1 green light |
 | `pedestal.rmp3.hf1.pressed` | bool | pushbutton | momentary | `0` | RMP 3 HF 1 key (momentary) |
 | `pedestal.rmp3.hf2.on` | bool | light | read | `0` | RMP 3 HF 2 green light |
@@ -4711,7 +4765,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 | Dataref | Type | Kind | Access | Sample value | Description |
 | --- | --- | --- | --- | --- | --- |
 | `overhead.signs.emerExitLt` | int | switch | write | `0` | EMER EXIT LT selector (0 = OFF, 1 = ARM, 2 = ON) |
-| `overhead.signs.emerExitLtOff` | bool | light | read | `1` | EMER EXIT LT OFF light (amber) |
+| `overhead.signs.emerExitLtOff` | bool | light | read | `0` | EMER EXIT LT OFF light (amber) |
 | `overhead.signs.noSmoking` | int | switch | write | `0` | NO SMOKING switch, or NO PORTABLE ELEC DEVICE with the option signs.noPed.installed (0 = OFF, 1 = AUTO, 2 = ON) |
 | `overhead.signs.seatBelts` | int | switch | write | `0` | SEAT BELTS switch (0 = OFF, 1 = AUTO, 2 = ON) with the option signs.seatBeltsAuto.installed; without it (OFF / ON, the photographed panel, the default) 1 and 2 are both ON |
 
@@ -4821,7 +4875,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `pedestal.acp1.rx.hf2.light` | bool | light | read | `0` | ACP 1 HF 2 reception knob integral white light (knob out) |
 | `pedestal.acp1.rx.hf2.on` | bool | switch | write | `0` | ACP 1 HF 2 reception knob (1 = out: channel selected, 0 = pushed in) |
 | `pedestal.acp1.rx.hf2.volume` | float | analog | write | `0.6` | ACP 1 HF 2 reception knob volume (0..1) |
-| `pedestal.acp1.rx.int.light` | bool | light | read | `1` | ACP 1 INT reception knob integral white light (knob out) |
+| `pedestal.acp1.rx.int.light` | bool | light | read | `0` | ACP 1 INT reception knob integral white light (knob out) |
 | `pedestal.acp1.rx.int.on` | bool | switch | write | `1` | ACP 1 INT reception knob (1 = out: channel selected, 0 = pushed in) |
 | `pedestal.acp1.rx.int.volume` | float | analog | write | `0.6` | ACP 1 INT reception knob volume (0..1) |
 | `pedestal.acp1.rx.ls.light` | bool | light | read | `0` | ACP 1 LS reception knob integral white light (knob out) |
@@ -4836,7 +4890,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `pedestal.acp1.rx.pa.light` | bool | light | read | `0` | ACP 1 PA reception knob integral white light (knob out) |
 | `pedestal.acp1.rx.pa.on` | bool | switch | write | `0` | ACP 1 PA reception knob (1 = out: channel selected, 0 = pushed in) |
 | `pedestal.acp1.rx.pa.volume` | float | analog | write | `0.6` | ACP 1 PA reception knob volume (0..1) |
-| `pedestal.acp1.rx.vhf1.light` | bool | light | read | `1` | ACP 1 VHF 1 reception knob integral white light (knob out) |
+| `pedestal.acp1.rx.vhf1.light` | bool | light | read | `0` | ACP 1 VHF 1 reception knob integral white light (knob out) |
 | `pedestal.acp1.rx.vhf1.on` | bool | switch | write | `1` | ACP 1 VHF 1 reception knob (1 = out: channel selected, 0 = pushed in) |
 | `pedestal.acp1.rx.vhf1.volume` | float | analog | write | `0.6` | ACP 1 VHF 1 reception knob volume (0..1) |
 | `pedestal.acp1.rx.vhf2.light` | bool | light | read | `0` | ACP 1 VHF 2 reception knob integral white light (knob out) |
@@ -4853,7 +4907,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `pedestal.acp1.rx.vor2.volume` | float | analog | write | `0.6` | ACP 1 VOR 2 reception knob volume (0..1) |
 | `pedestal.acp1.tx` | int | rotary | write | `1` | ACP 1 transmission key selected (0 none, 1..3 VHF 1..3, 4..5 HF 1..2 (HF 2: an aircraft option), 6 INT, 7 CAB) |
 | `pedestal.acp1.vhf1.call` | bool | light | read | `0` | ACP 1 VHF1 key CALL legend (amber, flashing: SELCAL) |
-| `pedestal.acp1.vhf1.on` | bool | light | read | `1` | ACP 1 VHF1 key three green lines |
+| `pedestal.acp1.vhf1.on` | bool | light | read | `0` | ACP 1 VHF1 key three green lines |
 | `pedestal.acp1.vhf1.pressed` | bool | pushbutton | momentary | `0` | ACP 1 VHF1 transmission key (momentary) |
 | `pedestal.acp1.vhf2.call` | bool | light | read | `0` | ACP 1 VHF2 key CALL legend (amber, flashing: SELCAL) |
 | `pedestal.acp1.vhf2.on` | bool | light | read | `0` | ACP 1 VHF2 key three green lines |
@@ -4894,7 +4948,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `pedestal.acp2.rx.hf2.light` | bool | light | read | `0` | ACP 2 HF 2 reception knob integral white light (knob out) |
 | `pedestal.acp2.rx.hf2.on` | bool | switch | write | `0` | ACP 2 HF 2 reception knob (1 = out: channel selected, 0 = pushed in) |
 | `pedestal.acp2.rx.hf2.volume` | float | analog | write | `0.6` | ACP 2 HF 2 reception knob volume (0..1) |
-| `pedestal.acp2.rx.int.light` | bool | light | read | `1` | ACP 2 INT reception knob integral white light (knob out) |
+| `pedestal.acp2.rx.int.light` | bool | light | read | `0` | ACP 2 INT reception knob integral white light (knob out) |
 | `pedestal.acp2.rx.int.on` | bool | switch | write | `1` | ACP 2 INT reception knob (1 = out: channel selected, 0 = pushed in) |
 | `pedestal.acp2.rx.int.volume` | float | analog | write | `0.6` | ACP 2 INT reception knob volume (0..1) |
 | `pedestal.acp2.rx.ls.light` | bool | light | read | `0` | ACP 2 LS reception knob integral white light (knob out) |
@@ -4912,7 +4966,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `pedestal.acp2.rx.vhf1.light` | bool | light | read | `0` | ACP 2 VHF 1 reception knob integral white light (knob out) |
 | `pedestal.acp2.rx.vhf1.on` | bool | switch | write | `0` | ACP 2 VHF 1 reception knob (1 = out: channel selected, 0 = pushed in) |
 | `pedestal.acp2.rx.vhf1.volume` | float | analog | write | `0.6` | ACP 2 VHF 1 reception knob volume (0..1) |
-| `pedestal.acp2.rx.vhf2.light` | bool | light | read | `1` | ACP 2 VHF 2 reception knob integral white light (knob out) |
+| `pedestal.acp2.rx.vhf2.light` | bool | light | read | `0` | ACP 2 VHF 2 reception knob integral white light (knob out) |
 | `pedestal.acp2.rx.vhf2.on` | bool | switch | write | `1` | ACP 2 VHF 2 reception knob (1 = out: channel selected, 0 = pushed in) |
 | `pedestal.acp2.rx.vhf2.volume` | float | analog | write | `0.6` | ACP 2 VHF 2 reception knob volume (0..1) |
 | `pedestal.acp2.rx.vhf3.light` | bool | light | read | `0` | ACP 2 VHF 3 reception knob integral white light (knob out) |
@@ -4929,7 +4983,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `pedestal.acp2.vhf1.on` | bool | light | read | `0` | ACP 2 VHF1 key three green lines |
 | `pedestal.acp2.vhf1.pressed` | bool | pushbutton | momentary | `0` | ACP 2 VHF1 transmission key (momentary) |
 | `pedestal.acp2.vhf2.call` | bool | light | read | `0` | ACP 2 VHF2 key CALL legend (amber, flashing: SELCAL) |
-| `pedestal.acp2.vhf2.on` | bool | light | read | `1` | ACP 2 VHF2 key three green lines |
+| `pedestal.acp2.vhf2.on` | bool | light | read | `0` | ACP 2 VHF2 key three green lines |
 | `pedestal.acp2.vhf2.pressed` | bool | pushbutton | momentary | `0` | ACP 2 VHF2 transmission key (momentary) |
 | `pedestal.acp2.vhf3.call` | bool | light | read | `0` | ACP 2 VHF3 key CALL legend (amber, flashing: SELCAL) |
 | `pedestal.acp2.vhf3.on` | bool | light | read | `0` | ACP 2 VHF3 key three green lines |
@@ -4967,7 +5021,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `pedestal.acp3.rx.hf2.light` | bool | light | read | `0` | ACP 3 HF 2 reception knob integral white light (knob out) |
 | `pedestal.acp3.rx.hf2.on` | bool | switch | write | `0` | ACP 3 HF 2 reception knob (1 = out: channel selected, 0 = pushed in) |
 | `pedestal.acp3.rx.hf2.volume` | float | analog | write | `0.6` | ACP 3 HF 2 reception knob volume (0..1) |
-| `pedestal.acp3.rx.int.light` | bool | light | read | `1` | ACP 3 INT reception knob integral white light (knob out) |
+| `pedestal.acp3.rx.int.light` | bool | light | read | `0` | ACP 3 INT reception knob integral white light (knob out) |
 | `pedestal.acp3.rx.int.on` | bool | switch | write | `1` | ACP 3 INT reception knob (1 = out: channel selected, 0 = pushed in) |
 | `pedestal.acp3.rx.int.volume` | float | analog | write | `0.6` | ACP 3 INT reception knob volume (0..1) |
 | `pedestal.acp3.rx.ls.light` | bool | light | read | `0` | ACP 3 LS reception knob integral white light (knob out) |
@@ -5016,7 +5070,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 | --- | --- | --- | --- | --- | --- |
 | `pedestal.atc.altRptg` | int | switch | write | `1` | ALT RPTG switch: 0 = OFF, 1 = ON |
 | `pedestal.atc.clr` | bool | pushbutton | momentary | `0` | CLR key |
-| `pedestal.atc.display` | string | light | read | `"2000"` | Code window as shown (4 characters, a partial entry padded with spaces; blank without power) |
+| `pedestal.atc.display` | string | light | read | `""` | Code window as shown (4 characters, a partial entry padded with spaces; blank without power) |
 | `pedestal.atc.fail` | bool | light | read | `0` | ATC FAIL light (selected transponder failed) |
 | `pedestal.atc.ident` | bool | pushbutton | momentary | `0` | IDENT pushbutton |
 | `pedestal.atc.key0` | bool | pushbutton | momentary | `0` | Code key 0 |
@@ -5052,12 +5106,12 @@ for texts, else what a running Systems reported when the list was made (cold and
 
 | Dataref | Type | Kind | Access | Sample value | Description |
 | --- | --- | --- | --- | --- | --- |
-| `ped.draims1.box1.label` | string | light | read | `"wSTBY"` | DRAIMS 1 common area SQWK label (first character the style: w white, c cyan, g green, a amber, C cyan box, A amber box, R cyan reverse video, G green reverse video; "" nothing) |
-| `ped.draims1.box1.value` | string | light | read | `"w2000"` | DRAIMS 1 common area SQWK value (first character the style: w white, c cyan, g green, a amber, C cyan box, A amber box, R cyan reverse video, G green reverse video; "" nothing) |
-| `ped.draims1.box2.label` | string | light | read | `"wTCAS"` | DRAIMS 1 common area TCAS display label (first character the style: w white, c cyan, g green, a amber, C cyan box, A amber box, R cyan reverse video, G green reverse video; "" nothing) |
-| `ped.draims1.box2.value` | string | light | read | `"dNORM"` | DRAIMS 1 common area TCAS display value (first character the style: w white, c cyan, g green, a amber, C cyan box, A amber box, R cyan reverse video, G green reverse video; "" nothing) |
+| `ped.draims1.box1.label` | string | light | read | `""` | DRAIMS 1 common area SQWK label (first character the style: w white, c cyan, g green, a amber, C cyan box, A amber box, R cyan reverse video, G green reverse video; "" nothing) |
+| `ped.draims1.box1.value` | string | light | read | `""` | DRAIMS 1 common area SQWK value (first character the style: w white, c cyan, g green, a amber, C cyan box, A amber box, R cyan reverse video, G green reverse video; "" nothing) |
+| `ped.draims1.box2.label` | string | light | read | `""` | DRAIMS 1 common area TCAS display label (first character the style: w white, c cyan, g green, a amber, C cyan box, A amber box, R cyan reverse video, G green reverse video; "" nothing) |
+| `ped.draims1.box2.value` | string | light | read | `""` | DRAIMS 1 common area TCAS display value (first character the style: w white, c cyan, g green, a amber, C cyan box, A amber box, R cyan reverse video, G green reverse video; "" nothing) |
 | `ped.draims1.box3.label` | string | light | read | `""` | DRAIMS 1 common area TCAS mode label (first character the style: w white, c cyan, g green, a amber, C cyan box, A amber box, R cyan reverse video, G green reverse video; "" nothing) |
-| `ped.draims1.box3.value` | string | light | read | `"dSTBY"` | DRAIMS 1 common area TCAS mode value (first character the style: w white, c cyan, g green, a amber, C cyan box, A amber box, R cyan reverse video, G green reverse video; "" nothing) |
+| `ped.draims1.box3.value` | string | light | read | `""` | DRAIMS 1 common area TCAS mode value (first character the style: w white, c cyan, g green, a amber, C cyan box, A amber box, R cyan reverse video, G green reverse video; "" nothing) |
 | `ped.draims1.box4.label` | string | light | read | `""` | DRAIMS 1 common area NAV status label (first character the style: w white, c cyan, g green, a amber, C cyan box, A amber box, R cyan reverse video, G green reverse video; "" nothing) |
 | `ped.draims1.box4.value` | string | light | read | `""` | DRAIMS 1 common area NAV status value (first character the style: w white, c cyan, g green, a amber, C cyan box, A amber box, R cyan reverse video, G green reverse video; "" nothing) |
 | `ped.draims1.brt` | float | analog | write | `0.8` | DRAIMS 1 BRT/OFF knob (0 = OFF: the unit off .. 1) |
@@ -5076,7 +5130,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `ped.draims1.key.arrow2` | bool | pushbutton | momentary | `0` | DRAIMS 1 right TCAS generic key (TCAS mode TA/RA / TA, STBY on the ground) (momentary) |
 | `ped.draims1.key.atc` | bool | pushbutton | momentary | `0` | DRAIMS 1 ATC page access key (momentary) |
 | `ped.draims1.key.cab` | bool | pushbutton | momentary | `0` | DRAIMS 1 CAB transmission key (momentary; press selects, again deselects): the DRAIMS audio part is ACP 1 for the AMU (selection pedestal.acp1.tx, lights pedestal.acp1.cab.on / .call) |
-| `ped.draims1.key.clr` | bool | pushbutton | momentary | `0` | DRAIMS 1 CLR key (momentary) |
+| `ped.draims1.key.clr` | bool | pushbutton | momentary | `0` | DRAIMS 1 CLR key (held: clears the whole entry) (momentary) |
 | `ped.draims1.key.dot` | bool | pushbutton | momentary | `0` | DRAIMS 1 decimal key (momentary) |
 | `ped.draims1.key.down` | bool | pushbutton | momentary | `0` | DRAIMS 1 down scroll key (momentary) |
 | `ped.draims1.key.hf` | bool | pushbutton | momentary | `0` | DRAIMS 1 HF page access key (momentary) |
@@ -5093,7 +5147,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `ped.draims1.key.r1` | bool | pushbutton | momentary | `0` | DRAIMS 1 line key R1 (momentary) |
 | `ped.draims1.key.r2` | bool | pushbutton | momentary | `0` | DRAIMS 1 line key R2 (momentary) |
 | `ped.draims1.key.r3` | bool | pushbutton | momentary | `0` | DRAIMS 1 line key R3 (momentary) |
-| `ped.draims1.key.r4` | bool | pushbutton | momentary | `0` | DRAIMS 1 line key R4 (RESET of a call) (momentary) |
+| `ped.draims1.key.r4` | bool | pushbutton | momentary | `0` | DRAIMS 1 line key R4 (RESET of a call, LOAD of a CPDLC frequency) (momentary) |
 | `ped.draims1.key.spare` | bool | pushbutton | momentary | `0` | DRAIMS 1 blank key (inert) (momentary) |
 | `ped.draims1.key.tel` | bool | pushbutton | momentary | `0` | DRAIMS 1 TEL page access key (no SATCOM fitted: unlit, TEL NOT INSTALLED) (momentary) |
 | `ped.draims1.key.tel1` | bool | pushbutton | momentary | `0` | DRAIMS 1 TEL1 transmission key (no SATCOM fitted: inert; momentary) |
@@ -5103,28 +5157,28 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `ped.draims1.key.vhf1` | bool | pushbutton | momentary | `0` | DRAIMS 1 VHF1 transmission key (momentary; press selects, again deselects): the DRAIMS audio part is ACP 1 for the AMU (selection pedestal.acp1.tx, lights pedestal.acp1.vhf1.on / .call) |
 | `ped.draims1.key.vhf2` | bool | pushbutton | momentary | `0` | DRAIMS 1 VHF2 transmission key (momentary; press selects, again deselects): the DRAIMS audio part is ACP 1 for the AMU (selection pedestal.acp1.tx, lights pedestal.acp1.vhf2.on / .call) |
 | `ped.draims1.key.vhf3` | bool | pushbutton | momentary | `0` | DRAIMS 1 VHF3 transmission key (momentary; press selects, again deselects): the DRAIMS audio part is ACP 1 for the AMU (selection pedestal.acp1.tx, lights pedestal.acp1.vhf3.on / .call) |
-| `ped.draims1.light.atc` | bool | light | read | `1` | DRAIMS 1 ATC page access key lit (its system installed, unit on) |
-| `ped.draims1.light.hf` | bool | light | read | `1` | DRAIMS 1 HF page access key lit (its system installed, unit on) |
-| `ped.draims1.light.hf2` | bool | light | read | `1` | DRAIMS 1 HF2 transmission key lit (HF 2 installed, unit on; the other transmission keys: lit while the unit is on) |
-| `ped.draims1.light.menu` | bool | light | read | `1` | DRAIMS 1 MENU page access key lit (its system installed, unit on) |
-| `ped.draims1.light.nav` | bool | light | read | `1` | DRAIMS 1 NAV page access key lit (its system installed, unit on) |
+| `ped.draims1.light.atc` | bool | light | read | `0` | DRAIMS 1 ATC page access key lit (its system installed, unit on) |
+| `ped.draims1.light.hf` | bool | light | read | `0` | DRAIMS 1 HF page access key lit (its system installed, unit on) |
+| `ped.draims1.light.hf2` | bool | light | read | `0` | DRAIMS 1 HF2 transmission key lit (HF 2 installed, unit on; the other transmission keys: lit while the unit is on) |
+| `ped.draims1.light.menu` | bool | light | read | `0` | DRAIMS 1 MENU page access key lit (its system installed, unit on) |
+| `ped.draims1.light.nav` | bool | light | read | `0` | DRAIMS 1 NAV page access key lit (its system installed, unit on) |
 | `ped.draims1.light.tel` | bool | light | read | `0` | DRAIMS 1 TEL page access key lit (its system installed, unit on) |
-| `ped.draims1.light.vhf` | bool | light | read | `1` | DRAIMS 1 VHF page access key lit (its system installed, unit on) |
+| `ped.draims1.light.vhf` | bool | light | read | `0` | DRAIMS 1 VHF page access key lit (its system installed, unit on) |
 | `ped.draims1.message` | string | light | read | `""` | DRAIMS 1 message area (RESET SELCAL, SQWK CODE NOT VALID...) (first character the style: w white, c cyan, g green, a amber, C cyan box, A amber box, R cyan reverse video, G green reverse video; "" nothing) |
 | `ped.draims1.navAudio` | int | rotary | write | `2` | DRAIMS 1 NAV page NAV receiver of the NAV reception knob (0 LS, 1 MKR, 2 VOR1, 3 VOR2, 4 ADF1, 5 ADF2; R4 on the NAV page) |
-| `ped.draims1.on` | bool | output | read | `1` | DRAIMS 1 operating (DRAIMS fitted, powered, not failed, BRT not at OFF) |
-| `ped.draims1.page` | int | output | read | `1` | DRAIMS 1 page shown (0 off, 1 VHF, 2 HF, 3 TEL, 4 ATC, 5 MENU, 6 NAV, 7 VOR, 8 LS, 9 ADF) |
-| `ped.draims1.row1.center` | string | light | read | `"GVHF1"` | DRAIMS 1 screen row 1 (line keys L1 / R1) center text (first character the style: w white, c cyan, g green, a amber, C cyan box, A amber box, R cyan reverse video, G green reverse video; "" nothing) |
-| `ped.draims1.row1.left` | string | light | read | `"w118.000"` | DRAIMS 1 screen row 1 (line keys L1 / R1) left text (first character the style: w white, c cyan, g green, a amber, C cyan box, A amber box, R cyan reverse video, G green reverse video; "" nothing) |
-| `ped.draims1.row1.right` | string | light | read | `"C121.500;wSTBY"` | DRAIMS 1 screen row 1 (line keys L1 / R1) right text (first character the style: w white, c cyan, g green, a amber, C cyan box, A amber box, R cyan reverse video, G green reverse video; "" nothing) |
-| `ped.draims1.row1.rx` | int | light | read | `1` | DRAIMS 1 screen row 1 loudspeaker symbol (0 none, 1 reception, 2 transmission only: crossed) |
-| `ped.draims1.row2.center` | string | light | read | `"wVHF2"` | DRAIMS 1 screen row 2 (line keys L2 / R2) center text (first character the style: w white, c cyan, g green, a amber, C cyan box, A amber box, R cyan reverse video, G green reverse video; "" nothing) |
-| `ped.draims1.row2.left` | string | light | read | `"w118.000"` | DRAIMS 1 screen row 2 (line keys L2 / R2) left text (first character the style: w white, c cyan, g green, a amber, C cyan box, A amber box, R cyan reverse video, G green reverse video; "" nothing) |
-| `ped.draims1.row2.right` | string | light | read | `"w121.500"` | DRAIMS 1 screen row 2 (line keys L2 / R2) right text (first character the style: w white, c cyan, g green, a amber, C cyan box, A amber box, R cyan reverse video, G green reverse video; "" nothing) |
+| `ped.draims1.on` | bool | output | read | `0` | DRAIMS 1 operating (DRAIMS fitted, powered, not failed, BRT not at OFF) |
+| `ped.draims1.page` | int | output | read | `0` | DRAIMS 1 page shown (0 off, 1 VHF, 2 HF, 3 TEL, 4 ATC, 5 MENU, 6 NAV, 7 VOR, 8 LS, 9 ADF, 10 a message over the whole page: row2.center) |
+| `ped.draims1.row1.center` | string | light | read | `""` | DRAIMS 1 screen row 1 (line keys L1 / R1) center text (first character the style: w white, c cyan, g green, a amber, C cyan box, A amber box, R cyan reverse video, G green reverse video; "" nothing) |
+| `ped.draims1.row1.left` | string | light | read | `""` | DRAIMS 1 screen row 1 (line keys L1 / R1) left text (first character the style: w white, c cyan, g green, a amber, C cyan box, A amber box, R cyan reverse video, G green reverse video; "" nothing) |
+| `ped.draims1.row1.right` | string | light | read | `""` | DRAIMS 1 screen row 1 (line keys L1 / R1) right text (first character the style: w white, c cyan, g green, a amber, C cyan box, A amber box, R cyan reverse video, G green reverse video; "" nothing) |
+| `ped.draims1.row1.rx` | int | light | read | `0` | DRAIMS 1 screen row 1 loudspeaker symbol (0 none, 1 reception, 2 transmission only: crossed) |
+| `ped.draims1.row2.center` | string | light | read | `""` | DRAIMS 1 screen row 2 (line keys L2 / R2) center text (first character the style: w white, c cyan, g green, a amber, C cyan box, A amber box, R cyan reverse video, G green reverse video; "" nothing) |
+| `ped.draims1.row2.left` | string | light | read | `""` | DRAIMS 1 screen row 2 (line keys L2 / R2) left text (first character the style: w white, c cyan, g green, a amber, C cyan box, A amber box, R cyan reverse video, G green reverse video; "" nothing) |
+| `ped.draims1.row2.right` | string | light | read | `""` | DRAIMS 1 screen row 2 (line keys L2 / R2) right text (first character the style: w white, c cyan, g green, a amber, C cyan box, A amber box, R cyan reverse video, G green reverse video; "" nothing) |
 | `ped.draims1.row2.rx` | int | light | read | `0` | DRAIMS 1 screen row 2 loudspeaker symbol (0 none, 1 reception, 2 transmission only: crossed) |
-| `ped.draims1.row3.center` | string | light | read | `"wVHF3"` | DRAIMS 1 screen row 3 (line keys L3 / R3) center text (first character the style: w white, c cyan, g green, a amber, C cyan box, A amber box, R cyan reverse video, G green reverse video; "" nothing) |
-| `ped.draims1.row3.left` | string | light | read | `"wDATA"` | DRAIMS 1 screen row 3 (line keys L3 / R3) left text (first character the style: w white, c cyan, g green, a amber, C cyan box, A amber box, R cyan reverse video, G green reverse video; "" nothing) |
-| `ped.draims1.row3.right` | string | light | read | `"w121.500"` | DRAIMS 1 screen row 3 (line keys L3 / R3) right text (first character the style: w white, c cyan, g green, a amber, C cyan box, A amber box, R cyan reverse video, G green reverse video; "" nothing) |
+| `ped.draims1.row3.center` | string | light | read | `""` | DRAIMS 1 screen row 3 (line keys L3 / R3) center text (first character the style: w white, c cyan, g green, a amber, C cyan box, A amber box, R cyan reverse video, G green reverse video; "" nothing) |
+| `ped.draims1.row3.left` | string | light | read | `""` | DRAIMS 1 screen row 3 (line keys L3 / R3) left text (first character the style: w white, c cyan, g green, a amber, C cyan box, A amber box, R cyan reverse video, G green reverse video; "" nothing) |
+| `ped.draims1.row3.right` | string | light | read | `""` | DRAIMS 1 screen row 3 (line keys L3 / R3) right text (first character the style: w white, c cyan, g green, a amber, C cyan box, A amber box, R cyan reverse video, G green reverse video; "" nothing) |
 | `ped.draims1.row3.rx` | int | light | read | `0` | DRAIMS 1 screen row 3 loudspeaker symbol (0 none, 1 reception, 2 transmission only: crossed) |
 | `ped.draims1.row4.center` | string | light | read | `""` | DRAIMS 1 screen row 4 (line keys L4 / R4) center text (first character the style: w white, c cyan, g green, a amber, C cyan box, A amber box, R cyan reverse video, G green reverse video; "" nothing) |
 | `ped.draims1.row4.left` | string | light | read | `""` | DRAIMS 1 screen row 4 (line keys L4 / R4) left text (first character the style: w white, c cyan, g green, a amber, C cyan box, A amber box, R cyan reverse video, G green reverse video; "" nothing) |
@@ -5153,12 +5207,12 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `ped.draims1.rx.vhf3.on` | bool | switch | write | `0` | DRAIMS 1 VHF3 reception knob (1 = out: channel heard, 0 = pushed in) |
 | `ped.draims1.rx.vhf3.volume` | float | analog | write | `0.6` | DRAIMS 1 VHF3 reception volume 0..1 |
 | `ped.draims1.voice` | bool | switch | write | `0` | DRAIMS 1 NAV page VOICE (1 = ON: the navaid ident inhibited; not with LS / MKR) |
-| `ped.draims2.box1.label` | string | light | read | `"wSTBY"` | DRAIMS 2 common area SQWK label (first character the style: w white, c cyan, g green, a amber, C cyan box, A amber box, R cyan reverse video, G green reverse video; "" nothing) |
-| `ped.draims2.box1.value` | string | light | read | `"w2000"` | DRAIMS 2 common area SQWK value (first character the style: w white, c cyan, g green, a amber, C cyan box, A amber box, R cyan reverse video, G green reverse video; "" nothing) |
-| `ped.draims2.box2.label` | string | light | read | `"wTCAS"` | DRAIMS 2 common area TCAS display label (first character the style: w white, c cyan, g green, a amber, C cyan box, A amber box, R cyan reverse video, G green reverse video; "" nothing) |
-| `ped.draims2.box2.value` | string | light | read | `"dNORM"` | DRAIMS 2 common area TCAS display value (first character the style: w white, c cyan, g green, a amber, C cyan box, A amber box, R cyan reverse video, G green reverse video; "" nothing) |
+| `ped.draims2.box1.label` | string | light | read | `""` | DRAIMS 2 common area SQWK label (first character the style: w white, c cyan, g green, a amber, C cyan box, A amber box, R cyan reverse video, G green reverse video; "" nothing) |
+| `ped.draims2.box1.value` | string | light | read | `""` | DRAIMS 2 common area SQWK value (first character the style: w white, c cyan, g green, a amber, C cyan box, A amber box, R cyan reverse video, G green reverse video; "" nothing) |
+| `ped.draims2.box2.label` | string | light | read | `""` | DRAIMS 2 common area TCAS display label (first character the style: w white, c cyan, g green, a amber, C cyan box, A amber box, R cyan reverse video, G green reverse video; "" nothing) |
+| `ped.draims2.box2.value` | string | light | read | `""` | DRAIMS 2 common area TCAS display value (first character the style: w white, c cyan, g green, a amber, C cyan box, A amber box, R cyan reverse video, G green reverse video; "" nothing) |
 | `ped.draims2.box3.label` | string | light | read | `""` | DRAIMS 2 common area TCAS mode label (first character the style: w white, c cyan, g green, a amber, C cyan box, A amber box, R cyan reverse video, G green reverse video; "" nothing) |
-| `ped.draims2.box3.value` | string | light | read | `"dSTBY"` | DRAIMS 2 common area TCAS mode value (first character the style: w white, c cyan, g green, a amber, C cyan box, A amber box, R cyan reverse video, G green reverse video; "" nothing) |
+| `ped.draims2.box3.value` | string | light | read | `""` | DRAIMS 2 common area TCAS mode value (first character the style: w white, c cyan, g green, a amber, C cyan box, A amber box, R cyan reverse video, G green reverse video; "" nothing) |
 | `ped.draims2.box4.label` | string | light | read | `""` | DRAIMS 2 common area NAV status label (first character the style: w white, c cyan, g green, a amber, C cyan box, A amber box, R cyan reverse video, G green reverse video; "" nothing) |
 | `ped.draims2.box4.value` | string | light | read | `""` | DRAIMS 2 common area NAV status value (first character the style: w white, c cyan, g green, a amber, C cyan box, A amber box, R cyan reverse video, G green reverse video; "" nothing) |
 | `ped.draims2.brt` | float | analog | write | `0.8` | DRAIMS 2 BRT/OFF knob (0 = OFF: the unit off .. 1) |
@@ -5177,7 +5231,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `ped.draims2.key.arrow2` | bool | pushbutton | momentary | `0` | DRAIMS 2 right TCAS generic key (TCAS mode TA/RA / TA, STBY on the ground) (momentary) |
 | `ped.draims2.key.atc` | bool | pushbutton | momentary | `0` | DRAIMS 2 ATC page access key (momentary) |
 | `ped.draims2.key.cab` | bool | pushbutton | momentary | `0` | DRAIMS 2 CAB transmission key (momentary; press selects, again deselects): the DRAIMS audio part is ACP 2 for the AMU (selection pedestal.acp2.tx, lights pedestal.acp2.cab.on / .call) |
-| `ped.draims2.key.clr` | bool | pushbutton | momentary | `0` | DRAIMS 2 CLR key (momentary) |
+| `ped.draims2.key.clr` | bool | pushbutton | momentary | `0` | DRAIMS 2 CLR key (held: clears the whole entry) (momentary) |
 | `ped.draims2.key.dot` | bool | pushbutton | momentary | `0` | DRAIMS 2 decimal key (momentary) |
 | `ped.draims2.key.down` | bool | pushbutton | momentary | `0` | DRAIMS 2 down scroll key (momentary) |
 | `ped.draims2.key.hf` | bool | pushbutton | momentary | `0` | DRAIMS 2 HF page access key (momentary) |
@@ -5194,7 +5248,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `ped.draims2.key.r1` | bool | pushbutton | momentary | `0` | DRAIMS 2 line key R1 (momentary) |
 | `ped.draims2.key.r2` | bool | pushbutton | momentary | `0` | DRAIMS 2 line key R2 (momentary) |
 | `ped.draims2.key.r3` | bool | pushbutton | momentary | `0` | DRAIMS 2 line key R3 (momentary) |
-| `ped.draims2.key.r4` | bool | pushbutton | momentary | `0` | DRAIMS 2 line key R4 (RESET of a call) (momentary) |
+| `ped.draims2.key.r4` | bool | pushbutton | momentary | `0` | DRAIMS 2 line key R4 (RESET of a call, LOAD of a CPDLC frequency) (momentary) |
 | `ped.draims2.key.spare` | bool | pushbutton | momentary | `0` | DRAIMS 2 blank key (inert) (momentary) |
 | `ped.draims2.key.tel` | bool | pushbutton | momentary | `0` | DRAIMS 2 TEL page access key (no SATCOM fitted: unlit, TEL NOT INSTALLED) (momentary) |
 | `ped.draims2.key.tel1` | bool | pushbutton | momentary | `0` | DRAIMS 2 TEL1 transmission key (no SATCOM fitted: inert; momentary) |
@@ -5204,28 +5258,28 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `ped.draims2.key.vhf1` | bool | pushbutton | momentary | `0` | DRAIMS 2 VHF1 transmission key (momentary; press selects, again deselects): the DRAIMS audio part is ACP 2 for the AMU (selection pedestal.acp2.tx, lights pedestal.acp2.vhf1.on / .call) |
 | `ped.draims2.key.vhf2` | bool | pushbutton | momentary | `0` | DRAIMS 2 VHF2 transmission key (momentary; press selects, again deselects): the DRAIMS audio part is ACP 2 for the AMU (selection pedestal.acp2.tx, lights pedestal.acp2.vhf2.on / .call) |
 | `ped.draims2.key.vhf3` | bool | pushbutton | momentary | `0` | DRAIMS 2 VHF3 transmission key (momentary; press selects, again deselects): the DRAIMS audio part is ACP 2 for the AMU (selection pedestal.acp2.tx, lights pedestal.acp2.vhf3.on / .call) |
-| `ped.draims2.light.atc` | bool | light | read | `1` | DRAIMS 2 ATC page access key lit (its system installed, unit on) |
-| `ped.draims2.light.hf` | bool | light | read | `1` | DRAIMS 2 HF page access key lit (its system installed, unit on) |
-| `ped.draims2.light.hf2` | bool | light | read | `1` | DRAIMS 2 HF2 transmission key lit (HF 2 installed, unit on; the other transmission keys: lit while the unit is on) |
-| `ped.draims2.light.menu` | bool | light | read | `1` | DRAIMS 2 MENU page access key lit (its system installed, unit on) |
-| `ped.draims2.light.nav` | bool | light | read | `1` | DRAIMS 2 NAV page access key lit (its system installed, unit on) |
+| `ped.draims2.light.atc` | bool | light | read | `0` | DRAIMS 2 ATC page access key lit (its system installed, unit on) |
+| `ped.draims2.light.hf` | bool | light | read | `0` | DRAIMS 2 HF page access key lit (its system installed, unit on) |
+| `ped.draims2.light.hf2` | bool | light | read | `0` | DRAIMS 2 HF2 transmission key lit (HF 2 installed, unit on; the other transmission keys: lit while the unit is on) |
+| `ped.draims2.light.menu` | bool | light | read | `0` | DRAIMS 2 MENU page access key lit (its system installed, unit on) |
+| `ped.draims2.light.nav` | bool | light | read | `0` | DRAIMS 2 NAV page access key lit (its system installed, unit on) |
 | `ped.draims2.light.tel` | bool | light | read | `0` | DRAIMS 2 TEL page access key lit (its system installed, unit on) |
-| `ped.draims2.light.vhf` | bool | light | read | `1` | DRAIMS 2 VHF page access key lit (its system installed, unit on) |
+| `ped.draims2.light.vhf` | bool | light | read | `0` | DRAIMS 2 VHF page access key lit (its system installed, unit on) |
 | `ped.draims2.message` | string | light | read | `""` | DRAIMS 2 message area (RESET SELCAL, SQWK CODE NOT VALID...) (first character the style: w white, c cyan, g green, a amber, C cyan box, A amber box, R cyan reverse video, G green reverse video; "" nothing) |
 | `ped.draims2.navAudio` | int | rotary | write | `3` | DRAIMS 2 NAV page NAV receiver of the NAV reception knob (0 LS, 1 MKR, 2 VOR1, 3 VOR2, 4 ADF1, 5 ADF2; R4 on the NAV page) |
-| `ped.draims2.on` | bool | output | read | `1` | DRAIMS 2 operating (DRAIMS fitted, powered, not failed, BRT not at OFF) |
-| `ped.draims2.page` | int | output | read | `1` | DRAIMS 2 page shown (0 off, 1 VHF, 2 HF, 3 TEL, 4 ATC, 5 MENU, 6 NAV, 7 VOR, 8 LS, 9 ADF) |
-| `ped.draims2.row1.center` | string | light | read | `"wVHF1"` | DRAIMS 2 screen row 1 (line keys L1 / R1) center text (first character the style: w white, c cyan, g green, a amber, C cyan box, A amber box, R cyan reverse video, G green reverse video; "" nothing) |
-| `ped.draims2.row1.left` | string | light | read | `"w118.000"` | DRAIMS 2 screen row 1 (line keys L1 / R1) left text (first character the style: w white, c cyan, g green, a amber, C cyan box, A amber box, R cyan reverse video, G green reverse video; "" nothing) |
-| `ped.draims2.row1.right` | string | light | read | `"C121.500;wSTBY"` | DRAIMS 2 screen row 1 (line keys L1 / R1) right text (first character the style: w white, c cyan, g green, a amber, C cyan box, A amber box, R cyan reverse video, G green reverse video; "" nothing) |
+| `ped.draims2.on` | bool | output | read | `0` | DRAIMS 2 operating (DRAIMS fitted, powered, not failed, BRT not at OFF) |
+| `ped.draims2.page` | int | output | read | `0` | DRAIMS 2 page shown (0 off, 1 VHF, 2 HF, 3 TEL, 4 ATC, 5 MENU, 6 NAV, 7 VOR, 8 LS, 9 ADF, 10 a message over the whole page: row2.center) |
+| `ped.draims2.row1.center` | string | light | read | `""` | DRAIMS 2 screen row 1 (line keys L1 / R1) center text (first character the style: w white, c cyan, g green, a amber, C cyan box, A amber box, R cyan reverse video, G green reverse video; "" nothing) |
+| `ped.draims2.row1.left` | string | light | read | `""` | DRAIMS 2 screen row 1 (line keys L1 / R1) left text (first character the style: w white, c cyan, g green, a amber, C cyan box, A amber box, R cyan reverse video, G green reverse video; "" nothing) |
+| `ped.draims2.row1.right` | string | light | read | `""` | DRAIMS 2 screen row 1 (line keys L1 / R1) right text (first character the style: w white, c cyan, g green, a amber, C cyan box, A amber box, R cyan reverse video, G green reverse video; "" nothing) |
 | `ped.draims2.row1.rx` | int | light | read | `0` | DRAIMS 2 screen row 1 loudspeaker symbol (0 none, 1 reception, 2 transmission only: crossed) |
-| `ped.draims2.row2.center` | string | light | read | `"GVHF2"` | DRAIMS 2 screen row 2 (line keys L2 / R2) center text (first character the style: w white, c cyan, g green, a amber, C cyan box, A amber box, R cyan reverse video, G green reverse video; "" nothing) |
-| `ped.draims2.row2.left` | string | light | read | `"w118.000"` | DRAIMS 2 screen row 2 (line keys L2 / R2) left text (first character the style: w white, c cyan, g green, a amber, C cyan box, A amber box, R cyan reverse video, G green reverse video; "" nothing) |
-| `ped.draims2.row2.right` | string | light | read | `"w121.500"` | DRAIMS 2 screen row 2 (line keys L2 / R2) right text (first character the style: w white, c cyan, g green, a amber, C cyan box, A amber box, R cyan reverse video, G green reverse video; "" nothing) |
-| `ped.draims2.row2.rx` | int | light | read | `1` | DRAIMS 2 screen row 2 loudspeaker symbol (0 none, 1 reception, 2 transmission only: crossed) |
-| `ped.draims2.row3.center` | string | light | read | `"wVHF3"` | DRAIMS 2 screen row 3 (line keys L3 / R3) center text (first character the style: w white, c cyan, g green, a amber, C cyan box, A amber box, R cyan reverse video, G green reverse video; "" nothing) |
-| `ped.draims2.row3.left` | string | light | read | `"wDATA"` | DRAIMS 2 screen row 3 (line keys L3 / R3) left text (first character the style: w white, c cyan, g green, a amber, C cyan box, A amber box, R cyan reverse video, G green reverse video; "" nothing) |
-| `ped.draims2.row3.right` | string | light | read | `"w121.500"` | DRAIMS 2 screen row 3 (line keys L3 / R3) right text (first character the style: w white, c cyan, g green, a amber, C cyan box, A amber box, R cyan reverse video, G green reverse video; "" nothing) |
+| `ped.draims2.row2.center` | string | light | read | `""` | DRAIMS 2 screen row 2 (line keys L2 / R2) center text (first character the style: w white, c cyan, g green, a amber, C cyan box, A amber box, R cyan reverse video, G green reverse video; "" nothing) |
+| `ped.draims2.row2.left` | string | light | read | `""` | DRAIMS 2 screen row 2 (line keys L2 / R2) left text (first character the style: w white, c cyan, g green, a amber, C cyan box, A amber box, R cyan reverse video, G green reverse video; "" nothing) |
+| `ped.draims2.row2.right` | string | light | read | `""` | DRAIMS 2 screen row 2 (line keys L2 / R2) right text (first character the style: w white, c cyan, g green, a amber, C cyan box, A amber box, R cyan reverse video, G green reverse video; "" nothing) |
+| `ped.draims2.row2.rx` | int | light | read | `0` | DRAIMS 2 screen row 2 loudspeaker symbol (0 none, 1 reception, 2 transmission only: crossed) |
+| `ped.draims2.row3.center` | string | light | read | `""` | DRAIMS 2 screen row 3 (line keys L3 / R3) center text (first character the style: w white, c cyan, g green, a amber, C cyan box, A amber box, R cyan reverse video, G green reverse video; "" nothing) |
+| `ped.draims2.row3.left` | string | light | read | `""` | DRAIMS 2 screen row 3 (line keys L3 / R3) left text (first character the style: w white, c cyan, g green, a amber, C cyan box, A amber box, R cyan reverse video, G green reverse video; "" nothing) |
+| `ped.draims2.row3.right` | string | light | read | `""` | DRAIMS 2 screen row 3 (line keys L3 / R3) right text (first character the style: w white, c cyan, g green, a amber, C cyan box, A amber box, R cyan reverse video, G green reverse video; "" nothing) |
 | `ped.draims2.row3.rx` | int | light | read | `0` | DRAIMS 2 screen row 3 loudspeaker symbol (0 none, 1 reception, 2 transmission only: crossed) |
 | `ped.draims2.row4.center` | string | light | read | `""` | DRAIMS 2 screen row 4 (line keys L4 / R4) center text (first character the style: w white, c cyan, g green, a amber, C cyan box, A amber box, R cyan reverse video, G green reverse video; "" nothing) |
 | `ped.draims2.row4.left` | string | light | read | `""` | DRAIMS 2 screen row 4 (line keys L4 / R4) left text (first character the style: w white, c cyan, g green, a amber, C cyan box, A amber box, R cyan reverse video, G green reverse video; "" nothing) |
@@ -5313,7 +5367,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `pedestal.flaps.lever` | int | rotary | write | `0` | FLAPS lever (0, 1, 2, 3, 4 = FULL) |
 | `pedestal.pitchTrim.wheel` | float | analog | write | `0` | Pitch trim wheel = THS position (degrees, + nose up, -4 .. 13.5); writing another value moves the wheel (manual trim) |
 | `pedestal.rudTrim.dashed` | bool | output | read | `0` | RUD TRIM position indicator dashed (powered, no rudder trim position from either FAC; ESTIMATED) |
-| `pedestal.rudTrim.display` | string | light | read | `"R 0.0"` | RUD TRIM position indicator ("L 2.3", "R 12.0", "R 0.0", " --.-" dashed: no FAC data, " 88.8" ANN LT TEST, "" = dark: DC BUS 2 unpowered) |
+| `pedestal.rudTrim.display` | string | light | read | `"L 2.3"` | RUD TRIM position indicator ("L 2.3", "R 12.0", "R 0.0", " --.-" dashed: no FAC data, " 88.8" ANN LT TEST, "" = dark: DC BUS 2 unpowered) |
 | `pedestal.rudTrim.reset.pressed` | bool | pushbutton | momentary | `0` | RUD TRIM RESET pushbutton (momentary: 1 while held) |
 | `pedestal.rudTrim.selector` | int | rotary | write | `0` | RUD TRIM rotary selector (-1 L, 0 neutral, 1 R; spring-loaded: the cockpit writes 0 on release) |
 | `pedestal.speedBrake.armed` | bool | switch | write | `0` | SPEED BRAKE lever pulled up at RET: ground spoilers armed (1) |
@@ -5329,7 +5383,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 
 | Dataref | Type | Kind | Access | Sample value | Description |
 | --- | --- | --- | --- | --- | --- |
-| `ped.mcdu1.brightness` | float | output | write | `0.8` | MCDU 1 screen brightness (0..1, 0 = off) as the BRT / DIM keys leave it; a write sets it (0 turns the screen off as DIM does, above 0 turns it on again through its power-up test as BRT does), for hardware with a brightness knob |
+| `ped.mcdu1.brightness` | float | output | write | `0` | MCDU 1 screen brightness (0..1, 0 = off) as the BRT / DIM keys leave it; a write sets it (0 turns the screen off as DIM does, above 0 turns it on again through its power-up test as BRT does), for hardware with a brightness knob |
 | `ped.mcdu1.key.0` | bool | pushbutton | momentary | `0` | MCDU 1 key 0 (momentary: 1 while held) |
 | `ped.mcdu1.key.1` | bool | pushbutton | momentary | `0` | MCDU 1 key 1 (momentary: 1 while held) |
 | `ped.mcdu1.key.2` | bool | pushbutton | momentary | `0` | MCDU 1 key 2 (momentary: 1 while held) |
@@ -5413,31 +5467,31 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `ped.mcdu1.light.menu` | bool | light | read | `0` | MCDU 1 MENU annunciator |
 | `ped.mcdu1.light.rdy` | bool | light | read | `0` | MCDU 1 RDY annunciator |
 | `ped.mcdu1.line01.color` | string | output | read | `"WWWWWWWWWWWWWWWWWWWWWWWW"` | MCDU 1 screen line 1: one letter per character of .text, the color (W white, C cyan, G green, A amber, M magenta, Y yellow, R red), upper case = large font, lower case = small font |
-| `ped.mcdu1.line01.text` | string | output | read | `"        A320-214        "` | MCDU 1 screen line 1: its 24 monospace characters (blank while the screen is dark; symbols □ ← → ↑ ↓ ° Δ), for hardware that shows text |
-| `ped.mcdu1.line02.color` | string | output | read | `"WwwwWWWWWWWWWWWWWWWWWWWW"` | MCDU 1 screen line 2: one letter per character of .text, the color (W white, C cyan, G green, A amber, M magenta, Y yellow, R red), upper case = large font, lower case = small font |
-| `ped.mcdu1.line02.text` | string | output | read | `" ENG                    "` | MCDU 1 screen line 2: its 24 monospace characters (blank while the screen is dark; symbols □ ← → ↑ ↓ ° Δ), for hardware that shows text |
-| `ped.mcdu1.line03.color` | string | output | read | `"GGGGGGGGGWWWWWWWWWWWWWWW"` | MCDU 1 screen line 3: one letter per character of .text, the color (W white, C cyan, G green, A amber, M magenta, Y yellow, R red), upper case = large font, lower case = small font |
-| `ped.mcdu1.line03.text` | string | output | read | `"CFM56-5B4               "` | MCDU 1 screen line 3: its 24 monospace characters (blank while the screen is dark; symbols □ ← → ↑ ↓ ° Δ), for hardware that shows text |
-| `ped.mcdu1.line04.color` | string | output | read | `"WwwwwwwwwwwwwwwwwwwwwWWW"` | MCDU 1 screen line 4: one letter per character of .text, the color (W white, C cyan, G green, A amber, M magenta, Y yellow, R red), upper case = large font, lower case = small font |
-| `ped.mcdu1.line04.text` | string | output | read | `" ACTIVE NAV DATA BASE   "` | MCDU 1 screen line 4: its 24 monospace characters (blank while the screen is dark; symbols □ ← → ↑ ↓ ° Δ), for hardware that shows text |
+| `ped.mcdu1.line01.text` | string | output | read | `"                        "` | MCDU 1 screen line 1: its 24 monospace characters (blank while the screen is dark; symbols □ ← → ↑ ↓ ° Δ), for hardware that shows text |
+| `ped.mcdu1.line02.color` | string | output | read | `"WWWWWWWWWWWWWWWWWWWWWWWW"` | MCDU 1 screen line 2: one letter per character of .text, the color (W white, C cyan, G green, A amber, M magenta, Y yellow, R red), upper case = large font, lower case = small font |
+| `ped.mcdu1.line02.text` | string | output | read | `"                        "` | MCDU 1 screen line 2: its 24 monospace characters (blank while the screen is dark; symbols □ ← → ↑ ↓ ° Δ), for hardware that shows text |
+| `ped.mcdu1.line03.color` | string | output | read | `"WWWWWWWWWWWWWWWWWWWWWWWW"` | MCDU 1 screen line 3: one letter per character of .text, the color (W white, C cyan, G green, A amber, M magenta, Y yellow, R red), upper case = large font, lower case = small font |
+| `ped.mcdu1.line03.text` | string | output | read | `"                        "` | MCDU 1 screen line 3: its 24 monospace characters (blank while the screen is dark; symbols □ ← → ↑ ↓ ° Δ), for hardware that shows text |
+| `ped.mcdu1.line04.color` | string | output | read | `"WWWWWWWWWWWWWWWWWWWWWWWW"` | MCDU 1 screen line 4: one letter per character of .text, the color (W white, C cyan, G green, A amber, M magenta, Y yellow, R red), upper case = large font, lower case = small font |
+| `ped.mcdu1.line04.text` | string | output | read | `"                        "` | MCDU 1 screen line 4: its 24 monospace characters (blank while the screen is dark; symbols □ ← → ↑ ↓ ° Δ), for hardware that shows text |
 | `ped.mcdu1.line05.color` | string | output | read | `"WWWWWWWWWWWWWWWWWWWWWWWW"` | MCDU 1 screen line 5: one letter per character of .text, the color (W white, C cyan, G green, A amber, M magenta, Y yellow, R red), upper case = large font, lower case = small font |
 | `ped.mcdu1.line05.text` | string | output | read | `"                        "` | MCDU 1 screen line 5: its 24 monospace characters (blank while the screen is dark; symbols □ ← → ↑ ↓ ° Δ), for hardware that shows text |
-| `ped.mcdu1.line06.color` | string | output | read | `"WwwwwwwwwwwwwwwwwwwwwWWW"` | MCDU 1 screen line 6: one letter per character of .text, the color (W white, C cyan, G green, A amber, M magenta, Y yellow, R red), upper case = large font, lower case = small font |
-| `ped.mcdu1.line06.text` | string | output | read | `" SECOND NAV DATA BASE   "` | MCDU 1 screen line 6: its 24 monospace characters (blank while the screen is dark; symbols □ ← → ↑ ↓ ° Δ), for hardware that shows text |
-| `ped.mcdu1.line07.color` | string | output | read | `"WccccWWWWWWWWWWWWWWWWWWW"` | MCDU 1 screen line 7: one letter per character of .text, the color (W white, C cyan, G green, A amber, M magenta, Y yellow, R red), upper case = large font, lower case = small font |
-| `ped.mcdu1.line07.text` | string | output | read | `" NONE                   "` | MCDU 1 screen line 7: its 24 monospace characters (blank while the screen is dark; symbols □ ← → ↑ ↓ ° Δ), for hardware that shows text |
+| `ped.mcdu1.line06.color` | string | output | read | `"WWWWWWWWWWWWWWWWWWWWWWWW"` | MCDU 1 screen line 6: one letter per character of .text, the color (W white, C cyan, G green, A amber, M magenta, Y yellow, R red), upper case = large font, lower case = small font |
+| `ped.mcdu1.line06.text` | string | output | read | `"                        "` | MCDU 1 screen line 6: its 24 monospace characters (blank while the screen is dark; symbols □ ← → ↑ ↓ ° Δ), for hardware that shows text |
+| `ped.mcdu1.line07.color` | string | output | read | `"WWWWWWWWWWWWWWWWWWWWWWWW"` | MCDU 1 screen line 7: one letter per character of .text, the color (W white, C cyan, G green, A amber, M magenta, Y yellow, R red), upper case = large font, lower case = small font |
+| `ped.mcdu1.line07.text` | string | output | read | `"                        "` | MCDU 1 screen line 7: its 24 monospace characters (blank while the screen is dark; symbols □ ← → ↑ ↓ ° Δ), for hardware that shows text |
 | `ped.mcdu1.line08.color` | string | output | read | `"WWWWWWWWWWWWWWWWWWWWWWWW"` | MCDU 1 screen line 8: one letter per character of .text, the color (W white, C cyan, G green, A amber, M magenta, Y yellow, R red), upper case = large font, lower case = small font |
 | `ped.mcdu1.line08.text` | string | output | read | `"                        "` | MCDU 1 screen line 8: its 24 monospace characters (blank while the screen is dark; symbols □ ← → ↑ ↓ ° Δ), for hardware that shows text |
 | `ped.mcdu1.line09.color` | string | output | read | `"WWWWWWWWWWWWWWWWWWWWWWWW"` | MCDU 1 screen line 9: one letter per character of .text, the color (W white, C cyan, G green, A amber, M magenta, Y yellow, R red), upper case = large font, lower case = small font |
 | `ped.mcdu1.line09.text` | string | output | read | `"                        "` | MCDU 1 screen line 9: its 24 monospace characters (blank while the screen is dark; symbols □ ← → ↑ ↓ ° Δ), for hardware that shows text |
-| `ped.mcdu1.line10.color` | string | output | read | `"WwwwwwwwwWWWWWWWWWWWWWWW"` | MCDU 1 screen line 10: one letter per character of .text, the color (W white, C cyan, G green, A amber, M magenta, Y yellow, R red), upper case = large font, lower case = small font |
-| `ped.mcdu1.line10.text` | string | output | read | `" CHG CODE               "` | MCDU 1 screen line 10: its 24 monospace characters (blank while the screen is dark; symbols □ ← → ↑ ↓ ° Δ), for hardware that shows text |
-| `ped.mcdu1.line11.color` | string | output | read | `"CCCCCWWWWWWWWWWWWWWWWWWW"` | MCDU 1 screen line 11: one letter per character of .text, the color (W white, C cyan, G green, A amber, M magenta, Y yellow, R red), upper case = large font, lower case = small font |
-| `ped.mcdu1.line11.text` | string | output | read | `"[   ]                   "` | MCDU 1 screen line 11: its 24 monospace characters (blank while the screen is dark; symbols □ ← → ↑ ↓ ° Δ), for hardware that shows text |
-| `ped.mcdu1.line12.color` | string | output | read | `"WwwwwwwwwwWWWWWWwwwwwwww"` | MCDU 1 screen line 12: one letter per character of .text, the color (W white, C cyan, G green, A amber, M magenta, Y yellow, R red), upper case = large font, lower case = small font |
-| `ped.mcdu1.line12.text` | string | output | read | `" IDLE/PERF      SOFTWARE"` | MCDU 1 screen line 12: its 24 monospace characters (blank while the screen is dark; symbols □ ← → ↑ ↓ ° Δ), for hardware that shows text |
-| `ped.mcdu1.line13.color` | string | output | read | `"gggggggggWWWWWWWWWWWWWWW"` | MCDU 1 screen line 13: one letter per character of .text, the color (W white, C cyan, G green, A amber, M magenta, Y yellow, R red), upper case = large font, lower case = small font |
-| `ped.mcdu1.line13.text` | string | output | read | `"+0.0/+0.0  STATUS/XLOAD>"` | MCDU 1 screen line 13: its 24 monospace characters (blank while the screen is dark; symbols □ ← → ↑ ↓ ° Δ), for hardware that shows text |
+| `ped.mcdu1.line10.color` | string | output | read | `"WWWWWWWWWWWWWWWWWWWWWWWW"` | MCDU 1 screen line 10: one letter per character of .text, the color (W white, C cyan, G green, A amber, M magenta, Y yellow, R red), upper case = large font, lower case = small font |
+| `ped.mcdu1.line10.text` | string | output | read | `"                        "` | MCDU 1 screen line 10: its 24 monospace characters (blank while the screen is dark; symbols □ ← → ↑ ↓ ° Δ), for hardware that shows text |
+| `ped.mcdu1.line11.color` | string | output | read | `"WWWWWWWWWWWWWWWWWWWWWWWW"` | MCDU 1 screen line 11: one letter per character of .text, the color (W white, C cyan, G green, A amber, M magenta, Y yellow, R red), upper case = large font, lower case = small font |
+| `ped.mcdu1.line11.text` | string | output | read | `"                        "` | MCDU 1 screen line 11: its 24 monospace characters (blank while the screen is dark; symbols □ ← → ↑ ↓ ° Δ), for hardware that shows text |
+| `ped.mcdu1.line12.color` | string | output | read | `"WWWWWWWWWWWWWWWWWWWWWWWW"` | MCDU 1 screen line 12: one letter per character of .text, the color (W white, C cyan, G green, A amber, M magenta, Y yellow, R red), upper case = large font, lower case = small font |
+| `ped.mcdu1.line12.text` | string | output | read | `"                        "` | MCDU 1 screen line 12: its 24 monospace characters (blank while the screen is dark; symbols □ ← → ↑ ↓ ° Δ), for hardware that shows text |
+| `ped.mcdu1.line13.color` | string | output | read | `"WWWWWWWWWWWWWWWWWWWWWWWW"` | MCDU 1 screen line 13: one letter per character of .text, the color (W white, C cyan, G green, A amber, M magenta, Y yellow, R red), upper case = large font, lower case = small font |
+| `ped.mcdu1.line13.text` | string | output | read | `"                        "` | MCDU 1 screen line 13: its 24 monospace characters (blank while the screen is dark; symbols □ ← → ↑ ↓ ° Δ), for hardware that shows text |
 | `ped.mcdu1.line14.color` | string | output | read | `"WWWWWWWWWWWWWWWWWWWWWWWW"` | MCDU 1 screen line 14: one letter per character of .text, the color (W white, C cyan, G green, A amber, M magenta, Y yellow, R red), upper case = large font, lower case = small font |
 | `ped.mcdu1.line14.text` | string | output | read | `"                        "` | MCDU 1 screen line 14: its 24 monospace characters (blank while the screen is dark; symbols □ ← → ↑ ↓ ° Δ), for hardware that shows text |
 | `ped.mcdu1.subsystem.aids` | bool | pushbutton | momentary | `0` | MCDU 1 select AIDS (momentary: a rising edge = MCDU MENU then its line select key; for MCDU hardware without an MCDU MENU key) |
@@ -5449,7 +5503,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 
 | Dataref | Type | Kind | Access | Sample value | Description |
 | --- | --- | --- | --- | --- | --- |
-| `ped.mcdu2.brightness` | float | output | write | `0.8` | MCDU 2 screen brightness (0..1, 0 = off) as the BRT / DIM keys leave it; a write sets it (0 turns the screen off as DIM does, above 0 turns it on again through its power-up test as BRT does), for hardware with a brightness knob |
+| `ped.mcdu2.brightness` | float | output | write | `0` | MCDU 2 screen brightness (0..1, 0 = off) as the BRT / DIM keys leave it; a write sets it (0 turns the screen off as DIM does, above 0 turns it on again through its power-up test as BRT does), for hardware with a brightness knob |
 | `ped.mcdu2.key.0` | bool | pushbutton | momentary | `0` | MCDU 2 key 0 (momentary: 1 while held) |
 | `ped.mcdu2.key.1` | bool | pushbutton | momentary | `0` | MCDU 2 key 1 (momentary: 1 while held) |
 | `ped.mcdu2.key.2` | bool | pushbutton | momentary | `0` | MCDU 2 key 2 (momentary: 1 while held) |
@@ -5533,31 +5587,31 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `ped.mcdu2.light.menu` | bool | light | read | `0` | MCDU 2 MENU annunciator |
 | `ped.mcdu2.light.rdy` | bool | light | read | `0` | MCDU 2 RDY annunciator |
 | `ped.mcdu2.line01.color` | string | output | read | `"WWWWWWWWWWWWWWWWWWWWWWWW"` | MCDU 2 screen line 1: one letter per character of .text, the color (W white, C cyan, G green, A amber, M magenta, Y yellow, R red), upper case = large font, lower case = small font |
-| `ped.mcdu2.line01.text` | string | output | read | `"        A320-214        "` | MCDU 2 screen line 1: its 24 monospace characters (blank while the screen is dark; symbols □ ← → ↑ ↓ ° Δ), for hardware that shows text |
-| `ped.mcdu2.line02.color` | string | output | read | `"WwwwWWWWWWWWWWWWWWWWWWWW"` | MCDU 2 screen line 2: one letter per character of .text, the color (W white, C cyan, G green, A amber, M magenta, Y yellow, R red), upper case = large font, lower case = small font |
-| `ped.mcdu2.line02.text` | string | output | read | `" ENG                    "` | MCDU 2 screen line 2: its 24 monospace characters (blank while the screen is dark; symbols □ ← → ↑ ↓ ° Δ), for hardware that shows text |
-| `ped.mcdu2.line03.color` | string | output | read | `"GGGGGGGGGWWWWWWWWWWWWWWW"` | MCDU 2 screen line 3: one letter per character of .text, the color (W white, C cyan, G green, A amber, M magenta, Y yellow, R red), upper case = large font, lower case = small font |
-| `ped.mcdu2.line03.text` | string | output | read | `"CFM56-5B4               "` | MCDU 2 screen line 3: its 24 monospace characters (blank while the screen is dark; symbols □ ← → ↑ ↓ ° Δ), for hardware that shows text |
-| `ped.mcdu2.line04.color` | string | output | read | `"WwwwwwwwwwwwwwwwwwwwwWWW"` | MCDU 2 screen line 4: one letter per character of .text, the color (W white, C cyan, G green, A amber, M magenta, Y yellow, R red), upper case = large font, lower case = small font |
-| `ped.mcdu2.line04.text` | string | output | read | `" ACTIVE NAV DATA BASE   "` | MCDU 2 screen line 4: its 24 monospace characters (blank while the screen is dark; symbols □ ← → ↑ ↓ ° Δ), for hardware that shows text |
+| `ped.mcdu2.line01.text` | string | output | read | `"                        "` | MCDU 2 screen line 1: its 24 monospace characters (blank while the screen is dark; symbols □ ← → ↑ ↓ ° Δ), for hardware that shows text |
+| `ped.mcdu2.line02.color` | string | output | read | `"WWWWWWWWWWWWWWWWWWWWWWWW"` | MCDU 2 screen line 2: one letter per character of .text, the color (W white, C cyan, G green, A amber, M magenta, Y yellow, R red), upper case = large font, lower case = small font |
+| `ped.mcdu2.line02.text` | string | output | read | `"                        "` | MCDU 2 screen line 2: its 24 monospace characters (blank while the screen is dark; symbols □ ← → ↑ ↓ ° Δ), for hardware that shows text |
+| `ped.mcdu2.line03.color` | string | output | read | `"WWWWWWWWWWWWWWWWWWWWWWWW"` | MCDU 2 screen line 3: one letter per character of .text, the color (W white, C cyan, G green, A amber, M magenta, Y yellow, R red), upper case = large font, lower case = small font |
+| `ped.mcdu2.line03.text` | string | output | read | `"                        "` | MCDU 2 screen line 3: its 24 monospace characters (blank while the screen is dark; symbols □ ← → ↑ ↓ ° Δ), for hardware that shows text |
+| `ped.mcdu2.line04.color` | string | output | read | `"WWWWWWWWWWWWWWWWWWWWWWWW"` | MCDU 2 screen line 4: one letter per character of .text, the color (W white, C cyan, G green, A amber, M magenta, Y yellow, R red), upper case = large font, lower case = small font |
+| `ped.mcdu2.line04.text` | string | output | read | `"                        "` | MCDU 2 screen line 4: its 24 monospace characters (blank while the screen is dark; symbols □ ← → ↑ ↓ ° Δ), for hardware that shows text |
 | `ped.mcdu2.line05.color` | string | output | read | `"WWWWWWWWWWWWWWWWWWWWWWWW"` | MCDU 2 screen line 5: one letter per character of .text, the color (W white, C cyan, G green, A amber, M magenta, Y yellow, R red), upper case = large font, lower case = small font |
 | `ped.mcdu2.line05.text` | string | output | read | `"                        "` | MCDU 2 screen line 5: its 24 monospace characters (blank while the screen is dark; symbols □ ← → ↑ ↓ ° Δ), for hardware that shows text |
-| `ped.mcdu2.line06.color` | string | output | read | `"WwwwwwwwwwwwwwwwwwwwwWWW"` | MCDU 2 screen line 6: one letter per character of .text, the color (W white, C cyan, G green, A amber, M magenta, Y yellow, R red), upper case = large font, lower case = small font |
-| `ped.mcdu2.line06.text` | string | output | read | `" SECOND NAV DATA BASE   "` | MCDU 2 screen line 6: its 24 monospace characters (blank while the screen is dark; symbols □ ← → ↑ ↓ ° Δ), for hardware that shows text |
-| `ped.mcdu2.line07.color` | string | output | read | `"WccccWWWWWWWWWWWWWWWWWWW"` | MCDU 2 screen line 7: one letter per character of .text, the color (W white, C cyan, G green, A amber, M magenta, Y yellow, R red), upper case = large font, lower case = small font |
-| `ped.mcdu2.line07.text` | string | output | read | `" NONE                   "` | MCDU 2 screen line 7: its 24 monospace characters (blank while the screen is dark; symbols □ ← → ↑ ↓ ° Δ), for hardware that shows text |
+| `ped.mcdu2.line06.color` | string | output | read | `"WWWWWWWWWWWWWWWWWWWWWWWW"` | MCDU 2 screen line 6: one letter per character of .text, the color (W white, C cyan, G green, A amber, M magenta, Y yellow, R red), upper case = large font, lower case = small font |
+| `ped.mcdu2.line06.text` | string | output | read | `"                        "` | MCDU 2 screen line 6: its 24 monospace characters (blank while the screen is dark; symbols □ ← → ↑ ↓ ° Δ), for hardware that shows text |
+| `ped.mcdu2.line07.color` | string | output | read | `"WWWWWWWWWWWWWWWWWWWWWWWW"` | MCDU 2 screen line 7: one letter per character of .text, the color (W white, C cyan, G green, A amber, M magenta, Y yellow, R red), upper case = large font, lower case = small font |
+| `ped.mcdu2.line07.text` | string | output | read | `"                        "` | MCDU 2 screen line 7: its 24 monospace characters (blank while the screen is dark; symbols □ ← → ↑ ↓ ° Δ), for hardware that shows text |
 | `ped.mcdu2.line08.color` | string | output | read | `"WWWWWWWWWWWWWWWWWWWWWWWW"` | MCDU 2 screen line 8: one letter per character of .text, the color (W white, C cyan, G green, A amber, M magenta, Y yellow, R red), upper case = large font, lower case = small font |
 | `ped.mcdu2.line08.text` | string | output | read | `"                        "` | MCDU 2 screen line 8: its 24 monospace characters (blank while the screen is dark; symbols □ ← → ↑ ↓ ° Δ), for hardware that shows text |
 | `ped.mcdu2.line09.color` | string | output | read | `"WWWWWWWWWWWWWWWWWWWWWWWW"` | MCDU 2 screen line 9: one letter per character of .text, the color (W white, C cyan, G green, A amber, M magenta, Y yellow, R red), upper case = large font, lower case = small font |
 | `ped.mcdu2.line09.text` | string | output | read | `"                        "` | MCDU 2 screen line 9: its 24 monospace characters (blank while the screen is dark; symbols □ ← → ↑ ↓ ° Δ), for hardware that shows text |
-| `ped.mcdu2.line10.color` | string | output | read | `"WwwwwwwwwWWWWWWWWWWWWWWW"` | MCDU 2 screen line 10: one letter per character of .text, the color (W white, C cyan, G green, A amber, M magenta, Y yellow, R red), upper case = large font, lower case = small font |
-| `ped.mcdu2.line10.text` | string | output | read | `" CHG CODE               "` | MCDU 2 screen line 10: its 24 monospace characters (blank while the screen is dark; symbols □ ← → ↑ ↓ ° Δ), for hardware that shows text |
-| `ped.mcdu2.line11.color` | string | output | read | `"CCCCCWWWWWWWWWWWWWWWWWWW"` | MCDU 2 screen line 11: one letter per character of .text, the color (W white, C cyan, G green, A amber, M magenta, Y yellow, R red), upper case = large font, lower case = small font |
-| `ped.mcdu2.line11.text` | string | output | read | `"[   ]                   "` | MCDU 2 screen line 11: its 24 monospace characters (blank while the screen is dark; symbols □ ← → ↑ ↓ ° Δ), for hardware that shows text |
-| `ped.mcdu2.line12.color` | string | output | read | `"WwwwwwwwwwWWWWWWwwwwwwww"` | MCDU 2 screen line 12: one letter per character of .text, the color (W white, C cyan, G green, A amber, M magenta, Y yellow, R red), upper case = large font, lower case = small font |
-| `ped.mcdu2.line12.text` | string | output | read | `" IDLE/PERF      SOFTWARE"` | MCDU 2 screen line 12: its 24 monospace characters (blank while the screen is dark; symbols □ ← → ↑ ↓ ° Δ), for hardware that shows text |
-| `ped.mcdu2.line13.color` | string | output | read | `"gggggggggWWWWWWWWWWWWWWW"` | MCDU 2 screen line 13: one letter per character of .text, the color (W white, C cyan, G green, A amber, M magenta, Y yellow, R red), upper case = large font, lower case = small font |
-| `ped.mcdu2.line13.text` | string | output | read | `"+0.0/+0.0  STATUS/XLOAD>"` | MCDU 2 screen line 13: its 24 monospace characters (blank while the screen is dark; symbols □ ← → ↑ ↓ ° Δ), for hardware that shows text |
+| `ped.mcdu2.line10.color` | string | output | read | `"WWWWWWWWWWWWWWWWWWWWWWWW"` | MCDU 2 screen line 10: one letter per character of .text, the color (W white, C cyan, G green, A amber, M magenta, Y yellow, R red), upper case = large font, lower case = small font |
+| `ped.mcdu2.line10.text` | string | output | read | `"                        "` | MCDU 2 screen line 10: its 24 monospace characters (blank while the screen is dark; symbols □ ← → ↑ ↓ ° Δ), for hardware that shows text |
+| `ped.mcdu2.line11.color` | string | output | read | `"WWWWWWWWWWWWWWWWWWWWWWWW"` | MCDU 2 screen line 11: one letter per character of .text, the color (W white, C cyan, G green, A amber, M magenta, Y yellow, R red), upper case = large font, lower case = small font |
+| `ped.mcdu2.line11.text` | string | output | read | `"                        "` | MCDU 2 screen line 11: its 24 monospace characters (blank while the screen is dark; symbols □ ← → ↑ ↓ ° Δ), for hardware that shows text |
+| `ped.mcdu2.line12.color` | string | output | read | `"WWWWWWWWWWWWWWWWWWWWWWWW"` | MCDU 2 screen line 12: one letter per character of .text, the color (W white, C cyan, G green, A amber, M magenta, Y yellow, R red), upper case = large font, lower case = small font |
+| `ped.mcdu2.line12.text` | string | output | read | `"                        "` | MCDU 2 screen line 12: its 24 monospace characters (blank while the screen is dark; symbols □ ← → ↑ ↓ ° Δ), for hardware that shows text |
+| `ped.mcdu2.line13.color` | string | output | read | `"WWWWWWWWWWWWWWWWWWWWWWWW"` | MCDU 2 screen line 13: one letter per character of .text, the color (W white, C cyan, G green, A amber, M magenta, Y yellow, R red), upper case = large font, lower case = small font |
+| `ped.mcdu2.line13.text` | string | output | read | `"                        "` | MCDU 2 screen line 13: its 24 monospace characters (blank while the screen is dark; symbols □ ← → ↑ ↓ ° Δ), for hardware that shows text |
 | `ped.mcdu2.line14.color` | string | output | read | `"WWWWWWWWWWWWWWWWWWWWWWWW"` | MCDU 2 screen line 14: one letter per character of .text, the color (W white, C cyan, G green, A amber, M magenta, Y yellow, R red), upper case = large font, lower case = small font |
 | `ped.mcdu2.line14.text` | string | output | read | `"                        "` | MCDU 2 screen line 14: its 24 monospace characters (blank while the screen is dark; symbols □ ← → ↑ ↓ ° Δ), for hardware that shows text |
 | `ped.mcdu2.subsystem.aids` | bool | pushbutton | momentary | `0` | MCDU 2 select AIDS (momentary: a rising edge = MCDU MENU then its line select key; for MCDU hardware without an MCDU MENU key) |
@@ -5577,7 +5631,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 | --- | --- | --- | --- | --- | --- |
 | `pedestal.printer.slew.pressed` | bool | pushbutton | momentary | `0` | Printer SLEW switch (momentary: feeds paper while held) |
 | `printer.jobCount` | int | output | read | `0` | Printouts since Systems started (+1 at every print; the Hardware Printer devices fetch them) |
-| `printer.powered` | bool | output | read | `1` | Cockpit printer powered (C/B 6TW PTR SPLY, AC BUS 1) |
+| `printer.powered` | bool | output | read | `0` | Cockpit printer powered (C/B 6TW PTR SPLY, AC BUS 1) |
 
 ## Pedestal / RMP 1
 
@@ -5590,6 +5644,8 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `pedestal.rmp1.am.pressed` | bool | pushbutton | momentary | `0` | RMP 1 AM key (momentary) |
 | `pedestal.rmp1.bfo.on` | bool | light | read | `0` | RMP 1 BFO green light |
 | `pedestal.rmp1.bfo.pressed` | bool | pushbutton | momentary | `0` | RMP 1 BFO key (momentary) |
+| `pedestal.rmp1.gls.on` | bool | light | read | `0` | RMP 1 GLS (GLS option) green light |
+| `pedestal.rmp1.gls.pressed` | bool | pushbutton | momentary | `0` | RMP 1 GLS (GLS option) key (momentary) |
 | `pedestal.rmp1.hf1.on` | bool | light | read | `0` | RMP 1 HF 1 green light |
 | `pedestal.rmp1.hf1.pressed` | bool | pushbutton | momentary | `0` | RMP 1 HF 1 key (momentary) |
 | `pedestal.rmp1.hf2.on` | bool | light | read | `0` | RMP 1 HF 2 green light |
@@ -5627,6 +5683,8 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `pedestal.rmp2.am.pressed` | bool | pushbutton | momentary | `0` | RMP 2 AM key (momentary) |
 | `pedestal.rmp2.bfo.on` | bool | light | read | `0` | RMP 2 BFO green light |
 | `pedestal.rmp2.bfo.pressed` | bool | pushbutton | momentary | `0` | RMP 2 BFO key (momentary) |
+| `pedestal.rmp2.gls.on` | bool | light | read | `0` | RMP 2 GLS (GLS option) green light |
+| `pedestal.rmp2.gls.pressed` | bool | pushbutton | momentary | `0` | RMP 2 GLS (GLS option) key (momentary) |
 | `pedestal.rmp2.hf1.on` | bool | light | read | `0` | RMP 2 HF 1 green light |
 | `pedestal.rmp2.hf1.pressed` | bool | pushbutton | momentary | `0` | RMP 2 HF 1 key (momentary) |
 | `pedestal.rmp2.hf2.on` | bool | light | read | `0` | RMP 2 HF 2 green light |
@@ -5907,8 +5965,8 @@ for texts, else what a running Systems reported when the list was made (cold and
 | --- | --- | --- | --- | --- | --- |
 | `radio.sim.com1Vhf` | int | output | read | `1` | VHF carried by the simulator's COM 1 (1..3; network clients such as xPilot see it) |
 | `radio.sim.com2Vhf` | int | output | read | `2` | VHF carried by the simulator's COM 2 (1..3; VHF 3 when the captain's ACP needs it more than VHF 2 / VHF 1) |
-| `radio.sim.transmitCom` | int | output | read | `1` | Simulator COM selected to transmit (0 none / unchanged, 1 COM 1, 2 COM 2): the captain's ACP transmission key |
-| `radio.sim.voiceThroughAmu` | bool | service | write | `1` | The radio client's voice (xPilot, SayIntentions...) is captured by the Audio program into the AMU VHF channels: the simulator's COM 1 / 2 always receive at full volume and the AMU applies each crew station's ACP knobs (Audio writes it: 1 with a VHF source on a capture device, its own or another Audio instance's) |
+| `radio.sim.transmitCom` | int | output | read | `0` | Simulator COM selected to transmit (0 none / unchanged, 1 COM 1, 2 COM 2): the captain's ACP transmission key |
+| `radio.sim.voiceThroughAmu` | bool | service | write | `0` | The radio client's voice (xPilot, SayIntentions...) is captured by the Audio program into the AMU VHF channels: the simulator's COM 1 / 2 always receive at full volume and the AMU applies each crew station's ACP knobs (Audio writes it: 1 with a VHF source on a capture device, its own or another Audio instance's) |
 
 ## Radio (transmission)
 
@@ -5922,7 +5980,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `radio.selcal.tones` | int | output | read | `0` | SELCAL tones received (counter, +1 per call heard on a working receiver, wraps at 65536): Audio plays them on that channel |
 | `radio.selcal.tonesChannel` | int | output | read | `0` | AMU channel of the last SELCAL tones (1..3 VHF n, 4..5 HF n) |
 | `radio.selcal.tonesCode` | string | output | read | `"AB-CD"` | Code of the last SELCAL tones ("AB-CD") |
-| `radio.serviceInterphone.active` | bool | output | read | `1` | Service interphone jacks connected (SVCE INT OVRD ON, or AUTO with the gear compressed for 10 s; a CIDS director working) |
+| `radio.serviceInterphone.active` | bool | output | read | `0` | Service interphone jacks connected (SVCE INT OVRD ON, or AUTO with the gear compressed for 10 s; a CIDS director working) |
 | `radio.vhf1.transmitting` | bool | output | read | `0` | VHF 1 transceiver keyed (transmitting) |
 | `radio.vhf2.transmitting` | bool | output | read | `0` | VHF 2 transceiver keyed (transmitting) |
 | `radio.vhf3.transmitting` | bool | output | read | `0` | VHF 3 transceiver keyed (transmitting) |
@@ -5958,41 +6016,41 @@ for texts, else what a running Systems reported when the list was made (cold and
 
 | Dataref | Type | Kind | Access | Sample value | Description |
 | --- | --- | --- | --- | --- | --- |
-| `aircond.cockpitAirFlow` | bool | output | read | `1` | Air flowing into the cockpit (a pack, ram air or the cabin recirculation fans through the mixer unit) |
-| `elec.bus.acBus1.powered` | bool | output | read | `1` | AC BUS 1 powered |
-| `elec.bus.acBus1.volts` | float | output | read | `115` | AC BUS 1 voltage (V; 0 unpowered): its source's (AC 116 V from a generator, the GPU's, 115 V on the static inverter; DC 28.8 V from a TR, the battery voltage on the batteries) |
-| `elec.bus.acBus2.powered` | bool | output | read | `1` | AC BUS 2 powered |
-| `elec.bus.acBus2.volts` | float | output | read | `115` | AC BUS 2 voltage (V; 0 unpowered): its source's (AC 116 V from a generator, the GPU's, 115 V on the static inverter; DC 28.8 V from a TR, the battery voltage on the batteries) |
-| `elec.bus.acEss.powered` | bool | output | read | `1` | AC ESS BUS powered |
-| `elec.bus.acEss.volts` | float | output | read | `115` | AC ESS BUS voltage (V; 0 unpowered): its source's (AC 116 V from a generator, the GPU's, 115 V on the static inverter; DC 28.8 V from a TR, the battery voltage on the batteries) |
-| `elec.bus.acEssShed.powered` | bool | output | read | `1` | AC ESS SHED BUS powered |
-| `elec.bus.acEssShed.volts` | float | output | read | `115` | AC ESS SHED BUS voltage (V; 0 unpowered): its source's (AC 116 V from a generator, the GPU's, 115 V on the static inverter; DC 28.8 V from a TR, the battery voltage on the batteries) |
-| `elec.bus.acGndFlt.powered` | bool | output | read | `1` | AC GND/FLT BUS powered |
-| `elec.bus.acGndFlt.volts` | float | output | read | `115` | AC GND/FLT BUS voltage (V; 0 unpowered): its source's (AC 116 V from a generator, the GPU's, 115 V on the static inverter; DC 28.8 V from a TR, the battery voltage on the batteries) |
+| `aircond.cockpitAirFlow` | bool | output | read | `0` | Air flowing into the cockpit (a pack, ram air or the cabin recirculation fans through the mixer unit) |
+| `elec.bus.acBus1.powered` | bool | output | read | `0` | AC BUS 1 powered |
+| `elec.bus.acBus1.volts` | float | output | read | `0` | AC BUS 1 voltage (V; 0 unpowered): its source's (AC 116 V from a generator, the GPU's, 115 V on the static inverter; DC 28.8 V from a TR, the battery voltage on the batteries) |
+| `elec.bus.acBus2.powered` | bool | output | read | `0` | AC BUS 2 powered |
+| `elec.bus.acBus2.volts` | float | output | read | `0` | AC BUS 2 voltage (V; 0 unpowered): its source's (AC 116 V from a generator, the GPU's, 115 V on the static inverter; DC 28.8 V from a TR, the battery voltage on the batteries) |
+| `elec.bus.acEss.powered` | bool | output | read | `0` | AC ESS BUS powered |
+| `elec.bus.acEss.volts` | float | output | read | `0` | AC ESS BUS voltage (V; 0 unpowered): its source's (AC 116 V from a generator, the GPU's, 115 V on the static inverter; DC 28.8 V from a TR, the battery voltage on the batteries) |
+| `elec.bus.acEssShed.powered` | bool | output | read | `0` | AC ESS SHED BUS powered |
+| `elec.bus.acEssShed.volts` | float | output | read | `0` | AC ESS SHED BUS voltage (V; 0 unpowered): its source's (AC 116 V from a generator, the GPU's, 115 V on the static inverter; DC 28.8 V from a TR, the battery voltage on the batteries) |
+| `elec.bus.acGndFlt.powered` | bool | output | read | `0` | AC GND/FLT BUS powered |
+| `elec.bus.acGndFlt.volts` | float | output | read | `0` | AC GND/FLT BUS voltage (V; 0 unpowered): its source's (AC 116 V from a generator, the GPU's, 115 V on the static inverter; DC 28.8 V from a TR, the battery voltage on the batteries) |
 | `elec.bus.acStatInv.powered` | bool | output | read | `0` | AC STAT INV BUS powered |
 | `elec.bus.acStatInv.volts` | float | output | read | `0` | AC STAT INV BUS voltage (V; 0 unpowered): its source's (AC 116 V from a generator, the GPU's, 115 V on the static inverter; DC 28.8 V from a TR, the battery voltage on the batteries) |
-| `elec.bus.dcBat.powered` | bool | output | read | `1` | DC BAT BUS powered |
-| `elec.bus.dcBat.volts` | float | output | read | `28.8` | DC BAT BUS voltage (V; 0 unpowered): its source's (AC 116 V from a generator, the GPU's, 115 V on the static inverter; DC 28.8 V from a TR, the battery voltage on the batteries) |
-| `elec.bus.dcBus1.powered` | bool | output | read | `1` | DC BUS 1 powered |
-| `elec.bus.dcBus1.volts` | float | output | read | `28.8` | DC BUS 1 voltage (V; 0 unpowered): its source's (AC 116 V from a generator, the GPU's, 115 V on the static inverter; DC 28.8 V from a TR, the battery voltage on the batteries) |
-| `elec.bus.dcBus2.powered` | bool | output | read | `1` | DC BUS 2 powered |
-| `elec.bus.dcBus2.volts` | float | output | read | `28.8` | DC BUS 2 voltage (V; 0 unpowered): its source's (AC 116 V from a generator, the GPU's, 115 V on the static inverter; DC 28.8 V from a TR, the battery voltage on the batteries) |
-| `elec.bus.dcEss.powered` | bool | output | read | `1` | DC ESS BUS powered |
-| `elec.bus.dcEss.volts` | float | output | read | `28.8` | DC ESS BUS voltage (V; 0 unpowered): its source's (AC 116 V from a generator, the GPU's, 115 V on the static inverter; DC 28.8 V from a TR, the battery voltage on the batteries) |
-| `elec.bus.dcEssShed.powered` | bool | output | read | `1` | DC ESS SHED BUS powered |
-| `elec.bus.dcEssShed.volts` | float | output | read | `28.8` | DC ESS SHED BUS voltage (V; 0 unpowered): its source's (AC 116 V from a generator, the GPU's, 115 V on the static inverter; DC 28.8 V from a TR, the battery voltage on the batteries) |
-| `elec.bus.dcGndFlt.powered` | bool | output | read | `1` | DC GND/FLT BUS powered |
-| `elec.bus.dcGndFlt.volts` | float | output | read | `28.8` | DC GND/FLT BUS voltage (V; 0 unpowered): its source's (AC 116 V from a generator, the GPU's, 115 V on the static inverter; DC 28.8 V from a TR, the battery voltage on the batteries) |
+| `elec.bus.dcBat.powered` | bool | output | read | `0` | DC BAT BUS powered |
+| `elec.bus.dcBat.volts` | float | output | read | `0` | DC BAT BUS voltage (V; 0 unpowered): its source's (AC 116 V from a generator, the GPU's, 115 V on the static inverter; DC 28.8 V from a TR, the battery voltage on the batteries) |
+| `elec.bus.dcBus1.powered` | bool | output | read | `0` | DC BUS 1 powered |
+| `elec.bus.dcBus1.volts` | float | output | read | `0` | DC BUS 1 voltage (V; 0 unpowered): its source's (AC 116 V from a generator, the GPU's, 115 V on the static inverter; DC 28.8 V from a TR, the battery voltage on the batteries) |
+| `elec.bus.dcBus2.powered` | bool | output | read | `0` | DC BUS 2 powered |
+| `elec.bus.dcBus2.volts` | float | output | read | `0` | DC BUS 2 voltage (V; 0 unpowered): its source's (AC 116 V from a generator, the GPU's, 115 V on the static inverter; DC 28.8 V from a TR, the battery voltage on the batteries) |
+| `elec.bus.dcEss.powered` | bool | output | read | `0` | DC ESS BUS powered |
+| `elec.bus.dcEss.volts` | float | output | read | `0` | DC ESS BUS voltage (V; 0 unpowered): its source's (AC 116 V from a generator, the GPU's, 115 V on the static inverter; DC 28.8 V from a TR, the battery voltage on the batteries) |
+| `elec.bus.dcEssShed.powered` | bool | output | read | `0` | DC ESS SHED BUS powered |
+| `elec.bus.dcEssShed.volts` | float | output | read | `0` | DC ESS SHED BUS voltage (V; 0 unpowered): its source's (AC 116 V from a generator, the GPU's, 115 V on the static inverter; DC 28.8 V from a TR, the battery voltage on the batteries) |
+| `elec.bus.dcGndFlt.powered` | bool | output | read | `0` | DC GND/FLT BUS powered |
+| `elec.bus.dcGndFlt.volts` | float | output | read | `0` | DC GND/FLT BUS voltage (V; 0 unpowered): its source's (AC 116 V from a generator, the GPU's, 115 V on the static inverter; DC 28.8 V from a TR, the battery voltage on the batteries) |
 | `elec.bus.hotBus1.powered` | bool | output | read | `1` | HOT BUS 1 powered |
-| `elec.bus.hotBus1.volts` | float | output | read | `26.2` | HOT BUS 1 voltage (V; 0 unpowered): its source's (AC 116 V from a generator, the GPU's, 115 V on the static inverter; DC 28.8 V from a TR, the battery voltage on the batteries) |
+| `elec.bus.hotBus1.volts` | float | output | read | `26.3` | HOT BUS 1 voltage (V; 0 unpowered): its source's (AC 116 V from a generator, the GPU's, 115 V on the static inverter; DC 28.8 V from a TR, the battery voltage on the batteries) |
 | `elec.bus.hotBus2.powered` | bool | output | read | `1` | HOT BUS 2 powered |
-| `elec.bus.hotBus2.volts` | float | output | read | `26.2` | HOT BUS 2 voltage (V; 0 unpowered): its source's (AC 116 V from a generator, the GPU's, 115 V on the static inverter; DC 28.8 V from a TR, the battery voltage on the batteries) |
+| `elec.bus.hotBus2.volts` | float | output | read | `26.3` | HOT BUS 2 voltage (V; 0 unpowered): its source's (AC 116 V from a generator, the GPU's, 115 V on the static inverter; DC 28.8 V from a TR, the battery voltage on the batteries) |
 | `fg.ap.anyEngaged` | bool | output | read | `0` | An autopilot (AP 1 or AP 2) engaged |
 | `fg.ap.noneEngaged` | bool | output | read | `1` | No autopilot engaged (inverse of fg.ap.anyEngaged) |
 | `fg.ap1.engaged` | bool | output | read | `0` | AP 1 engaged (the FG's state, not the FCU AP 1 light: no ANN LT TEST, no lamp supply) |
 | `fg.ap2.engaged` | bool | output | read | `0` | AP 2 engaged (the FG's state, not the FCU AP 2 light) |
 | `mip.clock.powered` | bool | output | read | `1` | Cockpit clock powered (its displays lit) |
-| `mip.isis.powered` | bool | output | read | `1` | ISIS powered (its screen on) |
+| `mip.isis.powered` | bool | output | read | `0` | ISIS powered (its screen on) |
 
 ## ROPS
 
@@ -6030,8 +6088,8 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `adirs.staticCaptR.fault` | bool | output | read | `0` | Captain right static probe (ADR 1) fault (NAV R CAPT STATIC FAULT condition) |
 | `adirs.staticFoL.fault` | bool | output | read | `0` | F/O left static probe (ADR 2) fault (NAV L F/O STATIC FAULT condition) |
 | `adirs.staticFoR.fault` | bool | output | read | `0` | F/O right static probe (ADR 2) fault (NAV R F/O STATIC FAULT condition) |
-| `aircond.acsc1.operative` | bool | output | read | `1` | ACSC 1 (pack 1 controller) healthy; 0: AIR PACK 1 FAULT condition from the controller |
-| `aircond.acsc2.operative` | bool | output | read | `1` | ACSC 2 (pack 2 controller) healthy; 0: AIR PACK 2 FAULT condition from the controller |
+| `aircond.acsc1.operative` | bool | output | read | `0` | ACSC 1 (pack 1 controller) healthy; 0: AIR PACK 1 FAULT condition from the controller |
+| `aircond.acsc2.operative` | bool | output | read | `0` | ACSC 2 (pack 2 controller) healthy; 0: AIR PACK 2 FAULT condition from the controller |
 | `aircond.cargoAftHeat.fault` | bool | output | read | `0` | Aft cargo heating fault (COND AFT CRG HEAT FAULT condition) |
 | `aircond.cargoFwdHeat.fault` | bool | output | read | `0` | Forward cargo heating fault (COND FWD CRG HEAT FAULT condition) |
 | `aircond.lavGalleyFan.fault` | bool | output | read | `0` | Lavatory and galley extraction fan fault (COND LAV + GALLEY FAN FAULT condition) |
@@ -6061,8 +6119,8 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `atc.xpdr2.fault` | bool | output | read | `0` | Transponder 2 failed (ATC/XPDR 2 FAULT condition) |
 | `bleed.apu.leak` | bool | output | read | `0` | APU bleed leak detected (AIR APU BLEED LEAK condition) |
 | `bleed.apu.leakLoopInop` | bool | output | read | `0` | APU leak detection loop inoperative (AIR APU LEAK DET FAULT condition) |
-| `bleed.bmc1.fault` | bool | output | read | `0` | BMC 1 not working (AIR BLEED MONIT SYS 1 FAULT condition) |
-| `bleed.bmc2.fault` | bool | output | read | `0` | BMC 2 not working (AIR BLEED MONIT SYS 2 FAULT condition) |
+| `bleed.bmc1.fault` | bool | output | read | `1` | BMC 1 not working (AIR BLEED MONIT SYS 1 FAULT condition) |
+| `bleed.bmc2.fault` | bool | output | read | `1` | BMC 2 not working (AIR BLEED MONIT SYS 2 FAULT condition) |
 | `bleed.eng1.leakLoopInop` | bool | output | read | `0` | ENG 1 pylon leak detection loop inoperative (AIR ENG 1 LEAK DET FAULT condition) |
 | `bleed.eng1.pylonLeak` | bool | output | read | `0` | ENG 1 pylon bleed leak detected (AIR ENG 1 BLEED LEAK condition) |
 | `bleed.eng2.leakLoopInop` | bool | output | read | `0` | ENG 2 pylon leak detection loop inoperative (AIR ENG 2 LEAK DET FAULT condition) |
@@ -6100,7 +6158,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `engine1.fadecB.fault` | bool | output | read | `0` | Engine 1 FADEC channel B fault (ENG FADEC B FAULT condition) |
 | `engine1.fuelCtlFault` | bool | output | read | `0` | Engine 1 fuel metering valve fault (ENG FUEL CTL FAULT condition) |
 | `engine1.fuelFilterClog` | bool | output | read | `0` | Engine 1 fuel filter clogged switch (ENG FUEL FILTER CLOG condition) |
-| `engine1.fuelReturnValveFault` | bool | output | read | `0` | Engine 1 fuel return valve fault (CFM: ENG FUEL RETURN VALVE condition) |
+| `engine1.fuelReturnValveFault` | bool | output | read | `0` | Engine 1 fuel return valve failed closed or open (CFM56 / LEAP-1A: ENG FUEL RETURN VALVE condition) |
 | `engine1.hpFuelValve.notOpen` | bool | output | read | `0` | Engine 1 HP fuel valve commanded open but closed, engine below idle (ENG HP FUEL VALVE condition) |
 | `engine1.ignA.fault` | bool | output | read | `0` | Engine 1 igniter A fault (ENG IGN A FAULT condition) |
 | `engine1.ignB.fault` | bool | output | read | `0` | Engine 1 igniter B fault (ENG IGN B FAULT condition) |
@@ -6130,7 +6188,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `engine2.fadecB.fault` | bool | output | read | `0` | Engine 2 FADEC channel B fault (ENG FADEC B FAULT condition) |
 | `engine2.fuelCtlFault` | bool | output | read | `0` | Engine 2 fuel metering valve fault (ENG FUEL CTL FAULT condition) |
 | `engine2.fuelFilterClog` | bool | output | read | `0` | Engine 2 fuel filter clogged switch (ENG FUEL FILTER CLOG condition) |
-| `engine2.fuelReturnValveFault` | bool | output | read | `0` | Engine 2 fuel return valve fault (CFM: ENG FUEL RETURN VALVE condition) |
+| `engine2.fuelReturnValveFault` | bool | output | read | `0` | Engine 2 fuel return valve failed closed or open (CFM56 / LEAP-1A: ENG FUEL RETURN VALVE condition) |
 | `engine2.hpFuelValve.notOpen` | bool | output | read | `0` | Engine 2 HP fuel valve commanded open but closed, engine below idle (ENG HP FUEL VALVE condition) |
 | `engine2.ignA.fault` | bool | output | read | `0` | Engine 2 igniter A fault (ENG IGN A FAULT condition) |
 | `engine2.ignB.fault` | bool | output | read | `0` | Engine 2 igniter B fault (ENG IGN B FAULT condition) |
@@ -6164,7 +6222,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `fctl.fcdc1.fault` | bool | output | read | `0` | FCDC 1 fault (F/CTL FCDC 1 FAULT condition) |
 | `fctl.fcdc2.fault` | bool | output | read | `0` | FCDC 2 fault (F/CTL FCDC 2 FAULT condition) |
 | `fctl.flaps.attachSensorFault` | bool | output | read | `0` | Flap attach sensor (F/CTL FLAP ATTACH SENSOR condition) |
-| `fctl.flaps.fault` | bool | output | read | `0` | Flaps fault (F/CTL FLAPS FAULT condition) |
+| `fctl.flaps.fault` | bool | output | read | `1` | Flaps fault (F/CTL FLAPS FAULT condition) |
 | `fctl.flaps.locked` | bool | output | read | `0` | Flaps locked: wing tip brakes engaged (F/CTL FLAPS LOCKED condition) |
 | `fctl.flaps.tipBrakeFault` | bool | output | read | `0` | Flap wing tip brake fault (F/CTL FLAP TIP BRK FAULT condition) |
 | `fctl.groundSpoilers.fault` | bool | output | read | `0` | Ground spoiler function fault (F/CTL GND SPLR FAULT condition) |
@@ -6174,14 +6232,14 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `fctl.sec1.fault` | bool | output | read | `0` | SEC 1 fault as the computer reports it (failed, or in its power-up test, with the pb ON) |
 | `fctl.sec2.fault` | bool | output | read | `0` | SEC 2 fault as the computer reports it (failed, or in its power-up test, with the pb ON) |
 | `fctl.sec3.fault` | bool | output | read | `0` | SEC 3 fault as the computer reports it (failed, or in its power-up test, with the pb ON) |
-| `fctl.sfcc1.flapFault` | bool | output | read | `0` | SFCC 1 flap channel fault (F/CTL FLAP SYS 1 FAULT condition) |
-| `fctl.sfcc1.slatFault` | bool | output | read | `0` | SFCC 1 slat channel fault (F/CTL SLAT SYS 1 FAULT condition) |
-| `fctl.sfcc2.flapFault` | bool | output | read | `0` | SFCC 2 flap channel fault (F/CTL FLAP SYS 2 FAULT condition) |
-| `fctl.sfcc2.slatFault` | bool | output | read | `0` | SFCC 2 slat channel fault (F/CTL SLAT SYS 2 FAULT condition) |
+| `fctl.sfcc1.flapFault` | bool | output | read | `1` | SFCC 1 flap channel fault (F/CTL FLAP SYS 1 FAULT condition) |
+| `fctl.sfcc1.slatFault` | bool | output | read | `1` | SFCC 1 slat channel fault (F/CTL SLAT SYS 1 FAULT condition) |
+| `fctl.sfcc2.flapFault` | bool | output | read | `1` | SFCC 2 flap channel fault (F/CTL FLAP SYS 2 FAULT condition) |
+| `fctl.sfcc2.slatFault` | bool | output | read | `1` | SFCC 2 slat channel fault (F/CTL SLAT SYS 2 FAULT condition) |
 | `fctl.sidestickCapt.fault` | bool | output | read | `0` | Captain (left) sidestick fault (F/CTL L SIDESTICK FAULT condition) |
 | `fctl.sidestickFo.fault` | bool | output | read | `0` | F/O (right) sidestick fault (F/CTL R SIDESTICK FAULT condition) |
 | `fctl.sidestickPriority.fault` | bool | output | read | `0` | Sidestick priority fault (F/CTL SIDESTICK PRIORITY condition) |
-| `fctl.slats.fault` | bool | output | read | `0` | Slats fault (F/CTL SLATS FAULT condition) |
+| `fctl.slats.fault` | bool | output | read | `1` | Slats fault (F/CTL SLATS FAULT condition) |
 | `fctl.slats.locked` | bool | output | read | `0` | Slats locked: wing tip brakes engaged (F/CTL SLATS LOCKED condition) |
 | `fctl.slats.tipBrakeFault` | bool | output | read | `0` | Slat wing tip brake fault (F/CTL SLAT TIP BRK FAULT condition) |
 | `fctl.speedBrake2.fault` | bool | output | read | `0` | Speed brake 2 lever transducer fault (F/CTL SPD BRK 2 FAULT condition: to SEC 3) |
@@ -6189,8 +6247,8 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `fctl.speedBrakes.fault` | bool | output | read | `0` | Speed brake fault (F/CTL SPD BRK FAULT condition) |
 | `fctl.spoilers.fault` | bool | output | read | `0` | A spoiler fault (F/CTL SPLR FAULT condition; one aggregate for the ten spoilers) |
 | `fctl.ths.electricalControlLost` | bool | output | read | `0` | THS electrical control lost (F/CTL STABILIZER JAM condition) |
-| `fcu.channel1.fault` | bool | output | read | `0` | FCU channel 1 not healthy (failed or unpowered: AUTO FLT FCU 1 FAULT condition) |
-| `fcu.channel2.fault` | bool | output | read | `0` | FCU channel 2 not healthy (failed or unpowered: AUTO FLT FCU 2 FAULT condition) |
+| `fcu.channel1.fault` | bool | output | read | `1` | FCU channel 1 not healthy (failed or unpowered: AUTO FLT FCU 1 FAULT condition) |
+| `fcu.channel2.fault` | bool | output | read | `1` | FCU channel 2 not healthy (failed or unpowered: AUTO FLT FCU 2 FAULT condition) |
 | `fire.apu.bottleLowPressure` | bool | output | read | `0` | APU bottle pressure switch low |
 | `fire.apu.detFault` | bool | output | read | `0` | APU fire detection lost (APU FIRE DET FAULT condition) |
 | `fire.apu.loopA.fault` | bool | output | read | `0` | APU fire detection loop A fault (LOOP A FAULT condition: failed or unpowered) |
@@ -6219,20 +6277,20 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `fire.lavSmokeDet.fault` | bool | output | read | `0` | Lavatory smoke detection fault (SMOKE LAVATORY DET FAULT condition) |
 | `fmgc.gpsPositionDisagree` | bool | output | read | `0` | An FMGC in GPS PRIMARY away from GPS 1 or 2 (NAV FM/GPS POS DISAGREE condition; not in the first 15 s after lift-off) |
 | `fuel.apuLpValve.fault` | bool | output | read | `0` | APU fuel LP valve position disagrees with its command (FUEL APU LP VALVE FAULT condition) |
-| `fws.fwc1.fault` | bool | output | read | `0` | FWC 1 not computing (FWS FWC 1 FAULT condition) |
-| `fws.fwc2.fault` | bool | output | read | `0` | FWC 2 not computing (FWS FWC 2 FAULT condition) |
-| `fws.sdac1.fault` | bool | output | read | `0` | SDAC 1 not computing (FWS SDAC 1 FAULT condition: failure or supply) |
-| `fws.sdac2.fault` | bool | output | read | `0` | SDAC 2 not computing (FWS SDAC 2 FAULT condition) |
+| `fws.fwc1.fault` | bool | output | read | `1` | FWC 1 not computing (FWS FWC 1 FAULT condition) |
+| `fws.fwc2.fault` | bool | output | read | `1` | FWC 2 not computing (FWS FWC 2 FAULT condition) |
+| `fws.sdac1.fault` | bool | output | read | `1` | SDAC 1 not computing (FWS SDAC 1 FAULT condition: failure or supply) |
+| `fws.sdac2.fault` | bool | output | read | `1` | SDAC 2 not computing (FWS SDAC 2 FAULT condition) |
 | `gear.left.uplockLocked` | bool | output | read | `0` | left gear uplock hook locked (L/G GEAR UPLOCK FAULT with the gear downlocked) |
 | `gear.nose.uplockLocked` | bool | output | read | `0` | nose gear uplock hook locked (L/G GEAR UPLOCK FAULT with the gear downlocked) |
 | `gear.right.uplockLocked` | bool | output | read | `0` | right gear uplock hook locked (L/G GEAR UPLOCK FAULT with the gear downlocked) |
-| `gpws.terrStby` | bool | output | read | `1` | Predictive terrain functions on standby (EGPWS: TERR on, an input missing or invalid: FM position, position accuracy LOW, ADR) |
-| `gpws.terrStbyMemo` | bool | output | read | `1` | TERR STBY memo condition (gpws.terrStby, EGPWS powered; hidden high above the terrain with only the position missing) |
+| `gpws.terrStby` | bool | output | read | `0` | Predictive terrain functions on standby (EGPWS: TERR on, an input missing or invalid: FM position, position accuracy LOW, ADR) |
+| `gpws.terrStbyMemo` | bool | output | read | `0` | TERR STBY memo condition (gpws.terrStby, EGPWS powered; hidden high above the terrain with only the position missing) |
 | `hyd.blueElecPump.overheat` | bool | output | read | `0` | Blue electric pump overheat (HYD B ELEC PUMP OVHT condition) |
 | `hyd.rat.fault` | bool | output | read | `0` | RAT fault (HYD RAT FAULT condition) |
 | `hyd.yellowElecPump.overheat` | bool | output | read | `0` | Yellow electric pump overheat (HYD Y ELEC PUMP OVHT condition) |
-| `lg.lgciu1.fault` | bool | output | read | `0` | LGCIU 1 fault (L/G LGCIU 1 FAULT condition) |
-| `lg.lgciu2.fault` | bool | output | read | `0` | LGCIU 2 fault (L/G LGCIU 2 FAULT condition) |
+| `lg.lgciu1.fault` | bool | output | read | `1` | LGCIU 1 fault (L/G LGCIU 1 FAULT condition) |
+| `lg.lgciu2.fault` | bool | output | read | `1` | LGCIU 2 fault (L/G LGCIU 2 FAULT condition) |
 | `lg.uplockFault` | bool | output | read | `0` | An uplock engaged with its gear downlocked (L/G GEAR UPLOCK FAULT condition) |
 | `press.cpc1.fault` | bool | output | read | `0` | Cabin pressure controller 1 fault (CAB PR SYS 1 FAULT condition) |
 | `press.cpc2.fault` | bool | output | read | `0` | Cabin pressure controller 2 fault (CAB PR SYS 2 FAULT condition) |
@@ -6295,7 +6353,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `atsaw.trafCapt` | bool | switch | write | `0` | ATSAW symbols on the captain's ND (MCDU TRAFFIC LIST TRAF ON / TRAF OFF; off at power-up) |
 | `atsaw.trafFo` | bool | switch | write | `0` | ATSAW symbols on the first officer's ND (MCDU TRAFFIC LIST TRAF ON / TRAF OFF; off at power-up) |
 | `atsaw.trafficCount` | int | output | read | `0` | Traffic received with ADS-B data (the MCDU TRAFFIC LIST) |
-| `tcas.mode` | int | output | read | `1` | TCAS operating mode: 0 = off / failed, 1 = STBY, 2 = TA ONLY, 3 = TA/RA |
+| `tcas.mode` | int | output | read | `0` | TCAS operating mode: 0 = off / failed, 1 = STBY, 2 = TA ONLY, 3 = TA/RA |
 | `tcas.ra` | bool | output | read | `0` | A resolution advisory is active |
 | `tcas.ta` | bool | output | read | `0` | A traffic advisory is present |
 | `tcas.test` | bool | output | read | `0` | TCAS test in progress |
