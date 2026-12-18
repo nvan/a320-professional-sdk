@@ -1,6 +1,6 @@
 # Datarefs
 
-Every dataref of NVAN A320 Professional (5142), grouped by panel or system. Generated from Systems' catalog;
+Every dataref of NVAN A320 Professional (5145), grouped by panel or system. Generated from Systems' catalog;
 a running Systems lists the same at `http://<address>:8080/api` and over the WebSocket (`{"op":"catalog"}`).
 
 Access: **read** (only Systems writes it), **write** (a plugin or client may write it), **momentary** (a
@@ -23,6 +23,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 - [ATSU](#atsu) (7)
 - [Audio management (AMU)](#audio-management-amu) (70)
 - [Cabin / PURSER panel](#cabin--purser-panel) (1)
+- [Cabin effects](#cabin-effects) (2)
 - [CIDS / Cabin](#cids--cabin) (16)
 - [CIDS / FAP (cabin)](#cids--fap-cabin) (68)
 - [Circuit breakers / 105VU](#circuit-breakers--105vu) (16)
@@ -65,7 +66,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 - [Failures / Engines (IAE)](#failures--engines-iae) (28)
 - [Failures / Engines (LEAP)](#failures--engines-leap) (53)
 - [Failures / FCU](#failures--fcu) (2)
-- [Failures / Fire](#failures--fire) (52)
+- [Failures / Fire](#failures--fire) (53)
 - [Failures / Flight controls](#failures--flight-controls) (76)
 - [Failures / FMGC](#failures--fmgc) (4)
 - [Failures / Fuel](#failures--fuel) (36)
@@ -332,11 +333,11 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `aircond.pack1.bypassValve` | float | output | read | `1` | PACK 1 bypass (temperature control) valve position (0 cold, closed .. 1 hot, open) |
 | `aircond.pack1.flowRatio` | float | output | read | `0` | PACK 1 flow as a fraction of the nominal flow (0.5675 kg/s = 1; LO 0.8, NORM 1.0, HI 1.2, single pack or APU bleed 1.2) |
 | `aircond.pack1.flowValve` | float | output | read | `0` | PACK 1 flow control valve position (0 closed .. 1 open; 2 s travel) |
-| `aircond.pack1.ramInlet` | float | output | read | `0.94` | PACK 1 ram air inlet flap position (0 closed .. 1 open) |
+| `aircond.pack1.ramInlet` | float | output | read | `0.2` | PACK 1 ram air inlet flap position (0 closed .. 1 open) |
 | `aircond.pack2.bypassValve` | float | output | read | `1` | PACK 2 bypass (temperature control) valve position (0 cold, closed .. 1 hot, open) |
 | `aircond.pack2.flowRatio` | float | output | read | `0` | PACK 2 flow as a fraction of the nominal flow (0.5675 kg/s = 1; LO 0.8, NORM 1.0, HI 1.2, single pack or APU bleed 1.2) |
 | `aircond.pack2.flowValve` | float | output | read | `0` | PACK 2 flow control valve position (0 closed .. 1 open; 2 s travel) |
-| `aircond.pack2.ramInlet` | float | output | read | `0.94` | PACK 2 ram air inlet flap position (0 closed .. 1 open) |
+| `aircond.pack2.ramInlet` | float | output | read | `0.2` | PACK 2 ram air inlet flap position (0 closed .. 1 open) |
 | `aircond.ramAirValve` | float | output | read | `0` | Emergency RAM AIR inlet position (0 closed .. 1 open) |
 | `bleed.eng1.hpValve` | float | output | read | `0` | ENG 1 HP valve position (0 closed .. 1 open) |
 | `bleed.eng1.prv` | float | output | read | `0` | ENG 1 bleed valve (pressure regulating valve) position (0 closed .. 1 open) |
@@ -347,12 +348,12 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `press.safetyValve` | float | output | read | `0` | Cabin safety valves position (the most open of the two; 0 closed .. 1 open) |
 | `press.safetyValve1` | float | output | read | `0` | Cabin safety valve 1 position (0 closed .. 1 open; opens at 8.6 psi or -1 psi ΔP; held open by failure PRESS.SAFETY_VALVE1_OPEN) |
 | `press.safetyValve2` | float | output | read | `0` | Cabin safety valve 2 position (0 closed .. 1 open; opens at 8.6 psi or -1 psi ΔP; held open by failure PRESS.SAFETY_VALVE2_OPEN) |
-| `vent.aircondInletValve` | float | output | read | `0.08` | Avionics ventilation air conditioning inlet valve position (air conditioning air to the avionics bay; 0 closed .. 1 open) |
+| `vent.aircondInletValve` | float | output | read | `1` | Avionics ventilation air conditioning inlet valve position (air conditioning air to the avionics bay; 0 closed .. 1 open) |
 | `vent.ductTempC` | float | output | read | `15` | Avionics duct temperature (°C, ESTIMATED model: the air entering the equipment plus its heat); the A320neo AEVC opens the skin valves on ground at 40 °C or above |
-| `vent.extractValve` | float | output | read | `0.08` | Avionics ventilation skin air outlet (extract) valve position (0 closed .. 1 open; 0.15 partially open) |
+| `vent.extractValve` | float | output | read | `0.15` | Avionics ventilation skin air outlet (extract) valve position (0 closed .. 1 open; 0.15 partially open) |
 | `vent.inletValve` | float | output | read | `0` | Avionics ventilation skin air inlet valve position (0 closed .. 1 open) |
 | `vent.skinExchInletBypassValve` | float | output | read | `0` | Avionics ventilation skin exchange inlet bypass valve position (to the cargo underfloor; 0 closed .. 1 open) |
-| `vent.skinExchIsolationValve` | float | output | read | `0.08` | Avionics ventilation skin exchange isolation valve position (skin heat exchanger connected; 0 closed .. 1 open) |
+| `vent.skinExchIsolationValve` | float | output | read | `1` | Avionics ventilation skin exchange isolation valve position (skin heat exchanger connected; 0 closed .. 1 open) |
 | `vent.skinExchOutletBypassValve` | float | output | read | `0` | Avionics ventilation skin exchange outlet bypass valve position (from the avionics bay; 0 closed .. 1 open) |
 
 ## Air systems (indications)
@@ -583,6 +584,13 @@ for texts, else what a running Systems reported when the list was made (cold and
 | Dataref | Type | Kind | Access | Sample value | Description |
 | --- | --- | --- | --- | --- | --- |
 | `cabin.purser.lightEmer` | bool | pushbutton | write | `0` | LIGHT EMER pb on the purser's panel (1 = pressed) |
+
+## Cabin effects
+
+| Dataref | Type | Kind | Access | Sample value | Description |
+| --- | --- | --- | --- | --- | --- |
+| `cabin.effects.fog` | int | output | read | `0` | Fog in the cabin for a home cockpit fogger: 1 while the air condenses after a rapid decompression (a few seconds), else 0 |
+| `cabin.effects.smoke` | int | output | read | `0` | Smoke in the cockpit for a home cockpit smoke machine: 0 none, 1 medium (e.g. avionics smoke), 2 high (dense smoke, visibility under 1 m) |
 
 ## CIDS / Cabin
 
@@ -1421,9 +1429,9 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `elec.apuGen.loadPercent` | float | output | read | `0` | APU GEN load (%, ELEC page) |
 | `elec.apuGen.volts` | float | output | read | `0` | APU GEN voltage (V, ELEC page) |
 | `elec.bat1.amps` | float | output | read | `0` | BAT 1 current (A, ELEC page; + discharging, − charging, 0 with its contactor open) |
-| `elec.bat1.volts` | float | output | read | `26.326` | BAT 1 voltage (V, ELEC page) |
+| `elec.bat1.volts` | float | output | read | `26.324` | BAT 1 voltage (V, ELEC page) |
 | `elec.bat2.amps` | float | output | read | `0` | BAT 2 current (A, ELEC page; + discharging, − charging, 0 with its contactor open) |
-| `elec.bat2.volts` | float | output | read | `26.326` | BAT 2 voltage (V, ELEC page) |
+| `elec.bat2.volts` | float | output | read | `26.324` | BAT 2 voltage (V, ELEC page) |
 | `elec.emerGen.hz` | float | output | read | `0` | EMER GEN frequency (Hz, ELEC page) |
 | `elec.emerGen.volts` | float | output | read | `0` | EMER GEN voltage (V, ELEC page) |
 | `elec.essTr.amps` | float | output | read | `0` | ESS TR current (A, ELEC page) |
@@ -2551,6 +2559,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `failures.fire.apuUnextinguishable` | bool | failure | write | `0` | APU fire, not extinguishable (still burning after the agent) |
 | `failures.fire.avionicsSmoke` | bool | failure | write | `0` | Smoke in the avionics ventilation extraction duct (AVIONICS SMOKE) |
 | `failures.fire.avionicsSmokeDet` | bool | failure | write | `0` | Avionics smoke detector failed (no detection) |
+| `failures.fire.cabinSmokeDense` | bool | failure | write | `0` | Dense smoke filling the cockpit and the cabin, source not identified (no detection, no alert): visibility under 1 m |
 | `failures.fire.cargoAftDetA` | bool | failure | write | `0` | Aft cargo smoke detectors, channel 1 loop, failed |
 | `failures.fire.cargoAftDetB` | bool | failure | write | `0` | Aft cargo smoke detectors, channel 2 loop, failed |
 | `failures.fire.cargoAftSmoke` | bool | failure | write | `0` | Smoke in the aft cargo compartment (SMOKE AFT CARGO SMOKE) |
@@ -3734,7 +3743,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `ground.pushback.stop` | bool | service | write | `0` | Pushback: stop now (the tug brakes, then waits for the parking brake and disconnects; written back to 0) |
 | `ground.pushback.taxiway` | string | service | read | `""` | Pushback: name of the taxi line, when the scenery gives one |
 | `ground.ratStow` | bool | service | momentary | `0` | Stow the RAT (on ground only; 1 while stowing) |
-| `ground.wheelChange` | bool | service | momentary | `0` | Maintenance: change every deflated or burst wheel (on ground; clears the tire failures, the new wheels' brakes cooled) |
+| `ground.wheelChange` | bool | service | momentary | `0` | Maintenance: change every wheel, deflated, burst or intact (on ground; clears the tire failures; the new wheels' brakes and rims at the ambient temperature) |
 | `ground.yellowHandPump` | bool | service | write | `0` | Yellow hydraulic hand pump being worked (cargo doors without the yellow electric pump; 1 while pumping) |
 
 ## Ground services / Fuel
@@ -4712,7 +4721,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `overhead.rcdr.cvrErase.pressed` | bool | pushbutton | momentary | `0` | CVR ERASE pushbutton (momentary; held 2 s on the ground with the parking brake on) |
 | `overhead.rcdr.cvrTest.pressed` | bool | pushbutton | momentary | `0` | CVR TEST pushbutton (momentary; held: test tone with the CVR on and the parking brake on) |
 | `overhead.rcdr.gndCtl.on` | bool | light | read | `0` | RCDR GND CTL blue ON light |
-| `overhead.rcdr.gndCtl.pressed` | bool | pushbutton | write | `0` | RCDR GND CTL pb-sw (1 = ON: recorders started on the ground; reverts to 0 = AUTO after engine start or a supply loss) |
+| `overhead.rcdr.gndCtl.pressed` | bool | pushbutton | momentary | `0` | RCDR GND CTL pushbutton (momentary; each press alternates ON / AUTO, ON shown by overhead.rcdr.gndCtl.on; back to AUTO after engine start or a supply loss) |
 
 ## Overhead / READING LT
 
