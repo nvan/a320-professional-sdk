@@ -1,6 +1,6 @@
 # Datarefs
 
-Every dataref of NVAN A320 Professional (5145), grouped by panel or system. Generated from Systems' catalog;
+Every dataref of NVAN A320 Professional (5149), grouped by panel or system. Generated from Systems' catalog;
 a running Systems lists the same at `http://<address>:8080/api` and over the WebSocket (`{"op":"catalog"}`).
 
 Access: **read** (only Systems writes it), **write** (a plugin or client may write it), **momentary** (a
@@ -18,14 +18,14 @@ for texts, else what a running Systems reported when the list was made (cold and
 - [Air systems (indications)](#air-systems-indications) (23)
 - [Aircraft](#aircraft) (13)
 - [Aircraft (sound sources)](#aircraft-sound-sources) (22)
-- [Aircraft options](#aircraft-options) (39)
+- [Aircraft options](#aircraft-options) (40)
 - [APU (indications)](#apu-indications) (14)
 - [ATSU](#atsu) (7)
 - [Audio management (AMU)](#audio-management-amu) (70)
 - [Cabin / PURSER panel](#cabin--purser-panel) (1)
 - [Cabin effects](#cabin-effects) (2)
 - [CIDS / Cabin](#cids--cabin) (16)
-- [CIDS / FAP (cabin)](#cids--fap-cabin) (68)
+- [CIDS / FAP (cabin)](#cids--fap-cabin) (70)
 - [Circuit breakers / 105VU](#circuit-breakers--105vu) (16)
 - [Circuit breakers / 106VU](#circuit-breakers--106vu) (14)
 - [Circuit breakers / 121VU](#circuit-breakers--121vu) (189)
@@ -215,7 +215,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 - [State (values)](#state-values) (25)
 - [Surveillance](#surveillance) (15)
 - [Water / waste](#water--waste) (4)
-- [Weather radar](#weather-radar) (6)
+- [Weather radar](#weather-radar) (7)
 
 ## ADIRS (parameters)
 
@@ -333,11 +333,11 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `aircond.pack1.bypassValve` | float | output | read | `1` | PACK 1 bypass (temperature control) valve position (0 cold, closed .. 1 hot, open) |
 | `aircond.pack1.flowRatio` | float | output | read | `0` | PACK 1 flow as a fraction of the nominal flow (0.5675 kg/s = 1; LO 0.8, NORM 1.0, HI 1.2, single pack or APU bleed 1.2) |
 | `aircond.pack1.flowValve` | float | output | read | `0` | PACK 1 flow control valve position (0 closed .. 1 open; 2 s travel) |
-| `aircond.pack1.ramInlet` | float | output | read | `0.2` | PACK 1 ram air inlet flap position (0 closed .. 1 open) |
+| `aircond.pack1.ramInlet` | float | output | read | `0.96` | PACK 1 ram air inlet flap position (0 closed .. 1 open) |
 | `aircond.pack2.bypassValve` | float | output | read | `1` | PACK 2 bypass (temperature control) valve position (0 cold, closed .. 1 hot, open) |
 | `aircond.pack2.flowRatio` | float | output | read | `0` | PACK 2 flow as a fraction of the nominal flow (0.5675 kg/s = 1; LO 0.8, NORM 1.0, HI 1.2, single pack or APU bleed 1.2) |
 | `aircond.pack2.flowValve` | float | output | read | `0` | PACK 2 flow control valve position (0 closed .. 1 open; 2 s travel) |
-| `aircond.pack2.ramInlet` | float | output | read | `0.2` | PACK 2 ram air inlet flap position (0 closed .. 1 open) |
+| `aircond.pack2.ramInlet` | float | output | read | `0.96` | PACK 2 ram air inlet flap position (0 closed .. 1 open) |
 | `aircond.ramAirValve` | float | output | read | `0` | Emergency RAM AIR inlet position (0 closed .. 1 open) |
 | `bleed.eng1.hpValve` | float | output | read | `0` | ENG 1 HP valve position (0 closed .. 1 open) |
 | `bleed.eng1.prv` | float | output | read | `0` | ENG 1 bleed valve (pressure regulating valve) position (0 closed .. 1 open) |
@@ -348,12 +348,12 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `press.safetyValve` | float | output | read | `0` | Cabin safety valves position (the most open of the two; 0 closed .. 1 open) |
 | `press.safetyValve1` | float | output | read | `0` | Cabin safety valve 1 position (0 closed .. 1 open; opens at 8.6 psi or -1 psi ΔP; held open by failure PRESS.SAFETY_VALVE1_OPEN) |
 | `press.safetyValve2` | float | output | read | `0` | Cabin safety valve 2 position (0 closed .. 1 open; opens at 8.6 psi or -1 psi ΔP; held open by failure PRESS.SAFETY_VALVE2_OPEN) |
-| `vent.aircondInletValve` | float | output | read | `1` | Avionics ventilation air conditioning inlet valve position (air conditioning air to the avionics bay; 0 closed .. 1 open) |
+| `vent.aircondInletValve` | float | output | read | `0.06` | Avionics ventilation air conditioning inlet valve position (air conditioning air to the avionics bay; 0 closed .. 1 open) |
 | `vent.ductTempC` | float | output | read | `15` | Avionics duct temperature (°C, ESTIMATED model: the air entering the equipment plus its heat); the A320neo AEVC opens the skin valves on ground at 40 °C or above |
-| `vent.extractValve` | float | output | read | `0.15` | Avionics ventilation skin air outlet (extract) valve position (0 closed .. 1 open; 0.15 partially open) |
+| `vent.extractValve` | float | output | read | `0.06` | Avionics ventilation skin air outlet (extract) valve position (0 closed .. 1 open; 0.15 partially open) |
 | `vent.inletValve` | float | output | read | `0` | Avionics ventilation skin air inlet valve position (0 closed .. 1 open) |
 | `vent.skinExchInletBypassValve` | float | output | read | `0` | Avionics ventilation skin exchange inlet bypass valve position (to the cargo underfloor; 0 closed .. 1 open) |
-| `vent.skinExchIsolationValve` | float | output | read | `1` | Avionics ventilation skin exchange isolation valve position (skin heat exchanger connected; 0 closed .. 1 open) |
+| `vent.skinExchIsolationValve` | float | output | read | `0.06` | Avionics ventilation skin exchange isolation valve position (skin heat exchanger connected; 0 closed .. 1 open) |
 | `vent.skinExchOutletBypassValve` | float | output | read | `0` | Avionics ventilation skin exchange outlet bypass valve position (from the avionics bay; 0 closed .. 1 open) |
 
 ## Air systems (indications)
@@ -392,7 +392,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `aircraft.catalogCount` | int | output | read | `0` | Installed variant / livery combinations the simulator reported |
 | `aircraft.catalogRevision` | int | output | read | `0` | Raised by every new catalog of installed variants and liveries from the simulator (the IOS fetches it again) |
 | `aircraft.changing` | bool | output | read | `0` | An aircraft variant / livery change is under way (until the simulator shows it loaded or refuses it) |
-| `aircraft.draims` | bool | output | read | `1` | Cockpit radio / audio equipment of the loaded variant: 1 = DRAIMS (aural alerts in the headsets too; Displays shows the DRAIMS panels), 0 = classic RMPs, ACPs and ATC/TCAS panel (aural alerts on the loudspeakers only) |
+| `aircraft.draims` | bool | output | read | `0` | Cockpit radio / audio equipment of the loaded variant: 1 = DRAIMS (aural alerts in the headsets too; Displays shows the DRAIMS panels), 0 = classic RMPs, ACPs and ATC/TCAS panel (aural alerts on the loudspeakers only) |
 | `aircraft.engineType` | int | output | read | `1` | Engine type of the loaded variant (1 = CFM56-5B, 2 = IAE V2500-A5, 3 = CFM LEAP-1A), from the simulator model |
 | `aircraft.livery` | string | output | read | `""` | Livery the simulator has loaded (its folder in the aircraft's liveries/; empty: the variant's own paint) |
 | `aircraft.liveryName` | string | output | read | `""` | Name of the loaded livery (its nvan-livery.json name, else the folder name; Default: the variant's own paint) |
@@ -446,23 +446,23 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `ddrmi.vorOnly` | bool | service | write | `0` | DDRMI type (aircraft option saved in systems.json): 0 = VOR/ADF (selectors for each pointer), 1 = VOR-only (both pointers always VOR 1 / VOR 2, no selectors) |
 | `efis.qfe.installed` | bool | service | write | `0` | QFE BARO setting option (aircraft option saved in systems.json, off by default): the BARO knob push alternates QNH and QFE; PFD "QFE" and heights above the field; FMGC and EGPWS QFE pin program |
 | `elec.acEssFeedAuto` | bool | service | write | `1` | AC ESS FEED auto switching (aircraft option saved in systems.json): 1 = installed (AC BUS 2 supplies the AC ESS BUS automatically when AC BUS 1 is lost), 0 = not installed (the crew selects AC ESS FEED ALTN) |
-| `fac.stopRudderInputPfd.installed` | bool | service | write | `0` | STOP RUDDER INPUT PFD message (aircraft option saved in systems.json; mod 31-1482, Iberia FCOM 2026 DSC-31-40 00024316.0004001: MSN 02736-02756, 06244-06328 and the A320neo, required there; off on the ceo by default: MSN 01516-02242): with the FAC's STOP RUDDER INPUT the red PFD message and the MASTER WARNING light besides the synthetic voice (the voice alone without it, every aircraft) |
-| `fac.vfeNext20000.installed` | bool | service | write | `0` | VFE NEXT display altitude (aircraft option saved in systems.json; Iberia FCOM 2026 DSC-31-40 VFE NEXT: "below 15 000 ft or 20 000 ft depending upon the FAC standard"): 0 below 15 000 ft (default), 1 below 20 000 ft |
-| `fg.alphaFloorNoTogaLock.installed` | bool | service | write | `0` | Alpha floor without TOGA LK (aircraft option saved in systems.json; Iberia FCOM 2026 DSC-22_30-50-50 00025394.0002001, MSN 06244-06328 and the A320neo, required there; off on the ceo by default: TOGA LK, 00025394.0001001, MSN 01021-05692): once the alpha floor conditions are gone and the speed is above VLS, manual thrust (A/THR not active before) or the A/THR mode of the AP/FD (active before). Off: TOGA LK until the A/THR is disconnected |
+| `fac.stopRudderInputPfd.installed` | bool | service | write | `0` | STOP RUDDER INPUT PFD message (aircraft option saved in systems.json; mod 31-1482, FCOM DSC-31-40 00024316.0004001: MSN 02736-02756, 06244-06328 and the A320neo, required there; off on the ceo by default: MSN 01516-02242): with the FAC's STOP RUDDER INPUT the red PFD message and the MASTER WARNING light besides the synthetic voice (the voice alone without it, every aircraft) |
+| `fac.vfeNext20000.installed` | bool | service | write | `0` | VFE NEXT display altitude (aircraft option saved in systems.json; FCOM DSC-31-40 VFE NEXT: "below 15 000 ft or 20 000 ft depending upon the FAC standard"): 0 below 15 000 ft (default), 1 below 20 000 ft |
+| `fg.alphaFloorNoTogaLock.installed` | bool | service | write | `0` | Alpha floor without TOGA LK (aircraft option saved in systems.json; FCOM DSC-22_30-50-50 00025394.0002001, MSN 06244-06328 and the A320neo, required there; off on the ceo by default: TOGA LK, 00025394.0001001, MSN 01021-05692): once the alpha floor conditions are gone and the speed is above VLS, manual thrust (A/THR not active before) or the A/THR mode of the AP/FD (active before). Off: TOGA LK until the A/THR is disconnected |
 | `fg.apFdTcas.installed` | bool | service | write | `1` | AP/FD TCAS mode installed (aircraft option; fitted on both by default): the AP / FDs fly a TCAS RA (TCAS FMA mode). Off: no TCAS mode, the crew flies the RA by hand (AP off, both FDs off); the TCAS voices and PFD RA indications are the same |
-| `fg.athrOverspeed.installed` | bool | service | write | `0` | A/THR in overspeed (aircraft option saved in systems.json; Iberia FCOM 2026 DSC-22_30-50-30 00025631.0001001 / 00025848.0001001, MSN 06244-06328 and the A320neo, required there; off on the ceo by default: MSN 01516-02242): above 400 ft RA, beyond VMAX + 5 kt clean or VMAX + 9 kt with slats / flaps, the A/THR arms (triple click) and, active, targets the lowest of the speed bug, VMAX - 5 kt clean, VMAX with slats / flaps; SPEED / MACH with a flashing amber box; LVR CLB / LVR MCT inhibited |
+| `fg.athrOverspeed.installed` | bool | service | write | `0` | A/THR in overspeed (aircraft option saved in systems.json; FCOM DSC-22_30-50-30 00025631.0001001 / 00025848.0001001, MSN 06244-06328 and the A320neo, required there; off on the ceo by default: MSN 01516-02242): above 400 ft RA, beyond VMAX + 5 kt clean or VMAX + 9 kt with slats / flaps, the A/THR arms (triple click) and, active, targets the lowest of the speed bug, VMAX - 5 kt clean, VMAX with slats / flaps; SPEED / MACH with a flashing amber box; LVR CLB / LVR MCT inhibited |
 | `fg.fmaEnhancement.installed` | bool | service | write | `1` | FMA enhancement function installed (aircraft option, mod P7790; fitted on both by default): most FG mode reversions give the triple click at once, the new mode boxed and the FD bars flashing for 10 s (2026 FCOM DSC-22_30-40). Off: the 2019 FCOM alerts, a 5 s confirmation before the triple click |
 | `fire.setwa.installed` | bool | service | write | `0` | Single engine taxi without APU (SETWA, aircraft option saved in systems.json): 0 not fitted (default: on batteries only the engine fire bottles 2 are lost with DC BUS 2), 1 fitted (the bottle 2 squibs keep a battery supply while AC BUS 1 and AC BUS 2 are both lost) |
 | `fmgc.fls.installed` | bool | service | write | `0` | FLS function in the FMS installed (equipment item; the A320neo's, off on the ceo): F-LOC / F-G/S on the FLS beam of a non-precision approach |
 | `footHeating.type` | int | service | write | `0` | Cockpit foot heating fitted, one choice (equipment piece): 0 none, 1 pedal foot warmer (FOOT WARMER switches on 301VU / 500VU), 2 cockpit foot heaters (HEATER CAPT / F/O on the AIR COND panel). A320ceo: none by default; A320neo: the heaters by default. The foot warmer is refused while ATSAW is fitted (the TRAFFIC SELECTOR's place); fitting ATSAW with the warmer chosen gives the heaters. footWarmer.installed / aircond.footHeaters.installed are its views |
 | `footWarmer.installed` | bool | service | write | `0` | Pedal foot warmer installed (footHeating.type 1; not on our ceo or neo; one foot heating: fitting it removes the foot heaters): FOOT WARMER ON/OFF switches on 301VU / 500VU in the TRAFFIC SELECTORs' place, so not with ATSAW (a write of 1 with atsaw.installed is refused; fitting ATSAW gives the foot heaters), C/B FOOT WARMER 1DR |
 | `fuel.centerTransfer.installed` | bool | service | write | `0` | Centre tank transfer installed (aircraft option, mod J3527: the late A320ceo, the A320neo's, required there): the centre tank fuel goes to the inner tanks through two transfer valves and jet pumps (CTR TK L XFR / R XFR pbs, MODE SEL) instead of the CTR TK PUMP 1 / 2 feeding the engines |
-| `fuel.inerting.installed` | bool | service | write | `1` | Fuel tank inerting system installed (aircraft option saved in systems.json; 2019 FCOM DSC-28-10-90 "Applicable to: ALL", fitted by default; off: the Iberia 2026 FCOM's MSN 01516, 01809, 02225-02242 without it): makes oxygen-depleted air for the centre tank from engine bleed air with an engine running (fuel.inerting.active); FUEL INERTING SYS FAULT |
+| `fuel.inerting.installed` | bool | service | write | `1` | Fuel tank inerting system installed (aircraft option saved in systems.json; 2019 FCOM DSC-28-10-90 "Applicable to: ALL", fitted by default; off: the 2026 FCOM's MSN 01516, 01809, 02225-02242 without it): makes oxygen-depleted air for the centre tank from engine bleed air with an engine running (fuel.inerting.active); FUEL INERTING SYS FAULT |
 | `isis.hpaOnly` | bool | service | write | `0` | ISIS BARO (aircraft option): 0 hPa/inHg (default: hPa and inHg values, the BARO knob steps 0.01 inHg), 1 hPa only (the hPa value in the same place, no inHg, the BARO knob steps 1 hPa) |
 | `oans.installed` | bool | service | write | `1` | OANS (On-board Airport Navigation System: the airport moving map on the ND, EFIS range selector ZOOM, the cursor control devices) installed (aircraft option saved in systems.json, on by default) |
 | `overhead.adirs.cdu.installed` | bool | service | write | `0` | ADIRS panel variant (aircraft option saved in systems.json): 0 = the panel without CDU (2019 FCOM: IR pbs FAULT/OFF), 1 = the older panel with the ADIRS CDU (2006 FCOM 1.34.10: display, DATA and SYS selectors, keyboard, IR lights FAULT/ALIGN) |
 | `oxygen.secondBottle.installed` | bool | service | write | `0` | Fixed second cockpit oxygen bottle installed (equipment item; the A320neo's): CAPT and F/O bottles, two pressures on the SD DOOR/OXY page |
-| `pfd.metricAlt.installed` | bool | service | write | `0` | PFD metric altitude (aircraft option saved in systems.json; Iberia FCOM 2026 DSC-31-40 METRIC ALTITUDE INDICATION, MSN 03209, mods 22-1269 / 31-1132 "DMC - display altitude in metric units on the PFD"; off by default, not in the 2019 FCOM): with the FCU METRIC ALT pb, the PFDs also show the altitude (green, in a yellow box under the baro reference) and the altitude target (blue / magenta, above the altitude scale) in meters. Off: METRIC ALT on the ECAM only |
+| `pfd.metricAlt.installed` | bool | service | write | `0` | PFD metric altitude (aircraft option saved in systems.json; FCOM DSC-31-40 METRIC ALTITUDE INDICATION, MSN 03209, mods 22-1269 / 31-1132 "DMC - display altitude in metric units on the PFD"; off by default, not in the 2019 FCOM): with the FCU METRIC ALT pb, the PFDs also show the altitude (green, in a yellow box under the baro reference) and the altitude target (blue / magenta, above the altitude scale) in meters. Off: METRIC ALT on the ECAM only |
 | `radio.gls.installed` | bool | service | write | `0` | GLS (GBAS landing system) installed (aircraft option saved in systems.json, off by default: not on the aircraft of the 2019 FCOM): MMR GLS channels, GLS approaches with LOC / G/S and the FMA AUTOLAND capability |
 | `radio.hf2.installed` | bool | service | write | `1` | Second HF transceiver installed (aircraft option; fitted on both airframes by default, HF 1 always fitted): the RMP HF 2 key, the ACP HF 2 transmission key and reception knob, C/B 1RE2 (121VU L13). Off: HF 2 keys inert, a blanking plug at the C/B |
 | `rcdr.cvr.recordingTimeOption` | int | service | write | `120` | CVR recording time (aircraft option), minutes: 120 CVR 120 min (default: keeps the last 2 h; CVR TEST: a short tone, then a beep every 4 s while held), 30 CVR 30 min (CVR TEST: a continuous tone while held). Another value is taken as the nearest of the two |
@@ -472,6 +472,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `signs.seatBeltsAuto.installed` | bool | service | write | `0` | SEAT BELTS switch with an AUTO position (aircraft option saved in systems.json): 0 OFF / ON (default, the photographed 25VU: overhead.signs.seatBelts 1 and 2 are both ON), 1 OFF / AUTO / ON (1 AUTO: the signs on with the gear down-locked or the slats extended) |
 | `wheel.tpis.installed` | bool | service | write | `0` | Tire pressure indicating system installed (aircraft option saved in systems.json): WHEEL page tire pressures, WHEEL TYRE LO PR |
 | `wxr.hazard.installed` | bool | service | write | `0` | Weather radar hazard prediction installed (equipment item; the A320neo's): the WX+T+HZD mode and the hazard predictions on the ND |
+| `wxr.weatherAhead.installed` | bool | service | write | `0` | Weather radar WEATHER AHEAD function (aircraft option saved in systems.json; FCOM DSC-34-SURV-30-30 00016722.0001001, the A320neo and MSN 06244, required on the neo; off on the ceo by default): with the radar on, yellow or red weather or turbulence 3 min ahead within 2 NM of the track and 4 000 ft of the flight path gives an amber WEATHER AHEAD on both NDs above 1 500 ft, and above 2 500 ft the WEATHER AHEAD aural when no ND shows the radar picture |
 
 ## APU (indications)
 
@@ -508,7 +509,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 
 | Dataref | Type | Kind | Access | Sample value | Description |
 | --- | --- | --- | --- | --- | --- |
-| `amu.auralsInHeadset` | bool | output | read | `1` | Aural alerts also in the crew headsets (the loaded variant has DRAIMS, aircraft.draims; classic RMP / ACP aircraft: loudspeakers only) |
+| `amu.auralsInHeadset` | bool | output | read | `0` | Aural alerts also in the crew headsets (the loaded variant has DRAIMS, aircraft.draims; classic RMP / ACP aircraft: loudspeakers only) |
 | `amu.capt.acp` | int | output | read | `1` | Captain: ACP in use (1..3; 0 = none: ACP 3 taken by AUDIO SWITCHING) |
 | `amu.capt.adf1` | float | output | read | `0` | Captain headset: ADF 1 reception gain (0..1; 0 = not selected, lost or not received) |
 | `amu.capt.adf2` | float | output | read | `0` | Captain headset: ADF 2 reception gain (0..1; 0 = not selected, lost or not received) |
@@ -642,6 +643,8 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `cids.fap.lights.fwdEntry` | int | rotary | write | `0` | FAP CABIN LIGHTING, FWD ENTRY zone (0 OFF, 1 DIM 2, 2 DIM 1, 3 BRT) |
 | `cids.fap.lightsMain` | bool | pushbutton | momentary | `0` | FAP LIGHTS MAIN ON/OFF key: every cabin lighting zone (cabin, FWD / AFT ENTRY) OFF when one is lit, else all BRT (1 = pressed) |
 | `cids.fap.mainLights` | int | rotary | write | `0` | FAP CABIN LIGHTING, main cabin zone (0 OFF, 1 DIM 2, 2 DIM 1, 3 BRT) |
+| `cids.fap.nonSmokerAircraft` | bool | switch | write | `1` | FAP CABIN PROGRAMMING NON SMOKER A/C (saved): the cabin is programmed for a non smoking flight, the NO SMOKING signs always on with the NO SMOKING switch at AUTO (not with the NO PED option) |
+| `cids.fap.nonSmokerBoundaryRow` | int | rotary | write | `29` | FAP CABIN PROGRAMMING NON SMOKER AREAS boundary (saved): last non smoker seat row (0..29, 29 = every row non smoker; stored only) |
 | `cids.fap.operative` | bool | output | read | `0` | CIDS working (a director active): the FAP shows its data |
 | `cids.fap.paInUse` | bool | switch | write | `0` | A cabin crew member uses the PA from the cabin (PA IN USE) |
 | `cids.fap.readingLights` | bool | switch | write | `0` | FAP R/L Set / Reset: passenger reading lights enabled |
@@ -1429,9 +1432,9 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `elec.apuGen.loadPercent` | float | output | read | `0` | APU GEN load (%, ELEC page) |
 | `elec.apuGen.volts` | float | output | read | `0` | APU GEN voltage (V, ELEC page) |
 | `elec.bat1.amps` | float | output | read | `0` | BAT 1 current (A, ELEC page; + discharging, − charging, 0 with its contactor open) |
-| `elec.bat1.volts` | float | output | read | `26.324` | BAT 1 voltage (V, ELEC page) |
+| `elec.bat1.volts` | float | output | read | `26.326` | BAT 1 voltage (V, ELEC page) |
 | `elec.bat2.amps` | float | output | read | `0` | BAT 2 current (A, ELEC page; + discharging, − charging, 0 with its contactor open) |
-| `elec.bat2.volts` | float | output | read | `26.324` | BAT 2 voltage (V, ELEC page) |
+| `elec.bat2.volts` | float | output | read | `26.326` | BAT 2 voltage (V, ELEC page) |
 | `elec.emerGen.hz` | float | output | read | `0` | EMER GEN frequency (Hz, ELEC page) |
 | `elec.emerGen.volts` | float | output | read | `0` | EMER GEN voltage (V, ELEC page) |
 | `elec.essTr.amps` | float | output | read | `0` | ESS TR current (A, ELEC page) |
@@ -3607,7 +3610,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `gpws.alert` | bool | output | read | `0` | A GPWS aural alert is active |
 | `gpws.obstacleAlert` | bool | output | read | `0` | The predictive alert (gpws.tad) is an obstacle's: OBSTACLE AHEAD (PULL UP), OBST AHEAD on the NDs |
 | `gpws.obstacleDatabase` | string | output | read | `"READY (<folder>)"` | Obstacle database (OpenStreetMap, ODbL): folder and state (READY, MISSING: none installed, no obstacle function; OFF: option off) |
-| `gpws.obstacles` | int | output | read | `1102498` | Obstacles in the loaded obstacle database |
+| `gpws.obstacles` | int | output | read | `1102701` | Obstacles in the loaded obstacle database |
 | `gpws.tad` | int | output | read | `0` | Predictive terrain alert: 0 none, 1 caution (TERRAIN AHEAD), 2 warning (PULL UP) |
 | `gpws.terrainDatabase` | string | output | read | `"READY (<folder>)"` | Terrain database: folder and state (READY, MISSING: no terrain data installed → TERR FAULT) |
 | `gpws.terrainTiles` | int | output | read | `0` | Terrain database tiles (1°) loaded around the aircraft |
@@ -3971,7 +3974,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 | Dataref | Type | Kind | Access | Sample value | Description |
 | --- | --- | --- | --- | --- | --- |
 | `load.boarding` | bool | output | read | `0` | Boarding / loading in progress |
-| `load.cgOutOfLimits` | bool | output | read | `0` | ZFW or GW CG outside the airframe's CG envelope (A320ceo: Iberia WBM WV 008 by weight, ZFW against the flight limits, GW against the takeoff limits; A320neo: Iberia WBM WV 051 by weight, the same way) |
+| `load.cgOutOfLimits` | bool | output | read | `0` | ZFW or GW CG outside the airframe's CG envelope (A320ceo: WBM WV 008 by weight, ZFW against the flight limits, GW against the takeoff limits; A320neo: WBM WV 051 by weight, the same way) |
 | `load.fuelKg` | float | output | read | `12494` | Fuel on board (kg, the fuel system's tanks) |
 | `load.gwCgMac` | float | output | read | `25.954` | Gross weight CG (% MAC, with the fuel) |
 | `load.gwKg` | float | output | read | `54994` | Gross weight (kg: ZFW + fuel) |
@@ -6386,3 +6389,4 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `wxr.status` | string | output | read | `"INOP"` | Picture source: SIMULATOR, TEST PATTERN, or INOP (no picture from the simulator) |
 | `wxr.tiltDeg` | float | output | read | `1.5` | Antenna tilt (degrees, positive up) |
 | `wxr.transmitting` | bool | output | read | `0` | The selected radar is on and transmitting |
+| `wxr.weatherAhead` | bool | output | read | `0` | WEATHER AHEAD: weather or turbulence 3 min ahead in the track corridor, the amber message on both NDs (above 1 500 ft; with the option wxr.weatherAhead.installed) |
