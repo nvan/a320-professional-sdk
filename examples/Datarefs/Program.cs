@@ -25,6 +25,12 @@ Console.WriteLine($"{catalog.Count} datarefs. The FCU pushbuttons:");
 foreach (var d in catalog.Where(d => d.Path.StartsWith("glare.fcu.", StringComparison.Ordinal) && d.Kind == DatarefKind.Pushbutton))
     Console.WriteLine($"  {d.Path,-32} {(d.Writable ? "writable" : "read-only")}  {d.Description}");
 
+// A failure lists what else can be set about it, each through a dataref of its own (Plugin API 1.4.0).
+Console.WriteLine("Hydraulic failures with something to adjust:");
+foreach (var d in catalog.Where(d => d.Path.StartsWith("failures.hyd.", StringComparison.Ordinal) && d.Attributes is { Count: > 0 }))
+    foreach (var a in d.Attributes!.Where(a => a.Type == DatarefAttributeType.Number))
+        Console.WriteLine($"  {a.Path,-32} {a.Label}: {a.Min} to {a.Max} {a.Unit}, default {a.Default}");
+
 // 3. Read one value once.
 var altWindow = await client.GetAsync("glare.fcu.altWindow");
 Console.WriteLine($"FCU ALT window: \"{altWindow.AsString()}\" (empty while the FCU has no power)");

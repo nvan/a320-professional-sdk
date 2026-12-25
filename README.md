@@ -153,7 +153,7 @@ reply. A path ending in `*` means every dataref starting with that prefix.
 | `{"op":"set","path":"overhead.elec.bat1.pressed","value":1}` | `{"op":"ack","ok":true}` or `{"op":"error","message":"..."}` |
 | `{"op":"press","path":"glare.masterWarn.capt.pressed","ms":100}` | `{"op":"ack","ok":true}`: 1 now, 0 after `ms` (100..10000, default 100); a pushbutton dataref, never a signal (an error) |
 | `{"op":"signal","path":"perf.calc.takeoff.compute"}` | `{"op":"ack","ok":true}`: the signal is sent (only for type `signal`, see below; any other dataref: an error) |
-| `{"op":"catalog"}` | `{"op":"catalog","datarefs":[{"path","panel","type","kind","writable","momentary","description"}]}` |
+| `{"op":"catalog"}` | `{"op":"catalog","datarefs":[{"path","panel","type","kind","writable","momentary","description"}]}`; a failure also has `"attributes"` (see [Failures](#failures)) |
 | `{"op":"info"}` | `{"op":"info","product","version","api":1,"simId","name","instanceId"}` |
 
 After subscribing, Systems sends `{"op":"values","tick":123,"values":{"path":value,...}}` with only the datarefs that
@@ -173,6 +173,72 @@ Signals are for **API actions** (the performance calculators). **Cockpit pushbut
 datarefs keep the press and the release (`press`, or write 1 while held and 0 on release), because the aircraft needs to
 know when a press starts and when it ends. Press and signals are separate: `press` refuses a signal, `signal` refuses
 anything else.
+
+## Failures
+
+Every failure is a writable bool, `failures.<system>.<name>`: 1 fails it, 0 clears it. Since Plugin API 1.4.0 the catalog
+(the `catalog` op, `GET /api/datarefs`, `DatarefInfo.Attributes` in the C# client) also says **what else can be set** about
+each one, so a program can build its failures page without a list of its own. Every failure has the field `"attributes"`,
+empty when it is only on or off:
+
+```json
+{"path":"failures.elec.gen1","type":"bool","kind":"failure","writable":true,"description":"...","attributes":[]}
+{"path":"failures.hyd.gLeak","type":"bool","kind":"failure","writable":true,"description":"Green system external leak","attributes":[
+  {"name":"level","label":"Leak rate","path":"failures.hyd.gLeak.level","type":"number","writable":true,"unit":"L/min",
+   "min":0.1,"max":20,"step":0.1,"default":2,"presets":[{"label":"Slow","value":0.3},{"label":"Medium","value":2},{"label":"Rupture","value":20}]}]}
+```
+
+Each attribute has **its own dataref** (`path`), read, written and subscribed to like any other:
+
+| `type` | Its dataref | Fields |
+| --- | --- | --- |
+| `number` | float | `unit`, `min`, `max`, `step`, `default`, `presets` (`label`, `value`) |
+| `bool` | bool | `default` |
+| `choice` | string: the `value` of one option | `default`, `options` (`value`, `label`) |
+| `choices` | string: the `value` of any options, separated by commas, `""` for none | `default`, `options` (`value`, `label`, `group`, `exclusive`: only one of its group) |
+| `action` | bool, momentary: press it | |
+
+More types and fields may come: skip the ones you do not know. An attribute with `"writable":false` only tells something.
+
+**How much of a failure: `failures.<x>.level`.** A leak rate, a sensor error, a drift... in its own unit; the unit, the range
+and the default are in its description in [DATAREFS.md](DATAREFS.md) too.
+
+- Write it **before** the failure (it waits for it, whoever sets it), or **while** it is on (it changes at once). Armed
+  failures keep it for when they come.
+- Read it to know the level in use. It is the same one the instructor station (IOS) shows and changes.
+- Clearing the failure puts the default back. So a failure set without writing a level does the same as before 1.4.0.
+- A value outside the range becomes the nearest limit. A text is an error.
+- Four failures have a default that is not a number (an angle of attack vane stuck at its present angle, a rapid cabin leak).
+  They also have `failures.<x>.useLevel`: 0 is that default, 1 the level. Writing the level sets it to 1.
+
+```csharp
+await client.SetAsync("failures.hyd.gLeak.level", 5);     // L/min
+await client.SetAsync("failures.hyd.gLeak", true);        // the leak starts, at 5 L/min
+await client.SetAsync("failures.hyd.gLeak.level", 12);    // it gets worse
+await client.SetAsync("failures.hyd.gLeak", false);       // cleared: the level is the default again
+```
+
+**What an engine or APU fire damages: `failures.fire.eng1.*`, `eng2.*`, `apu.*`.** By default a fire is only a fire. Its
+damage comes little by little while it burns, each item an ordinary failure; putting the fire out stops what is left.
+
+| Dataref | What it does |
+| --- | --- |
+| `.damage` | A preset or a random level. Engines: `fireOnly` (default), `engineDamage`, `severe`, `randomLight`, `randomMedium`, `randomHeavy`. APU: `fireOnly`, `damage`, `randomLight`, `randomHeavy`. A random level is drawn when you write it. Reads `custom` when the items are not one of the presets |
+| `.damageItems` | The items one by one, separated by commas. Engines: `flameout` or `seizure`; `fadecA`, `fadecB` or `fadec`; `loopA`, `loopB` or `loops`; `squib1`, `squib2`, `eiu`, `oil`, `bleed`, `generator`, `hydraulic`, `reverser`. APU: `ecb`, `generator`, `bleedLeak`; `loopA`, `loopB` or `loops`; `squib` |
+| `.damagePace` | `slow`, `normal` (default) or `fast` |
+| `.damageDone` | Read only: the items that have happened |
+| `.clearAll` | Press it: clears the fire and every failure it caused. Writing 0 to the fire clears only the fire |
+
+The three failures of an engine (`failures.fire.eng1`, `eng1TwoAgents`, `eng1Unextinguishable`: out with the first agent,
+only with the second, never) share these datarefs. Write them before the fire or while it burns. The choice belongs to that
+fire: once it is cleared, the next one is only a fire again. An unknown text is an error and changes nothing.
+
+A Hardware plugin uses the same datarefs with `Datarefs.Write` / `Read` / `Press`. The plugin catalog (`Datarefs.Catalog`) has
+no `attributes` field: the attributes are in it as datarefs of kind failure, with the unit, the range and the default in the
+description.
+
+If you subscribe to `failures.*`, you now get the attributes too: only the bool datarefs without a second name after the
+failure (or those with `"attributes"` in the catalog) say whether something has failed.
 
 ## Performance calculators
 
@@ -218,7 +284,7 @@ An unknown stream is an `error` and subscribes nothing. Then Systems sends
 - `seq` counts the stream's messages from 1 at each subscription; `tick` is the simulation tick of the frame.
 - Sizes: a full message about 6.3 KB, a delta about 125 B parked and 450 B in flight.
 
-`data` (339 fields): `status`, `dmc`, `side`, `displayUnits` (the DUs at the PFD and ND positions: state, format shown,
+`data` (373 fields): `status`, `dmc`, `side`, `displayUnits` (the DUs at the PFD and ND positions: state, format shown,
 DMC, brightness, CHECK / DU NOT MONITORED messages), `flags` / `flagsFlashOff` (ATT, SPD, ALT, V/S, HDG, MACH, SI, RA,
 CHECK ATT / ALT / HDG, FD, FPV, windshear), `attitude`, `speed` (scale, trend, VMAX, Mach, targets, VLS, α prot, α max,
 VSW, VFE next, green dot, F, S, V1, VR...), `altitude` (scale, window, target, baro reference, radio height, vertical
@@ -266,6 +332,7 @@ The **Plugin API** has its own version, `MAJOR.MINOR.PATCH`, starting at **1.0.0
 | 1.3.7 | Fleet options (writable, panel "Aircraft options"; saved as the installation's choice): `fg.athrOverspeed.installed` (A/THR in overspeed), `fg.alphaFloorNoTogaLock.installed` (alpha floor without TOGA LK), `fac.vfeNext20000.installed` (VFE NEXT on the PFD below 20 000 ft; 0: 15 000 ft), `pfd.metricAlt.installed` (PFD metric altitude), `fac.stopRudderInputPfd.installed` (STOP RUDDER INPUT on the PFD), `fuel.inerting.installed` (fuel tank inerting system, fitted by default; read only `fuel.inerting.active` / `fuel.inerting.fault`). GLS option: the RMP GLS key `pedestal.rmp<n>.gls.pressed` / `.on`. Read only `vent.ductTempC` (avionics duct temperature) and `engine1.coolingS` / `engine2.coolingS` (engine pre-start cooling time, s; 0 none). `ped.draims<n>.page` 10: a whole-page message (text in `row2.center`). New failures (writable `failures.*`): `adirs.adiru<n>DelayMaint` / `cduFault` (ADIRS CDU), `atsu.aoc` / `atc`, `eng.fuelContamination`, `eng.hotAirLeak<n>`, `eng.starterShaftShear<n>`, `eng.bowedRotorProt<n>`, `eng.startPressSensor<n>`, `eng.pmv<n>`, `eng.fuelReturnValveOpen<n>` / `fuelReturnValveSensor<n>` (`eng.fuelReturnValve<n>` is the valve failed closed), `fctl.splr<n><L|R>Runaway`, `fuel.inertingCsas` / `inertingIggs`, `nav.adsBRptg<n>`, `radio.gls<n>`, `radio.ra<n>Bias`, `radio.rmp<n>AmuLink` |
 | 1.3.8 | `overhead.rcdr.gndCtl.pressed` is now a momentary pushbutton (as the real RCDR GND CTL): each press alternates ON / AUTO, the state is `overhead.rcdr.gndCtl.on` (it was a latched pb-sw written 1 / 0); map it as hold / momentary. Cabin effects for home cockpit smoke machines and foggers: read only `cabin.effects.smoke` (0 none, 1 medium, 2 high: dense smoke) and `cabin.effects.fog` (1 during the fog of a rapid decompression). New failure `failures.fire.cabinSmokeDense` (dense smoke filling the cockpit and the cabin). `ground.wheelChange` now changes every wheel, intact ones too |
 | 1.3.9 | Weather radar WEATHER AHEAD: the aircraft option `wxr.weatherAhead.installed` (writable; off on the A320ceo by default, always on on the A320neo) and read only `wxr.weatherAhead` (the amber WEATHER AHEAD message on both NDs); `fwc.aural.raas` word 129 = the WEATHER AHEAD aural. FAP CABIN PROGRAMMING: writable `cids.fap.nonSmokerAircraft` (non smoker A/C mode, on by default: the cabin NO SMOKING signs stay on with the switch at AUTO) and `cids.fap.nonSmokerBoundaryRow` (last non smoker seat row, 0-29) |
+| 1.4.0 | **Adjustable failures** (see [Failures](#failures)): `failures.<x>.level` (writable float, how much of the failure in its own unit) for the 71 failures that have one, `failures.<x>.useLevel` for the four whose default is not a number; what an engine or APU fire damages: `failures.fire.eng1` / `eng2` / `apu` `.damage`, `.damageItems`, `.damagePace`, `.damageDone`, `.clearAll`. The catalog (`catalog` op, `GET /api/datarefs`, C# `DatarefInfo.Attributes`) lists each failure's `"attributes"`. Aircraft option `antiIce.iceDetection.installed` (writable; ice detection system, fitted by default); `failures.antiIce.iceDetector1` / `2` now act on every aircraft with it. New failures (writable `failures.*`): `eis.duCaptPfdBrightness` / `duCaptNdBrightness` / `duUpperEcamBrightness` / `duLowerEcamBrightness` / `duFoNdBrightness` / `duFoPfdBrightness` (a display unit too dim), `radio.ilsGndLoc` / `ilsGndGs` / `ilsGnd` (the ILS ground station in use off the air), `lg.downlockNose` / `downlockLeft` / `downlockRight`, `brakes.dragging1` .. `dragging4`, `eng.hungStart<n>`, `eng.hotStart<n>`, `eng.oilLeak<n>`, `eng.seized<n>`, `eng.fadecDead<n>`, `fctl.thsRunawayUp` / `thsRunawayDn`, `hyd.ratSolenoid1`, `bleed.xbleedAuto`. `failures.brakes.antiSkid` now also loses the nose wheel steering. [DISPLAY-STREAMS.md](DISPLAY-STREAMS.md) lists every field of the PFD stream |
 
 Each plugin declares the **minimum** Plugin API it needs (and a maximum only after a drastic change). It works on every
 product version that provides that API or later within the same MAJOR. NVAN may also mark specific versions compatible

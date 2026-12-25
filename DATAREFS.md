@@ -1,6 +1,6 @@
 # Datarefs
 
-Every dataref of NVAN A320 Professional (5149), grouped by panel or system. Generated from Systems' catalog;
+Every dataref of NVAN A320 Professional (5270), grouped by panel or system. Generated from Systems' catalog;
 a running Systems lists the same at `http://<address>:8080/api` and over the WebSocket (`{"op":"catalog"}`).
 
 Access: **read** (only Systems writes it), **write** (a plugin or client may write it), **momentary** (a
@@ -8,6 +8,9 @@ pushbutton or key: write 1 while pressed, 0 on release, or use `press`), **signa
 WebSocket or `POST /api/signal`; never read or written; for API actions such as the performance calculators, never
 cockpit pushbuttons). Types: `bool` (0 / 1), `int`, `float`, `string`, `signal` (an action with no value, no kind). Sample value: the format of a value (e.g. frequencies and window texts): the first example of the description
 for texts, else what a running Systems reported when the list was made (cold and dark aircraft on the ground).
+
+A failure may have more datarefs under its own path (`failures.hyd.gLeak` and `failures.hyd.gLeak.level`): how much of it,
+or what a fire damages. The catalog lists them as its `attributes`: see the README, "Failures".
 
 ## Contents
 
@@ -18,7 +21,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 - [Air systems (indications)](#air-systems-indications) (23)
 - [Aircraft](#aircraft) (13)
 - [Aircraft (sound sources)](#aircraft-sound-sources) (22)
-- [Aircraft options](#aircraft-options) (40)
+- [Aircraft options](#aircraft-options) (41)
 - [APU (indications)](#apu-indications) (14)
 - [ATSU](#atsu) (7)
 - [Audio management (AMU)](#audio-management-amu) (70)
@@ -49,7 +52,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 - [Engines (parameters)](#engines-parameters) (14)
 - [Equipment](#equipment) (6)
 - [FADEC (parameters)](#fadec-parameters) (6)
-- [Failures / ADIRS](#failures--adirs) (50)
+- [Failures / ADIRS](#failures--adirs) (68)
 - [Failures / Air conditioning](#failures--air-conditioning) (23)
 - [Failures / APU](#failures--apu) (22)
 - [Failures / ATSU](#failures--atsu) (3)
@@ -58,31 +61,31 @@ for texts, else what a running Systems reported when the list was made (cold and
 - [Failures / Clock](#failures--clock) (1)
 - [Failures / Communications](#failures--communications) (31)
 - [Failures / Doors](#failures--doors) (14)
-- [Failures / EIS](#failures--eis) (17)
+- [Failures / EIS](#failures--eis) (23)
 - [Failures / Electrical](#failures--electrical) (30)
 - [Failures / Electrical contactors](#failures--electrical-contactors) (66)
-- [Failures / Engines](#failures--engines) (90)
+- [Failures / Engines](#failures--engines) (132)
 - [Failures / Engines (CFM)](#failures--engines-cfm) (4)
-- [Failures / Engines (IAE)](#failures--engines-iae) (28)
-- [Failures / Engines (LEAP)](#failures--engines-leap) (53)
+- [Failures / Engines (IAE)](#failures--engines-iae) (32)
+- [Failures / Engines (LEAP)](#failures--engines-leap) (55)
 - [Failures / FCU](#failures--fcu) (2)
-- [Failures / Fire](#failures--fire) (53)
-- [Failures / Flight controls](#failures--flight-controls) (76)
+- [Failures / Fire](#failures--fire) (68)
+- [Failures / Flight controls](#failures--flight-controls) (80)
 - [Failures / FMGC](#failures--fmgc) (4)
-- [Failures / Fuel](#failures--fuel) (36)
+- [Failures / Fuel](#failures--fuel) (40)
 - [Failures / FWS](#failures--fws) (4)
-- [Failures / Hydraulic](#failures--hydraulic) (18)
+- [Failures / Hydraulic](#failures--hydraulic) (22)
 - [Failures / Ice and rain](#failures--ice-and-rain) (8)
 - [Failures / ISIS](#failures--isis) (5)
-- [Failures / Landing gear](#failures--landing-gear) (31)
+- [Failures / Landing gear](#failures--landing-gear) (42)
 - [Failures / Lights](#failures--lights) (17)
 - [Failures / MCDU](#failures--mcdu) (2)
 - [Failures / Navigation](#failures--navigation) (2)
 - [Failures / Oxygen](#failures--oxygen) (6)
-- [Failures / Pneumatic](#failures--pneumatic) (46)
-- [Failures / Pressurization](#failures--pressurization) (7)
+- [Failures / Pneumatic](#failures--pneumatic) (47)
+- [Failures / Pressurization](#failures--pressurization) (9)
 - [Failures / Probe / window heat](#failures--probe--window-heat) (23)
-- [Failures / Radio](#failures--radio) (35)
+- [Failures / Radio](#failures--radio) (42)
 - [Failures / Recorders](#failures--recorders) (3)
 - [Failures / Surveillance](#failures--surveillance) (11)
 - [Failures / Ventilation](#failures--ventilation) (13)
@@ -333,11 +336,11 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `aircond.pack1.bypassValve` | float | output | read | `1` | PACK 1 bypass (temperature control) valve position (0 cold, closed .. 1 hot, open) |
 | `aircond.pack1.flowRatio` | float | output | read | `0` | PACK 1 flow as a fraction of the nominal flow (0.5675 kg/s = 1; LO 0.8, NORM 1.0, HI 1.2, single pack or APU bleed 1.2) |
 | `aircond.pack1.flowValve` | float | output | read | `0` | PACK 1 flow control valve position (0 closed .. 1 open; 2 s travel) |
-| `aircond.pack1.ramInlet` | float | output | read | `0.96` | PACK 1 ram air inlet flap position (0 closed .. 1 open) |
+| `aircond.pack1.ramInlet` | float | output | read | `0.2` | PACK 1 ram air inlet flap position (0 closed .. 1 open) |
 | `aircond.pack2.bypassValve` | float | output | read | `1` | PACK 2 bypass (temperature control) valve position (0 cold, closed .. 1 hot, open) |
 | `aircond.pack2.flowRatio` | float | output | read | `0` | PACK 2 flow as a fraction of the nominal flow (0.5675 kg/s = 1; LO 0.8, NORM 1.0, HI 1.2, single pack or APU bleed 1.2) |
 | `aircond.pack2.flowValve` | float | output | read | `0` | PACK 2 flow control valve position (0 closed .. 1 open; 2 s travel) |
-| `aircond.pack2.ramInlet` | float | output | read | `0.96` | PACK 2 ram air inlet flap position (0 closed .. 1 open) |
+| `aircond.pack2.ramInlet` | float | output | read | `0.2` | PACK 2 ram air inlet flap position (0 closed .. 1 open) |
 | `aircond.ramAirValve` | float | output | read | `0` | Emergency RAM AIR inlet position (0 closed .. 1 open) |
 | `bleed.eng1.hpValve` | float | output | read | `0` | ENG 1 HP valve position (0 closed .. 1 open) |
 | `bleed.eng1.prv` | float | output | read | `0` | ENG 1 bleed valve (pressure regulating valve) position (0 closed .. 1 open) |
@@ -348,12 +351,12 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `press.safetyValve` | float | output | read | `0` | Cabin safety valves position (the most open of the two; 0 closed .. 1 open) |
 | `press.safetyValve1` | float | output | read | `0` | Cabin safety valve 1 position (0 closed .. 1 open; opens at 8.6 psi or -1 psi ΔP; held open by failure PRESS.SAFETY_VALVE1_OPEN) |
 | `press.safetyValve2` | float | output | read | `0` | Cabin safety valve 2 position (0 closed .. 1 open; opens at 8.6 psi or -1 psi ΔP; held open by failure PRESS.SAFETY_VALVE2_OPEN) |
-| `vent.aircondInletValve` | float | output | read | `0.06` | Avionics ventilation air conditioning inlet valve position (air conditioning air to the avionics bay; 0 closed .. 1 open) |
+| `vent.aircondInletValve` | float | output | read | `1` | Avionics ventilation air conditioning inlet valve position (air conditioning air to the avionics bay; 0 closed .. 1 open) |
 | `vent.ductTempC` | float | output | read | `15` | Avionics duct temperature (°C, ESTIMATED model: the air entering the equipment plus its heat); the A320neo AEVC opens the skin valves on ground at 40 °C or above |
-| `vent.extractValve` | float | output | read | `0.06` | Avionics ventilation skin air outlet (extract) valve position (0 closed .. 1 open; 0.15 partially open) |
+| `vent.extractValve` | float | output | read | `0.15` | Avionics ventilation skin air outlet (extract) valve position (0 closed .. 1 open; 0.15 partially open) |
 | `vent.inletValve` | float | output | read | `0` | Avionics ventilation skin air inlet valve position (0 closed .. 1 open) |
 | `vent.skinExchInletBypassValve` | float | output | read | `0` | Avionics ventilation skin exchange inlet bypass valve position (to the cargo underfloor; 0 closed .. 1 open) |
-| `vent.skinExchIsolationValve` | float | output | read | `0.06` | Avionics ventilation skin exchange isolation valve position (skin heat exchanger connected; 0 closed .. 1 open) |
+| `vent.skinExchIsolationValve` | float | output | read | `1` | Avionics ventilation skin exchange isolation valve position (skin heat exchanger connected; 0 closed .. 1 open) |
 | `vent.skinExchOutletBypassValve` | float | output | read | `0` | Avionics ventilation skin exchange outlet bypass valve position (from the avionics bay; 0 closed .. 1 open) |
 
 ## Air systems (indications)
@@ -435,9 +438,10 @@ for texts, else what a running Systems reported when the list was made (cold and
 | --- | --- | --- | --- | --- | --- |
 | `aircond.cargoHeat.installed` | bool | service | write | `0` | Cargo heating (aircraft option saved in systems.json): 0 not fitted (default: 22VU CARGO VENT panel, FWD / AFT ISOL VALVE only), 1 fitted (22VU CARGO HEAT panel: HOT AIR pb, FWD / AFT temperature selectors, the cargo heat controllers, trim air valves and their alerts) |
 | `aircond.footHeaters.installed` | bool | service | write | `0` | Cockpit foot heaters installed (footHeating.type 2; the A320neo's default, an option of the ceo; one foot heating: fitting them removes the foot warmer): HEATER CAPT / F/O HI/LO/OFF switches on the AIR COND panel, C/B CKPT FOOT HEATERS 1HE |
-| `aircond.packControllerK9965.installed` | bool | service | write | `0` | Older pack controllers installed (aircraft option, K9965: MSN 01021-02563 in the 2026 FCOM; off by default): PACK FAULT and PACK OVHT also when the compressor outlet passes 230 °C four times in a flight, the PACK pb FAULT light and the SD BLEED compressor temperature amber from 230 °C |
+| `aircond.packControllerK9965.installed` | bool | service | write | `0` | Older pack controllers installed (aircraft option, K9965; off by default): PACK FAULT and PACK OVHT also when the compressor outlet passes 230 °C four times in a flight, the PACK pb FAULT light and the SD BLEED compressor temperature amber from 230 °C |
+| `antiIce.iceDetection.installed` | bool | service | write | `1` | Ice detection system installed (aircraft option saved in systems.json, mod P2650; fitted by default on the A320ceo and the A320neo; off: no ice detectors): two ice detector probes on the forward lower fuselage, fed by the simulator's ice accretion; in flight with TAT below 10 °C, ice detected with the ENG ANTI ICE pbs not both ON gives ANTI ICE ICE DETECTED, heavy ice with WING ANTI ICE OFF gives SEVERE ICE DETECTED (WING ANTI ICE ON, ENG MODE SEL IGN); an anti-ice ON with no ice for 190 s gives the green ICE NOT DET memo; both detectors failed: ANTI ICE DETECT FAULT. C/Bs ICE DET L 4DD1 / R 4DD2 |
 | `atsaw.installed` | bool | service | write | `0` | ATSAW (ADS-B IN) installed (equipment item; the A320neo's): traffic track, flight ID and labels on the ND, MCDU TRAFFIC pages, TRAFFIC SELECTORs |
-| `autobrake.offAlert.installed` | bool | service | write | `1` | Autobrake disengagement awareness installed (aircraft option, mods 31-1608 / 31-1609 / P21265; fitted on both by default: the 2026 FCOM's standard): a crew disconnection above 33 kt after touchdown or an RTO gives AUTO BRAKE OFF once, MASTER CAUT for 3 s and a single chime; a disconnection by a failure gives AUTO BRAKE OFF twice, MASTER CAUT and a single chime; the AUTO BRK OFF memo for both. Off: the memo only when the autobrake fails, no voice |
+| `autobrake.offAlert.installed` | bool | service | write | `1` | Autobrake disengagement awareness installed (aircraft option, mods 31-1608 / 31-1609 / P21265; fitted on both by default): a crew disconnection above 33 kt after touchdown or an RTO gives AUTO BRAKE OFF once, MASTER CAUT for 3 s and a single chime; a disconnection by a failure gives AUTO BRAKE OFF twice, MASTER CAUT and a single chime; the AUTO BRK OFF memo for both. Off: the memo only when the autobrake fails, no voice |
 | `backupSpeed.type` | int | service | write | `1` | Backup speed fitted, one choice (equipment piece): 0 none, 1 BUSS (all ADRs OFF), 2 reversible BUSS (BKUP SPD/ALT pbs), 3 DBUS. A320ceo: any (BUSS by default); A320neo: DBUS, locked (a write of another value is refused). buss.installed / buss.reversible.installed / dbus.installed are its views |
 | `buss.installed` | bool | service | write | `1` | Backup speed scale (BUSS) installed (backupSpeed.type 1; the ceo's default, unavailable on the A320neo; one backup speed: fitting it removes the others): with all three ADRs OFF, the AOA-based speed scale and the GPS altitude on both PFDs |
 | `buss.reversible.installed` | bool | service | write | `0` | Reversible BUSS installed (backupSpeed.type 2; ceo only; one backup speed: fitting it removes the others): each BKUP SPD/ALT pb shows the AOA-based speed scale and the GPS altitude on its PFD, the ADRs kept |
@@ -446,33 +450,33 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `ddrmi.vorOnly` | bool | service | write | `0` | DDRMI type (aircraft option saved in systems.json): 0 = VOR/ADF (selectors for each pointer), 1 = VOR-only (both pointers always VOR 1 / VOR 2, no selectors) |
 | `efis.qfe.installed` | bool | service | write | `0` | QFE BARO setting option (aircraft option saved in systems.json, off by default): the BARO knob push alternates QNH and QFE; PFD "QFE" and heights above the field; FMGC and EGPWS QFE pin program |
 | `elec.acEssFeedAuto` | bool | service | write | `1` | AC ESS FEED auto switching (aircraft option saved in systems.json): 1 = installed (AC BUS 2 supplies the AC ESS BUS automatically when AC BUS 1 is lost), 0 = not installed (the crew selects AC ESS FEED ALTN) |
-| `fac.stopRudderInputPfd.installed` | bool | service | write | `0` | STOP RUDDER INPUT PFD message (aircraft option saved in systems.json; mod 31-1482, FCOM DSC-31-40 00024316.0004001: MSN 02736-02756, 06244-06328 and the A320neo, required there; off on the ceo by default: MSN 01516-02242): with the FAC's STOP RUDDER INPUT the red PFD message and the MASTER WARNING light besides the synthetic voice (the voice alone without it, every aircraft) |
-| `fac.vfeNext20000.installed` | bool | service | write | `0` | VFE NEXT display altitude (aircraft option saved in systems.json; FCOM DSC-31-40 VFE NEXT: "below 15 000 ft or 20 000 ft depending upon the FAC standard"): 0 below 15 000 ft (default), 1 below 20 000 ft |
-| `fg.alphaFloorNoTogaLock.installed` | bool | service | write | `0` | Alpha floor without TOGA LK (aircraft option saved in systems.json; FCOM DSC-22_30-50-50 00025394.0002001, MSN 06244-06328 and the A320neo, required there; off on the ceo by default: TOGA LK, 00025394.0001001, MSN 01021-05692): once the alpha floor conditions are gone and the speed is above VLS, manual thrust (A/THR not active before) or the A/THR mode of the AP/FD (active before). Off: TOGA LK until the A/THR is disconnected |
+| `fac.stopRudderInputPfd.installed` | bool | service | write | `0` | STOP RUDDER INPUT PFD message (aircraft option saved in systems.json; mod 31-1482; required on the A320neo, off on the ceo by default): with the FAC's STOP RUDDER INPUT the red PFD message and the MASTER WARNING light besides the synthetic voice (the voice alone without it, every aircraft) |
+| `fac.vfeNext20000.installed` | bool | service | write | `0` | VFE NEXT display altitude (aircraft option saved in systems.json; it depends on the FAC standard): 0 below 15 000 ft (default), 1 below 20 000 ft |
+| `fg.alphaFloorNoTogaLock.installed` | bool | service | write | `0` | Alpha floor without TOGA LK (aircraft option saved in systems.json; required on the A320neo, off on the ceo by default: TOGA LK): once the alpha floor conditions are gone and the speed is above VLS, manual thrust (A/THR not active before) or the A/THR mode of the AP/FD (active before). Off: TOGA LK until the A/THR is disconnected |
 | `fg.apFdTcas.installed` | bool | service | write | `1` | AP/FD TCAS mode installed (aircraft option; fitted on both by default): the AP / FDs fly a TCAS RA (TCAS FMA mode). Off: no TCAS mode, the crew flies the RA by hand (AP off, both FDs off); the TCAS voices and PFD RA indications are the same |
-| `fg.athrOverspeed.installed` | bool | service | write | `0` | A/THR in overspeed (aircraft option saved in systems.json; FCOM DSC-22_30-50-30 00025631.0001001 / 00025848.0001001, MSN 06244-06328 and the A320neo, required there; off on the ceo by default: MSN 01516-02242): above 400 ft RA, beyond VMAX + 5 kt clean or VMAX + 9 kt with slats / flaps, the A/THR arms (triple click) and, active, targets the lowest of the speed bug, VMAX - 5 kt clean, VMAX with slats / flaps; SPEED / MACH with a flashing amber box; LVR CLB / LVR MCT inhibited |
-| `fg.fmaEnhancement.installed` | bool | service | write | `1` | FMA enhancement function installed (aircraft option, mod P7790; fitted on both by default): most FG mode reversions give the triple click at once, the new mode boxed and the FD bars flashing for 10 s (2026 FCOM DSC-22_30-40). Off: the 2019 FCOM alerts, a 5 s confirmation before the triple click |
+| `fg.athrOverspeed.installed` | bool | service | write | `0` | A/THR in overspeed (aircraft option saved in systems.json; required on the A320neo, off on the ceo by default): above 400 ft RA, beyond VMAX + 5 kt clean or VMAX + 9 kt with slats / flaps, the A/THR arms (triple click) and, active, targets the lowest of the speed bug, VMAX - 5 kt clean, VMAX with slats / flaps; SPEED / MACH with a flashing amber box; LVR CLB / LVR MCT inhibited |
+| `fg.fmaEnhancement.installed` | bool | service | write | `1` | FMA enhancement function installed (aircraft option, mod P7790; fitted on both by default): most FG mode reversions give the triple click at once, the new mode boxed and the FD bars flashing for 10 s. Off: the earlier alerts, a 5 s confirmation before the triple click |
 | `fire.setwa.installed` | bool | service | write | `0` | Single engine taxi without APU (SETWA, aircraft option saved in systems.json): 0 not fitted (default: on batteries only the engine fire bottles 2 are lost with DC BUS 2), 1 fitted (the bottle 2 squibs keep a battery supply while AC BUS 1 and AC BUS 2 are both lost) |
 | `fmgc.fls.installed` | bool | service | write | `0` | FLS function in the FMS installed (equipment item; the A320neo's, off on the ceo): F-LOC / F-G/S on the FLS beam of a non-precision approach |
 | `footHeating.type` | int | service | write | `0` | Cockpit foot heating fitted, one choice (equipment piece): 0 none, 1 pedal foot warmer (FOOT WARMER switches on 301VU / 500VU), 2 cockpit foot heaters (HEATER CAPT / F/O on the AIR COND panel). A320ceo: none by default; A320neo: the heaters by default. The foot warmer is refused while ATSAW is fitted (the TRAFFIC SELECTOR's place); fitting ATSAW with the warmer chosen gives the heaters. footWarmer.installed / aircond.footHeaters.installed are its views |
 | `footWarmer.installed` | bool | service | write | `0` | Pedal foot warmer installed (footHeating.type 1; not on our ceo or neo; one foot heating: fitting it removes the foot heaters): FOOT WARMER ON/OFF switches on 301VU / 500VU in the TRAFFIC SELECTORs' place, so not with ATSAW (a write of 1 with atsaw.installed is refused; fitting ATSAW gives the foot heaters), C/B FOOT WARMER 1DR |
 | `fuel.centerTransfer.installed` | bool | service | write | `0` | Centre tank transfer installed (aircraft option, mod J3527: the late A320ceo, the A320neo's, required there): the centre tank fuel goes to the inner tanks through two transfer valves and jet pumps (CTR TK L XFR / R XFR pbs, MODE SEL) instead of the CTR TK PUMP 1 / 2 feeding the engines |
-| `fuel.inerting.installed` | bool | service | write | `1` | Fuel tank inerting system installed (aircraft option saved in systems.json; 2019 FCOM DSC-28-10-90 "Applicable to: ALL", fitted by default; off: the 2026 FCOM's MSN 01516, 01809, 02225-02242 without it): makes oxygen-depleted air for the centre tank from engine bleed air with an engine running (fuel.inerting.active); FUEL INERTING SYS FAULT |
+| `fuel.inerting.installed` | bool | service | write | `1` | Fuel tank inerting system installed (aircraft option saved in systems.json; fitted by default): makes oxygen-depleted air for the centre tank from engine bleed air with an engine running (fuel.inerting.active); FUEL INERTING SYS FAULT |
 | `isis.hpaOnly` | bool | service | write | `0` | ISIS BARO (aircraft option): 0 hPa/inHg (default: hPa and inHg values, the BARO knob steps 0.01 inHg), 1 hPa only (the hPa value in the same place, no inHg, the BARO knob steps 1 hPa) |
 | `oans.installed` | bool | service | write | `1` | OANS (On-board Airport Navigation System: the airport moving map on the ND, EFIS range selector ZOOM, the cursor control devices) installed (aircraft option saved in systems.json, on by default) |
-| `overhead.adirs.cdu.installed` | bool | service | write | `0` | ADIRS panel variant (aircraft option saved in systems.json): 0 = the panel without CDU (2019 FCOM: IR pbs FAULT/OFF), 1 = the older panel with the ADIRS CDU (2006 FCOM 1.34.10: display, DATA and SYS selectors, keyboard, IR lights FAULT/ALIGN) |
+| `overhead.adirs.cdu.installed` | bool | service | write | `0` | ADIRS panel variant (aircraft option saved in systems.json): 0 = the panel without CDU (IR pbs FAULT/OFF), 1 = the older panel with the ADIRS CDU (display, DATA and SYS selectors, keyboard, IR lights FAULT/ALIGN) |
 | `oxygen.secondBottle.installed` | bool | service | write | `0` | Fixed second cockpit oxygen bottle installed (equipment item; the A320neo's): CAPT and F/O bottles, two pressures on the SD DOOR/OXY page |
-| `pfd.metricAlt.installed` | bool | service | write | `0` | PFD metric altitude (aircraft option saved in systems.json; FCOM DSC-31-40 METRIC ALTITUDE INDICATION, MSN 03209, mods 22-1269 / 31-1132 "DMC - display altitude in metric units on the PFD"; off by default, not in the 2019 FCOM): with the FCU METRIC ALT pb, the PFDs also show the altitude (green, in a yellow box under the baro reference) and the altitude target (blue / magenta, above the altitude scale) in meters. Off: METRIC ALT on the ECAM only |
-| `radio.gls.installed` | bool | service | write | `0` | GLS (GBAS landing system) installed (aircraft option saved in systems.json, off by default: not on the aircraft of the 2019 FCOM): MMR GLS channels, GLS approaches with LOC / G/S and the FMA AUTOLAND capability |
+| `pfd.metricAlt.installed` | bool | service | write | `0` | PFD metric altitude (aircraft option saved in systems.json; mods 22-1269 / 31-1132; off by default): with the FCU METRIC ALT pb, the PFDs also show the altitude (green, in a yellow box under the baro reference) and the altitude target (blue / magenta, above the altitude scale) in meters. Off: METRIC ALT on the ECAM only |
+| `radio.gls.installed` | bool | service | write | `0` | GLS (GBAS landing system) installed (aircraft option saved in systems.json, off by default): MMR GLS channels, GLS approaches with LOC / G/S and the FMA AUTOLAND capability |
 | `radio.hf2.installed` | bool | service | write | `1` | Second HF transceiver installed (aircraft option; fitted on both airframes by default, HF 1 always fitted): the RMP HF 2 key, the ACP HF 2 transmission key and reception knob, C/B 1RE2 (121VU L13). Off: HF 2 keys inert, a blanking plug at the C/B |
 | `rcdr.cvr.recordingTimeOption` | int | service | write | `120` | CVR recording time (aircraft option), minutes: 120 CVR 120 min (default: keeps the last 2 h; CVR TEST: a short tone, then a beep every 4 s while held), 30 CVR 30 min (CVR TEST: a continuous tone while held). Another value is taken as the nearest of the two |
-| `rops.installed` | bool | service | write | `1` | ROW / ROP (runway overrun prevention) installed (aircraft option saved in systems.json, on by default: the aircraft of the 2019 FCOM have it; mandatory on the A320neo, where a write of 0 is refused): the PFD ROW / ROP messages and voices, SURV ROW/ROP LOST, STATUS INOP SYS ROW/ROP |
+| `rops.installed` | bool | service | write | `1` | ROW / ROP (runway overrun prevention) installed (aircraft option saved in systems.json, on by default; mandatory on the A320neo, where a write of 0 is refused): the PFD ROW / ROP messages and voices, SURV ROW/ROP LOST, STATUS INOP SYS ROW/ROP |
 | `rops.standard` | int | service | write | `0` | ROW / ROP standard (equipment piece saved in systems.json): 0 Step 2 (DRY and WET computed: amber IF WET: RWY TOO SHORT), 1 Step 2+ (ROW/ROP runway condition selector WXR / WET / DRY on the centre panel, ROW/ROP OFF pb on the overhead, runway condition on the NDs, amber RWY TOO SHORT), 2 MCDU (no selector nor pb: the runway condition, six RWYCC, on the MCDU RWY COND FOR ROW/ROP page, ROW/ROP ON/OFF on the MCDU SURV CONTROLS page). Step 2 on the A320ceo, Step 2+ on the A320neo by default |
 | `signs.noPed.installed` | bool | service | write | `0` | Cabin sign switch on the SIGNS panel (aircraft option): 0 NO SMOKING (default; NO SMOKING memo and signs), 1 NO PORTABLE ELEC DEVICE (NO PED memo; the cabin's NO MOBILE signs, not forced on by the cabin altitude). overhead.signs.noSmoking, lights.cabin.noSmoking and cids.cabin.noSmoking are that switch and its signs either way |
 | `signs.seatBeltsAuto.installed` | bool | service | write | `0` | SEAT BELTS switch with an AUTO position (aircraft option saved in systems.json): 0 OFF / ON (default, the photographed 25VU: overhead.signs.seatBelts 1 and 2 are both ON), 1 OFF / AUTO / ON (1 AUTO: the signs on with the gear down-locked or the slats extended) |
 | `wheel.tpis.installed` | bool | service | write | `0` | Tire pressure indicating system installed (aircraft option saved in systems.json): WHEEL page tire pressures, WHEEL TYRE LO PR |
 | `wxr.hazard.installed` | bool | service | write | `0` | Weather radar hazard prediction installed (equipment item; the A320neo's): the WX+T+HZD mode and the hazard predictions on the ND |
-| `wxr.weatherAhead.installed` | bool | service | write | `0` | Weather radar WEATHER AHEAD function (aircraft option saved in systems.json; FCOM DSC-34-SURV-30-30 00016722.0001001, the A320neo and MSN 06244, required on the neo; off on the ceo by default): with the radar on, yellow or red weather or turbulence 3 min ahead within 2 NM of the track and 4 000 ft of the flight path gives an amber WEATHER AHEAD on both NDs above 1 500 ft, and above 2 500 ft the WEATHER AHEAD aural when no ND shows the radar picture |
+| `wxr.weatherAhead.installed` | bool | service | write | `0` | Weather radar WEATHER AHEAD function (aircraft option saved in systems.json; required on the A320neo, off on the ceo by default): with the radar on, yellow or red weather or turbulence 3 min ahead within 2 NM of the track and 4 000 ft of the flight path gives an amber WEATHER AHEAD on both NDs above 1 500 ft, and above 2 500 ft the WEATHER AHEAD aural when no ND shows the radar picture |
 
 ## APU (indications)
 
@@ -1415,7 +1419,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 
 | Dataref | Type | Kind | Access | Sample value | Description |
 | --- | --- | --- | --- | --- | --- |
-| `efb.settingsRevision` | int | output | read | `1` | Revision of the EFB settings kept by Systems (GET /api/efb/settings): raised by every change, the EFBs fetch them again |
+| `efb.settingsRevision` | int | output | read | `2` | Revision of the EFB settings kept by Systems (GET /api/efb/settings): raised by every change, the EFBs fetch them again |
 
 ## EIS (parameters)
 
@@ -1432,9 +1436,9 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `elec.apuGen.loadPercent` | float | output | read | `0` | APU GEN load (%, ELEC page) |
 | `elec.apuGen.volts` | float | output | read | `0` | APU GEN voltage (V, ELEC page) |
 | `elec.bat1.amps` | float | output | read | `0` | BAT 1 current (A, ELEC page; + discharging, − charging, 0 with its contactor open) |
-| `elec.bat1.volts` | float | output | read | `26.326` | BAT 1 voltage (V, ELEC page) |
+| `elec.bat1.volts` | float | output | read | `26.325` | BAT 1 voltage (V, ELEC page) |
 | `elec.bat2.amps` | float | output | read | `0` | BAT 2 current (A, ELEC page; + discharging, − charging, 0 with its contactor open) |
-| `elec.bat2.volts` | float | output | read | `26.326` | BAT 2 voltage (V, ELEC page) |
+| `elec.bat2.volts` | float | output | read | `26.325` | BAT 2 voltage (V, ELEC page) |
 | `elec.emerGen.hz` | float | output | read | `0` | EMER GEN frequency (Hz, ELEC page) |
 | `elec.emerGen.volts` | float | output | read | `0` | EMER GEN voltage (V, ELEC page) |
 | `elec.essTr.amps` | float | output | read | `0` | ESS TR current (A, ELEC page) |
@@ -1532,38 +1536,56 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `failures.adirs.adiru3DelayMaint` | bool | failure | write | `0` | ADIRU 3 failure not affecting the IR (ADIRS CDU STS DELAY MAINT; no effect without the CDU) |
 | `failures.adirs.adr1AltFrozen` | bool | failure | write | `0` | ADR 1 static pressure measurement frozen, undetected: altitude frozen, CAS / Mach erroneous |
 | `failures.adirs.adr1Fault` | bool | failure | write | `0` | ADR 1 fault (detected: FAULT light and ECAM caution) |
-| `failures.adirs.adr1SpeedError` | bool | failure | write | `0` | ADR 1 airspeed erroneous, undetected (Value: kt CAS error, default -30): unreliable speed / ADR DISAGREE |
+| `failures.adirs.adr1SpeedError` | bool | failure | write | `0` | ADR 1 airspeed erroneous, undetected: unreliable speed / ADR DISAGREE |
+| `failures.adirs.adr1SpeedError.level` | float | failure | write | `-30` | Error (kt, -150 to 150, default -30) of: ADR 1 airspeed erroneous, undetected: unreliable speed / ADR DISAGREE |
 | `failures.adirs.adr2AltFrozen` | bool | failure | write | `0` | ADR 2 static pressure measurement frozen, undetected: altitude frozen, CAS / Mach erroneous |
 | `failures.adirs.adr2Fault` | bool | failure | write | `0` | ADR 2 fault (detected: FAULT light and ECAM caution) |
-| `failures.adirs.adr2SpeedError` | bool | failure | write | `0` | ADR 2 airspeed erroneous, undetected (Value: kt CAS error, default -30): unreliable speed / ADR DISAGREE |
+| `failures.adirs.adr2SpeedError` | bool | failure | write | `0` | ADR 2 airspeed erroneous, undetected: unreliable speed / ADR DISAGREE |
+| `failures.adirs.adr2SpeedError.level` | float | failure | write | `-30` | Error (kt, -150 to 150, default -30) of: ADR 2 airspeed erroneous, undetected: unreliable speed / ADR DISAGREE |
 | `failures.adirs.adr3AltFrozen` | bool | failure | write | `0` | ADR 3 static pressure measurement frozen, undetected: altitude frozen, CAS / Mach erroneous |
 | `failures.adirs.adr3Fault` | bool | failure | write | `0` | ADR 3 fault (detected: FAULT light and ECAM caution) |
-| `failures.adirs.adr3SpeedError` | bool | failure | write | `0` | ADR 3 airspeed erroneous, undetected (Value: kt CAS error, default -30): unreliable speed / ADR DISAGREE |
+| `failures.adirs.adr3SpeedError` | bool | failure | write | `0` | ADR 3 airspeed erroneous, undetected: unreliable speed / ADR DISAGREE |
+| `failures.adirs.adr3SpeedError.level` | float | failure | write | `-30` | Error (kt, -150 to 150, default -30) of: ADR 3 airspeed erroneous, undetected: unreliable speed / ADR DISAGREE |
 | `failures.adirs.aoaCaptFault` | bool | failure | write | `0` | CAPT AOA sensor failed: ADR 1 AOA not available (NAV CAPT AOA FAULT) |
-| `failures.adirs.aoaCaptStuck` | bool | failure | write | `0` | CAPT AOA vane stuck (undetected): at its present angle, or at Value degrees (a damaged vane, e.g. 35 for the spurious normal law stall warning); ADR 1 AOA erroneous |
+| `failures.adirs.aoaCaptStuck` | bool | failure | write | `0` | CAPT AOA vane stuck (undetected) at its present angle, or bent to a chosen one; ADR 1 AOA erroneous |
+| `failures.adirs.aoaCaptStuck.level` | float | failure | write | `0` | Angle (°, -10 to 40, default "Present angle") of: CAPT AOA vane stuck (undetected) at its present angle, or bent to a chosen one; ADR 1 AOA erroneous |
+| `failures.adirs.aoaCaptStuck.useLevel` | bool | failure | write | `0` | 0: "Present angle" (default), 1: the level (failures.adirs.aoaCaptStuck.level; writing it sets 1) of: CAPT AOA vane stuck (undetected) at its present angle, or bent to a chosen one; ADR 1 AOA erroneous |
 | `failures.adirs.aoaFoFault` | bool | failure | write | `0` | F/O AOA sensor failed: ADR 2 AOA not available (NAV F/O AOA FAULT) |
-| `failures.adirs.aoaFoStuck` | bool | failure | write | `0` | F/O AOA vane stuck (undetected): at its present angle, or at Value degrees (a damaged vane, e.g. 35 for the spurious normal law stall warning); ADR 2 AOA erroneous |
+| `failures.adirs.aoaFoStuck` | bool | failure | write | `0` | F/O AOA vane stuck (undetected) at its present angle, or bent to a chosen one; ADR 2 AOA erroneous |
+| `failures.adirs.aoaFoStuck.level` | float | failure | write | `0` | Angle (°, -10 to 40, default "Present angle") of: F/O AOA vane stuck (undetected) at its present angle, or bent to a chosen one; ADR 2 AOA erroneous |
+| `failures.adirs.aoaFoStuck.useLevel` | bool | failure | write | `0` | 0: "Present angle" (default), 1: the level (failures.adirs.aoaFoStuck.level; writing it sets 1) of: F/O AOA vane stuck (undetected) at its present angle, or bent to a chosen one; ADR 2 AOA erroneous |
 | `failures.adirs.aoaStbyFault` | bool | failure | write | `0` | STBY AOA sensor failed: ADR 3 AOA not available (NAV STBY AOA FAULT) |
-| `failures.adirs.aoaStbyStuck` | bool | failure | write | `0` | STBY AOA vane stuck (undetected): at its present angle, or at Value degrees (a damaged vane, e.g. 35 for the spurious normal law stall warning); ADR 3 AOA erroneous |
+| `failures.adirs.aoaStbyStuck` | bool | failure | write | `0` | STBY AOA vane stuck (undetected) at its present angle, or bent to a chosen one; ADR 3 AOA erroneous |
+| `failures.adirs.aoaStbyStuck.level` | float | failure | write | `0` | Angle (°, -10 to 40, default "Present angle") of: STBY AOA vane stuck (undetected) at its present angle, or bent to a chosen one; ADR 3 AOA erroneous |
+| `failures.adirs.aoaStbyStuck.useLevel` | bool | failure | write | `0` | 0: "Present angle" (default), 1: the level (failures.adirs.aoaStbyStuck.level; writing it sets 1) of: STBY AOA vane stuck (undetected) at its present angle, or bent to a chosen one; ADR 3 AOA erroneous |
 | `failures.adirs.cduFault` | bool | failure | write | `0` | ADIRS CDU fault (STS CDU FAULT on the CDU; only with the ADIRS CDU option) |
 | `failures.adirs.ir1AlignFault` | bool | failure | write | `0` | IR 1 alignment fault: alignment cannot complete (NAV IR NOT ALIGNED) |
-| `failures.adirs.ir1AttDrift` | bool | failure | write | `0` | IR 1 attitude drift, undetected (Value: °/min, default 1): pitch and roll errors grow (ATT DISCREPANCY, IR DISAGREE) |
+| `failures.adirs.ir1AttDrift` | bool | failure | write | `0` | IR 1 attitude drift, undetected: pitch and roll errors grow (ATT DISCREPANCY, IR DISAGREE) |
+| `failures.adirs.ir1AttDrift.level` | float | failure | write | `1` | Drift (°/min, 0 to 60, default 1) of: IR 1 attitude drift, undetected: pitch and roll errors grow (ATT DISCREPANCY, IR DISAGREE) |
 | `failures.adirs.ir1Fault` | bool | failure | write | `0` | IR 1 hard fault: IR lost in every mode (FAULT steady) |
-| `failures.adirs.ir1HdgDrift` | bool | failure | write | `0` | IR 1 heading drift, undetected (Value: °/min, default 0.5): heading error grows (HDG DISCREPANCY) |
+| `failures.adirs.ir1HdgDrift` | bool | failure | write | `0` | IR 1 heading drift, undetected: heading error grows (HDG DISCREPANCY) |
+| `failures.adirs.ir1HdgDrift.level` | float | failure | write | `0.5` | Drift (°/min, 0 to 100, default 0.5) of: IR 1 heading drift, undetected: heading error grows (HDG DISCREPANCY) |
 | `failures.adirs.ir1NavFault` | bool | failure | write | `0` | IR 1 navigation fault: attitude and heading available in ATT (FAULT flashing) |
-| `failures.adirs.ir1PosDrift` | bool | failure | write | `0` | IR 1 excessive position drift, undetected (Value: NM/h, default 15): MIX IRS / FM position in IRS only navigation |
+| `failures.adirs.ir1PosDrift` | bool | failure | write | `0` | IR 1 excessive position drift, undetected: MIX IRS / FM position in IRS only navigation |
+| `failures.adirs.ir1PosDrift.level` | float | failure | write | `15` | Drift (NM/h, 1 to 200, default 15) of: IR 1 excessive position drift, undetected: MIX IRS / FM position in IRS only navigation |
 | `failures.adirs.ir2AlignFault` | bool | failure | write | `0` | IR 2 alignment fault: alignment cannot complete (NAV IR NOT ALIGNED) |
-| `failures.adirs.ir2AttDrift` | bool | failure | write | `0` | IR 2 attitude drift, undetected (Value: °/min, default 1): pitch and roll errors grow (ATT DISCREPANCY, IR DISAGREE) |
+| `failures.adirs.ir2AttDrift` | bool | failure | write | `0` | IR 2 attitude drift, undetected: pitch and roll errors grow (ATT DISCREPANCY, IR DISAGREE) |
+| `failures.adirs.ir2AttDrift.level` | float | failure | write | `1` | Drift (°/min, 0 to 60, default 1) of: IR 2 attitude drift, undetected: pitch and roll errors grow (ATT DISCREPANCY, IR DISAGREE) |
 | `failures.adirs.ir2Fault` | bool | failure | write | `0` | IR 2 hard fault: IR lost in every mode (FAULT steady) |
-| `failures.adirs.ir2HdgDrift` | bool | failure | write | `0` | IR 2 heading drift, undetected (Value: °/min, default 0.5): heading error grows (HDG DISCREPANCY) |
+| `failures.adirs.ir2HdgDrift` | bool | failure | write | `0` | IR 2 heading drift, undetected: heading error grows (HDG DISCREPANCY) |
+| `failures.adirs.ir2HdgDrift.level` | float | failure | write | `0.5` | Drift (°/min, 0 to 100, default 0.5) of: IR 2 heading drift, undetected: heading error grows (HDG DISCREPANCY) |
 | `failures.adirs.ir2NavFault` | bool | failure | write | `0` | IR 2 navigation fault: attitude and heading available in ATT (FAULT flashing) |
-| `failures.adirs.ir2PosDrift` | bool | failure | write | `0` | IR 2 excessive position drift, undetected (Value: NM/h, default 15): MIX IRS / FM position in IRS only navigation |
+| `failures.adirs.ir2PosDrift` | bool | failure | write | `0` | IR 2 excessive position drift, undetected: MIX IRS / FM position in IRS only navigation |
+| `failures.adirs.ir2PosDrift.level` | float | failure | write | `15` | Drift (NM/h, 1 to 200, default 15) of: IR 2 excessive position drift, undetected: MIX IRS / FM position in IRS only navigation |
 | `failures.adirs.ir3AlignFault` | bool | failure | write | `0` | IR 3 alignment fault: alignment cannot complete (NAV IR NOT ALIGNED) |
-| `failures.adirs.ir3AttDrift` | bool | failure | write | `0` | IR 3 attitude drift, undetected (Value: °/min, default 1): pitch and roll errors grow (ATT DISCREPANCY, IR DISAGREE) |
+| `failures.adirs.ir3AttDrift` | bool | failure | write | `0` | IR 3 attitude drift, undetected: pitch and roll errors grow (ATT DISCREPANCY, IR DISAGREE) |
+| `failures.adirs.ir3AttDrift.level` | float | failure | write | `1` | Drift (°/min, 0 to 60, default 1) of: IR 3 attitude drift, undetected: pitch and roll errors grow (ATT DISCREPANCY, IR DISAGREE) |
 | `failures.adirs.ir3Fault` | bool | failure | write | `0` | IR 3 hard fault: IR lost in every mode (FAULT steady) |
-| `failures.adirs.ir3HdgDrift` | bool | failure | write | `0` | IR 3 heading drift, undetected (Value: °/min, default 0.5): heading error grows (HDG DISCREPANCY) |
+| `failures.adirs.ir3HdgDrift` | bool | failure | write | `0` | IR 3 heading drift, undetected: heading error grows (HDG DISCREPANCY) |
+| `failures.adirs.ir3HdgDrift.level` | float | failure | write | `0.5` | Drift (°/min, 0 to 100, default 0.5) of: IR 3 heading drift, undetected: heading error grows (HDG DISCREPANCY) |
 | `failures.adirs.ir3NavFault` | bool | failure | write | `0` | IR 3 navigation fault: attitude and heading available in ATT (FAULT flashing) |
-| `failures.adirs.ir3PosDrift` | bool | failure | write | `0` | IR 3 excessive position drift, undetected (Value: NM/h, default 15): MIX IRS / FM position in IRS only navigation |
+| `failures.adirs.ir3PosDrift` | bool | failure | write | `0` | IR 3 excessive position drift, undetected: MIX IRS / FM position in IRS only navigation |
+| `failures.adirs.ir3PosDrift.level` | float | failure | write | `15` | Drift (NM/h, 1 to 200, default 15) of: IR 3 excessive position drift, undetected: MIX IRS / FM position in IRS only navigation |
 | `failures.adirs.pitotCaptBlocked` | bool | failure | write | `0` | CAPT pitot probe blocked (total pressure frozen) |
 | `failures.adirs.pitotCaptObstructed` | bool | failure | write | `0` | CAPT pitot probe obstructed (ice), drain open: total pressure bleeds to static, ADR 1 CAS falls towards 0 (undetected) |
 | `failures.adirs.pitotFoBlocked` | bool | failure | write | `0` | F/O pitot probe blocked (total pressure frozen) |
@@ -2228,16 +2250,22 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `failures.eis.dmcFwcBus1` | bool | failure | write | `0` | DMC 1/3 to FWC bus lost (with bus 2: EIS DMC/FWC COM FAULT) |
 | `failures.eis.dmcFwcBus2` | bool | failure | write | `0` | DMC 2/3 to FWC bus lost (with bus 1: EIS DMC/FWC COM FAULT) |
 | `failures.eis.duCaptNd` | bool | failure | write | `0` | CAPT ND display unit failure |
+| `failures.eis.duCaptNdBrightness` | bool | failure | write | `0` | CAPT ND display unit brightness degraded (dim with the knob at BRT; DISPLAY BRIGHTNESS DEGRADED on it with the new EIS2 software) |
 | `failures.eis.duCaptNdMonitor` | bool | failure | write | `0` | CAPT ND display discrepancy found by the DMC feedback monitoring (amber CHECK message) |
 | `failures.eis.duCaptPfd` | bool | failure | write | `0` | CAPT PFD display unit failure |
+| `failures.eis.duCaptPfdBrightness` | bool | failure | write | `0` | CAPT PFD display unit brightness degraded (dim with the knob at BRT; DISPLAY BRIGHTNESS DEGRADED on it with the new EIS2 software) |
 | `failures.eis.duCaptPfdMonitor` | bool | failure | write | `0` | CAPT PFD display discrepancy found by the DMC feedback monitoring (amber CHECK message) |
 | `failures.eis.duFoNd` | bool | failure | write | `0` | F/O ND display unit failure |
+| `failures.eis.duFoNdBrightness` | bool | failure | write | `0` | F/O ND display unit brightness degraded (dim with the knob at BRT; DISPLAY BRIGHTNESS DEGRADED on it with the new EIS2 software) |
 | `failures.eis.duFoNdMonitor` | bool | failure | write | `0` | F/O ND display discrepancy found by the DMC feedback monitoring (amber CHECK message) |
 | `failures.eis.duFoPfd` | bool | failure | write | `0` | F/O PFD display unit failure |
+| `failures.eis.duFoPfdBrightness` | bool | failure | write | `0` | F/O PFD display unit brightness degraded (dim with the knob at BRT; DISPLAY BRIGHTNESS DEGRADED on it with the new EIS2 software) |
 | `failures.eis.duFoPfdMonitor` | bool | failure | write | `0` | F/O PFD display discrepancy found by the DMC feedback monitoring (amber CHECK message) |
 | `failures.eis.duLowerEcam` | bool | failure | write | `0` | LOWER ECAM display unit failure |
+| `failures.eis.duLowerEcamBrightness` | bool | failure | write | `0` | LOWER ECAM display unit brightness degraded (dim with the knob at BRT; DISPLAY BRIGHTNESS DEGRADED on it with the new EIS2 software) |
 | `failures.eis.duLowerEcamMonitor` | bool | failure | write | `0` | LOWER ECAM display discrepancy found by the DMC feedback monitoring (amber CHECK message) |
 | `failures.eis.duUpperEcam` | bool | failure | write | `0` | UPPER ECAM display unit failure |
+| `failures.eis.duUpperEcamBrightness` | bool | failure | write | `0` | UPPER ECAM display unit brightness degraded (dim with the knob at BRT; DISPLAY BRIGHTNESS DEGRADED on it with the new EIS2 software) |
 | `failures.eis.duUpperEcamMonitor` | bool | failure | write | `0` | UPPER ECAM display discrepancy found by the DMC feedback monitoring (amber CHECK message) |
 
 ## Failures / Electrical
@@ -2354,12 +2382,18 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `failures.eng.bleedStatus2` | bool | failure | write | `0` | Engine 2 bleed valve status lost by the FADEC |
 | `failures.eng.compressorVane1` | bool | failure | write | `0` | Engine 1 variable bleed / stator vane actuation failure |
 | `failures.eng.compressorVane2` | bool | failure | write | `0` | Engine 2 variable bleed / stator vane actuation failure |
-| `failures.eng.egtHigh1` | bool | failure | write | `0` | Engine 1 hot section deterioration: EGT higher (Value: degrees C, default 120) |
-| `failures.eng.egtHigh2` | bool | failure | write | `0` | Engine 2 hot section deterioration: EGT higher (Value: degrees C, default 120) |
-| `failures.eng.egtSensorA1` | bool | failure | write | `0` | Engine 1 FADEC channel A EGT sensor error (Value: bias degrees C, default 150) |
-| `failures.eng.egtSensorA2` | bool | failure | write | `0` | Engine 2 FADEC channel A EGT sensor error (Value: bias degrees C, default 150) |
-| `failures.eng.egtSensorB1` | bool | failure | write | `0` | Engine 1 FADEC channel B EGT sensor error (Value: bias degrees C, default 150) |
-| `failures.eng.egtSensorB2` | bool | failure | write | `0` | Engine 2 FADEC channel B EGT sensor error (Value: bias degrees C, default 150) |
+| `failures.eng.egtHigh1` | bool | failure | write | `0` | Engine 1 hot section deterioration: EGT higher |
+| `failures.eng.egtHigh1.level` | float | failure | write | `120` | EGT rise (°C, 10 to 500, default 120) of: Engine 1 hot section deterioration: EGT higher |
+| `failures.eng.egtHigh2` | bool | failure | write | `0` | Engine 2 hot section deterioration: EGT higher |
+| `failures.eng.egtHigh2.level` | float | failure | write | `120` | EGT rise (°C, 10 to 500, default 120) of: Engine 2 hot section deterioration: EGT higher |
+| `failures.eng.egtSensorA1` | bool | failure | write | `0` | Engine 1 FADEC channel A EGT sensor error |
+| `failures.eng.egtSensorA1.level` | float | failure | write | `150` | Error (°C, -500 to 500, default 150) of: Engine 1 FADEC channel A EGT sensor error |
+| `failures.eng.egtSensorA2` | bool | failure | write | `0` | Engine 2 FADEC channel A EGT sensor error |
+| `failures.eng.egtSensorA2.level` | float | failure | write | `150` | Error (°C, -500 to 500, default 150) of: Engine 2 FADEC channel A EGT sensor error |
+| `failures.eng.egtSensorB1` | bool | failure | write | `0` | Engine 1 FADEC channel B EGT sensor error |
+| `failures.eng.egtSensorB1.level` | float | failure | write | `150` | Error (°C, -500 to 500, default 150) of: Engine 1 FADEC channel B EGT sensor error |
+| `failures.eng.egtSensorB2` | bool | failure | write | `0` | Engine 2 FADEC channel B EGT sensor error |
+| `failures.eng.egtSensorB2.level` | float | failure | write | `150` | Error (°C, -500 to 500, default 150) of: Engine 2 FADEC channel B EGT sensor error |
 | `failures.eng.eiu1` | bool | failure | write | `0` | Engine 1 EIU failure (EIU-FADEC bus lost: no start, no mode selector) |
 | `failures.eng.eiu2` | bool | failure | write | `0` | Engine 2 EIU failure (EIU-FADEC bus lost: no start, no mode selector) |
 | `failures.eng.evmu` | bool | failure | write | `0` | Engine vibration monitoring unit (EVMU) failure: VIB lost |
@@ -2369,16 +2403,24 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `failures.eng.fadecAlternator2` | bool | failure | write | `0` | Engine 2 FADEC alternator failure (self supply lost) |
 | `failures.eng.fadecB1` | bool | failure | write | `0` | Engine 1 FADEC channel B failure |
 | `failures.eng.fadecB2` | bool | failure | write | `0` | Engine 2 FADEC channel B failure |
+| `failures.eng.fadecDead1` | bool | failure | write | `0` | Engine 1 FADEC destroyed or without any supply: no data and no control, the fuel metering valve closes and the engine shuts down |
+| `failures.eng.fadecDead2` | bool | failure | write | `0` | Engine 2 FADEC destroyed or without any supply: no data and no control, the fuel metering valve closes and the engine shuts down |
 | `failures.eng.fadecOvht1` | bool | failure | write | `0` | Engine 1 FADEC (ECU) overheat |
 | `failures.eng.fadecOvht2` | bool | failure | write | `0` | Engine 2 FADEC (ECU) overheat |
-| `failures.eng.fanDamage1` | bool | failure | write | `0` | Engine 1 fan blade damage (bird / foreign object): high N1 and N2 vibration (Value: N1 VIB units at 100 % N1, default 8) |
-| `failures.eng.fanDamage2` | bool | failure | write | `0` | Engine 2 fan blade damage (bird / foreign object): high N1 and N2 vibration (Value: N1 VIB units at 100 % N1, default 8) |
+| `failures.eng.fanDamage1` | bool | failure | write | `0` | Engine 1 fan blade damage (bird / foreign object): high N1 and N2 vibration |
+| `failures.eng.fanDamage1.level` | float | failure | write | `8` | Vibration at 100 % N1 (units, 1 to 20, default 8) of: Engine 1 fan blade damage (bird / foreign object): high N1 and N2 vibration |
+| `failures.eng.fanDamage2` | bool | failure | write | `0` | Engine 2 fan blade damage (bird / foreign object): high N1 and N2 vibration |
+| `failures.eng.fanDamage2.level` | float | failure | write | `8` | Vibration at 100 % N1 (units, 1 to 20, default 8) of: Engine 2 fan blade damage (bird / foreign object): high N1 and N2 vibration |
 | `failures.eng.fanSeized1` | bool | failure | write | `0` | Engine 1 fan (N1 rotor) seized: no N1 rotation, the engine cannot run (LOW N1 / NO N1 ROTATION at start) |
 | `failures.eng.fanSeized2` | bool | failure | write | `0` | Engine 2 fan (N1 rotor) seized: no N1 rotation, the engine cannot run (LOW N1 / NO N1 ROTATION at start) |
-| `failures.eng.ffSensorA1` | bool | failure | write | `0` | Engine 1 FADEC channel A fuel flow sensor error (Value: bias kg/h, default 800) |
-| `failures.eng.ffSensorA2` | bool | failure | write | `0` | Engine 2 FADEC channel A fuel flow sensor error (Value: bias kg/h, default 800) |
-| `failures.eng.ffSensorB1` | bool | failure | write | `0` | Engine 1 FADEC channel B fuel flow sensor error (Value: bias kg/h, default 800) |
-| `failures.eng.ffSensorB2` | bool | failure | write | `0` | Engine 2 FADEC channel B fuel flow sensor error (Value: bias kg/h, default 800) |
+| `failures.eng.ffSensorA1` | bool | failure | write | `0` | Engine 1 FADEC channel A fuel flow sensor error |
+| `failures.eng.ffSensorA1.level` | float | failure | write | `800` | Error (kg/h, -3000 to 3000, default 800) of: Engine 1 FADEC channel A fuel flow sensor error |
+| `failures.eng.ffSensorA2` | bool | failure | write | `0` | Engine 2 FADEC channel A fuel flow sensor error |
+| `failures.eng.ffSensorA2.level` | float | failure | write | `800` | Error (kg/h, -3000 to 3000, default 800) of: Engine 2 FADEC channel A fuel flow sensor error |
+| `failures.eng.ffSensorB1` | bool | failure | write | `0` | Engine 1 FADEC channel B fuel flow sensor error |
+| `failures.eng.ffSensorB1.level` | float | failure | write | `800` | Error (kg/h, -3000 to 3000, default 800) of: Engine 1 FADEC channel B fuel flow sensor error |
+| `failures.eng.ffSensorB2` | bool | failure | write | `0` | Engine 2 FADEC channel B fuel flow sensor error |
+| `failures.eng.ffSensorB2.level` | float | failure | write | `800` | Error (kg/h, -3000 to 3000, default 800) of: Engine 2 FADEC channel B fuel flow sensor error |
 | `failures.eng.flameout1` | bool | failure | write | `0` | Engine 1 flameout: combustion lost, the engine runs down (the FADEC's relight succeeds once the failure is cleared) |
 | `failures.eng.flameout2` | bool | failure | write | `0` | Engine 2 flameout: combustion lost, the engine runs down (the FADEC's relight succeeds once the failure is cleared) |
 | `failures.eng.fuelContamination` | bool | failure | write | `0` | Fuel contamination: both engines' fuel filters clogged (ENG 1 + 2 FUEL FILTER CLOG, ENG FUEL CONTAMINATED) |
@@ -2390,24 +2432,44 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `failures.eng.fuelReturnValve2` | bool | failure | write | `0` | Engine 2 fuel return valve failed closed (CFM56 / LEAP-1A: ENG FUEL RETURN VALVE, VALVE NOT OPEN; no effect on the V2500) |
 | `failures.eng.fuelReturnValveOpen1` | bool | failure | write | `0` | Engine 1 fuel return valve failed open (CFM56 / LEAP-1A: ENG FUEL RETURN VALVE, VALVE NOT CLOSED; no effect on the V2500) |
 | `failures.eng.fuelReturnValveOpen2` | bool | failure | write | `0` | Engine 2 fuel return valve failed open (CFM56 / LEAP-1A: ENG FUEL RETURN VALVE, VALVE NOT CLOSED; no effect on the V2500) |
+| `failures.eng.hotStart1` | bool | failure | write | `0` | Engine 1 hot start: slow acceleration, EGT towards or over the start limit |
+| `failures.eng.hotStart1.level` | float | failure | write | `150` | Peak EGT from the start limit (°C, -150 to 250, default 150) of: Engine 1 hot start: slow acceleration, EGT towards or over the start limit |
+| `failures.eng.hotStart2` | bool | failure | write | `0` | Engine 2 hot start: slow acceleration, EGT towards or over the start limit |
+| `failures.eng.hotStart2.level` | float | failure | write | `150` | Peak EGT from the start limit (°C, -150 to 250, default 150) of: Engine 2 hot start: slow acceleration, EGT towards or over the start limit |
 | `failures.eng.hpFuelValve1` | bool | failure | write | `0` | Engine 1 HP fuel valve failed closed |
 | `failures.eng.hpFuelValve2` | bool | failure | write | `0` | Engine 2 HP fuel valve failed closed |
+| `failures.eng.hungStart1` | bool | failure | write | `0` | Engine 1 hung start: lights up, then N2 stagnates below idle |
+| `failures.eng.hungStart1.level` | float | failure | write | `40` | N2 reached (%, 28 to 42, default 40) of: Engine 1 hung start: lights up, then N2 stagnates below idle |
+| `failures.eng.hungStart2` | bool | failure | write | `0` | Engine 2 hung start: lights up, then N2 stagnates below idle |
+| `failures.eng.hungStart2.level` | float | failure | write | `40` | N2 reached (%, 28 to 42, default 40) of: Engine 2 hung start: lights up, then N2 stagnates below idle |
 | `failures.eng.ignA1` | bool | failure | write | `0` | Engine 1 ignition circuit A (igniter A) failure |
 | `failures.eng.ignA2` | bool | failure | write | `0` | Engine 2 ignition circuit A (igniter A) failure |
 | `failures.eng.ignB1` | bool | failure | write | `0` | Engine 1 ignition circuit B (igniter B) failure |
 | `failures.eng.ignB2` | bool | failure | write | `0` | Engine 2 ignition circuit B (igniter B) failure |
-| `failures.eng.n1SensorA1` | bool | failure | write | `0` | Engine 1 FADEC channel A N1 sensor error (Value: bias %, default 10) |
-| `failures.eng.n1SensorA2` | bool | failure | write | `0` | Engine 2 FADEC channel A N1 sensor error (Value: bias %, default 10) |
-| `failures.eng.n1SensorB1` | bool | failure | write | `0` | Engine 1 FADEC channel B N1 sensor error (Value: bias %, default 10) |
-| `failures.eng.n1SensorB2` | bool | failure | write | `0` | Engine 2 FADEC channel B N1 sensor error (Value: bias %, default 10) |
-| `failures.eng.n2SensorA1` | bool | failure | write | `0` | Engine 1 FADEC channel A N2 sensor error (Value: bias %, default 10) |
-| `failures.eng.n2SensorA2` | bool | failure | write | `0` | Engine 2 FADEC channel A N2 sensor error (Value: bias %, default 10) |
-| `failures.eng.n2SensorB1` | bool | failure | write | `0` | Engine 1 FADEC channel B N2 sensor error (Value: bias %, default 10) |
-| `failures.eng.n2SensorB2` | bool | failure | write | `0` | Engine 2 FADEC channel B N2 sensor error (Value: bias %, default 10) |
+| `failures.eng.n1SensorA1` | bool | failure | write | `0` | Engine 1 FADEC channel A N1 sensor error |
+| `failures.eng.n1SensorA1.level` | float | failure | write | `10` | Error (%, -50 to 50, default 10) of: Engine 1 FADEC channel A N1 sensor error |
+| `failures.eng.n1SensorA2` | bool | failure | write | `0` | Engine 2 FADEC channel A N1 sensor error |
+| `failures.eng.n1SensorA2.level` | float | failure | write | `10` | Error (%, -50 to 50, default 10) of: Engine 2 FADEC channel A N1 sensor error |
+| `failures.eng.n1SensorB1` | bool | failure | write | `0` | Engine 1 FADEC channel B N1 sensor error |
+| `failures.eng.n1SensorB1.level` | float | failure | write | `10` | Error (%, -50 to 50, default 10) of: Engine 1 FADEC channel B N1 sensor error |
+| `failures.eng.n1SensorB2` | bool | failure | write | `0` | Engine 2 FADEC channel B N1 sensor error |
+| `failures.eng.n1SensorB2.level` | float | failure | write | `10` | Error (%, -50 to 50, default 10) of: Engine 2 FADEC channel B N1 sensor error |
+| `failures.eng.n2SensorA1` | bool | failure | write | `0` | Engine 1 FADEC channel A N2 sensor error |
+| `failures.eng.n2SensorA1.level` | float | failure | write | `10` | Error (%, -50 to 50, default 10) of: Engine 1 FADEC channel A N2 sensor error |
+| `failures.eng.n2SensorA2` | bool | failure | write | `0` | Engine 2 FADEC channel A N2 sensor error |
+| `failures.eng.n2SensorA2.level` | float | failure | write | `10` | Error (%, -50 to 50, default 10) of: Engine 2 FADEC channel A N2 sensor error |
+| `failures.eng.n2SensorB1` | bool | failure | write | `0` | Engine 1 FADEC channel B N2 sensor error |
+| `failures.eng.n2SensorB1.level` | float | failure | write | `10` | Error (%, -50 to 50, default 10) of: Engine 1 FADEC channel B N2 sensor error |
+| `failures.eng.n2SensorB2` | bool | failure | write | `0` | Engine 2 FADEC channel B N2 sensor error |
+| `failures.eng.n2SensorB2.level` | float | failure | write | `10` | Error (%, -50 to 50, default 10) of: Engine 2 FADEC channel B N2 sensor error |
 | `failures.eng.oilCooling1` | bool | failure | write | `0` | Engine 1 oil cooling loss (fuel/oil heat exchanger): oil temperature rises |
 | `failures.eng.oilCooling2` | bool | failure | write | `0` | Engine 2 oil cooling loss (fuel/oil heat exchanger): oil temperature rises |
 | `failures.eng.oilFilter1` | bool | failure | write | `0` | Engine 1 oil filter clogged |
 | `failures.eng.oilFilter2` | bool | failure | write | `0` | Engine 2 oil filter clogged |
+| `failures.eng.oilLeak1` | bool | failure | write | `0` | Engine 1 oil leak: the quantity falls, then the pressure once the tank is empty |
+| `failures.eng.oilLeak1.level` | float | failure | write | `120` | Leak rate (qt/h, 5 to 1200, default 120) of: Engine 1 oil leak: the quantity falls, then the pressure once the tank is empty |
+| `failures.eng.oilLeak2` | bool | failure | write | `0` | Engine 2 oil leak: the quantity falls, then the pressure once the tank is empty |
+| `failures.eng.oilLeak2.level` | float | failure | write | `120` | Leak rate (qt/h, 5 to 1200, default 120) of: Engine 2 oil leak: the quantity falls, then the pressure once the tank is empty |
 | `failures.eng.oilPump1` | bool | failure | write | `0` | Engine 1 oil pump failure: oil pressure lost |
 | `failures.eng.oilPump2` | bool | failure | write | `0` | Engine 2 oil pump failure: oil pressure lost |
 | `failures.eng.ovspdProt1` | bool | failure | write | `0` | Engine 1 N2 overspeed protection failure |
@@ -2422,12 +2484,18 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `failures.eng.revJammed2` | bool | failure | write | `0` | Engine 2 thrust reverser jammed stowed (does not deploy) |
 | `failures.eng.revSwitch1` | bool | failure | write | `0` | Engine 1 thrust reverser permission (lever) switch failure |
 | `failures.eng.revSwitch2` | bool | failure | write | `0` | Engine 2 thrust reverser permission (lever) switch failure |
-| `failures.eng.revUnlocked1` | bool | failure | write | `0` | Engine 1 thrust reverser lock failure: door unlocked (Value: door opening 0..1, default 0) |
-| `failures.eng.revUnlocked2` | bool | failure | write | `0` | Engine 2 thrust reverser lock failure: door unlocked (Value: door opening 0..1, default 0) |
+| `failures.eng.revUnlocked1` | bool | failure | write | `0` | Engine 1 thrust reverser lock failure: door unlocked |
+| `failures.eng.revUnlocked1.level` | float | failure | write | `0` | Door opening (%, 0 to 100, default 0) of: Engine 1 thrust reverser lock failure: door unlocked |
+| `failures.eng.revUnlocked2` | bool | failure | write | `0` | Engine 2 thrust reverser lock failure: door unlocked |
+| `failures.eng.revUnlocked2.level` | float | failure | write | `0` | Door opening (%, 0 to 100, default 0) of: Engine 2 thrust reverser lock failure: door unlocked |
+| `failures.eng.seized1` | bool | failure | write | `0` | Engine 1 core seized (N2 rotor): N2 to 0 with vibration, no windmilling, no relight; its generator, hydraulic pump and bleed lost |
+| `failures.eng.seized2` | bool | failure | write | `0` | Engine 2 core seized (N2 rotor): N2 to 0 with vibration, no windmilling, no relight; its generator, hydraulic pump and bleed lost |
 | `failures.eng.sensors1` | bool | failure | write | `0` | Engine 1 FADEC sensors lost on both channels (PS3, T25, T3) |
 | `failures.eng.sensors2` | bool | failure | write | `0` | Engine 2 FADEC sensors lost on both channels (PS3, T25, T3) |
-| `failures.eng.stall1` | bool | failure | write | `0` | Engine 1 compressor stall: surges above a thrust threshold (Value: N1 %, default 65; N1 / N2 fluctuations, thrust loss, EGT and VIB rise, ENG STALL; idle recovers; a start in progress aborts) |
-| `failures.eng.stall2` | bool | failure | write | `0` | Engine 2 compressor stall: surges above a thrust threshold (Value: N1 %, default 65; N1 / N2 fluctuations, thrust loss, EGT and VIB rise, ENG STALL; idle recovers; a start in progress aborts) |
+| `failures.eng.stall1` | bool | failure | write | `0` | Engine 1 compressor stall: surges above a thrust threshold (N1 / N2 fluctuations, thrust loss, EGT and VIB rise, ENG STALL; idle recovers; a start in progress aborts) |
+| `failures.eng.stall1.level` | float | failure | write | `65` | Surges above (% N1, 45 to 100, default 65) of: Engine 1 compressor stall: surges above a thrust threshold (N1 / N2 fluctuations, thrust loss, EGT and VIB rise, ENG STALL; idle recovers; a start in progress aborts) |
+| `failures.eng.stall2` | bool | failure | write | `0` | Engine 2 compressor stall: surges above a thrust threshold (N1 / N2 fluctuations, thrust loss, EGT and VIB rise, ENG STALL; idle recovers; a start in progress aborts) |
+| `failures.eng.stall2.level` | float | failure | write | `65` | Surges above (% N1, 45 to 100, default 65) of: Engine 2 compressor stall: surges above a thrust threshold (N1 / N2 fluctuations, thrust loss, EGT and VIB rise, ENG STALL; idle recovers; a start in progress aborts) |
 | `failures.eng.startValveClosed1` | bool | failure | write | `0` | Engine 1 start valve stuck closed |
 | `failures.eng.startValveClosed2` | bool | failure | write | `0` | Engine 2 start valve stuck closed |
 | `failures.eng.startValveOpen1` | bool | failure | write | `0` | Engine 1 start valve stuck open |
@@ -2438,8 +2506,10 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `failures.eng.tlaResolverA2` | bool | failure | write | `0` | Thrust lever 2 resolver A (FADEC 2 channel A) failure |
 | `failures.eng.tlaResolverB1` | bool | failure | write | `0` | Thrust lever 1 resolver B (FADEC 1 channel B) failure |
 | `failures.eng.tlaResolverB2` | bool | failure | write | `0` | Thrust lever 2 resolver B (FADEC 2 channel B) failure |
-| `failures.eng.tlaResolverDrift1` | bool | failure | write | `0` | Thrust lever 1 resolver B drift: both resolvers disagree (Value: degrees, default 10) |
-| `failures.eng.tlaResolverDrift2` | bool | failure | write | `0` | Thrust lever 2 resolver B drift: both resolvers disagree (Value: degrees, default 10) |
+| `failures.eng.tlaResolverDrift1` | bool | failure | write | `0` | Thrust lever 1 resolver B drift: both resolvers disagree |
+| `failures.eng.tlaResolverDrift1.level` | float | failure | write | `10` | Error (°, -40 to 40, default 10) of: Thrust lever 1 resolver B drift: both resolvers disagree |
+| `failures.eng.tlaResolverDrift2` | bool | failure | write | `0` | Thrust lever 2 resolver B drift: both resolvers disagree |
+| `failures.eng.tlaResolverDrift2.level` | float | failure | write | `10` | Error (°, -40 to 40, default 10) of: Thrust lever 2 resolver B drift: both resolvers disagree |
 
 ## Failures / Engines (CFM)
 
@@ -2464,10 +2534,14 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `failures.eng.bearing4Seal2` | bool | failure | write | `0` | Engine 2 No. 4 bearing failed seal / clogged restrictor: high pressure (IAE) |
 | `failures.eng.epr1` | bool | failure | write | `0` | Engine 1 EPR sensing lost (P2 / P5): automatic N1 rated mode (IAE) |
 | `failures.eng.epr2` | bool | failure | write | `0` | Engine 2 EPR sensing lost (P2 / P5): automatic N1 rated mode (IAE) |
-| `failures.eng.eprSensorA1` | bool | failure | write | `0` | Engine 1 FADEC channel A EPR sensor error (Value: bias, default 0.10; IAE) |
-| `failures.eng.eprSensorA2` | bool | failure | write | `0` | Engine 2 FADEC channel A EPR sensor error (Value: bias, default 0.10; IAE) |
-| `failures.eng.eprSensorB1` | bool | failure | write | `0` | Engine 1 FADEC channel B EPR sensor error (Value: bias, default 0.10; IAE) |
-| `failures.eng.eprSensorB2` | bool | failure | write | `0` | Engine 2 FADEC channel B EPR sensor error (Value: bias, default 0.10; IAE) |
+| `failures.eng.eprSensorA1` | bool | failure | write | `0` | Engine 1 FADEC channel A EPR sensor error (IAE) |
+| `failures.eng.eprSensorA1.level` | float | failure | write | `0.1` | Error (EPR, -0.5 to 0.5, default 0.1) of: Engine 1 FADEC channel A EPR sensor error (IAE) |
+| `failures.eng.eprSensorA2` | bool | failure | write | `0` | Engine 2 FADEC channel A EPR sensor error (IAE) |
+| `failures.eng.eprSensorA2.level` | float | failure | write | `0.1` | Error (EPR, -0.5 to 0.5, default 0.1) of: Engine 2 FADEC channel A EPR sensor error (IAE) |
+| `failures.eng.eprSensorB1` | bool | failure | write | `0` | Engine 1 FADEC channel B EPR sensor error (IAE) |
+| `failures.eng.eprSensorB1.level` | float | failure | write | `0.1` | Error (EPR, -0.5 to 0.5, default 0.1) of: Engine 1 FADEC channel B EPR sensor error (IAE) |
+| `failures.eng.eprSensorB2` | bool | failure | write | `0` | Engine 2 FADEC channel B EPR sensor error (IAE) |
+| `failures.eng.eprSensorB2.level` | float | failure | write | `0.1` | Error (EPR, -0.5 to 0.5, default 0.1) of: Engine 2 FADEC channel B EPR sensor error (IAE) |
 | `failures.eng.fuelDiverterValve1` | bool | failure | write | `0` | Engine 1 fuel diverter valve fault (IAE) |
 | `failures.eng.fuelDiverterValve2` | bool | failure | write | `0` | Engine 2 fuel diverter valve fault (IAE) |
 | `failures.eng.fuelOvht1` | bool | failure | write | `0` | Engine 1 fuel overheat: the EEC off-loads the IDG (IAE HOT FUEL) |
@@ -2499,8 +2573,10 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `failures.eng.fanCowl2` | bool | failure | write | `0` | Engine 2 fan cowl not closed (latches open; LEAP-1A: ENG FAN COWL NOT CLSD, memo ENG COWL on ground) |
 | `failures.eng.fuelFilterPartly1` | bool | failure | write | `0` | Engine 1 fuel filter partly clogged, impending bypass (LEAP-1A: ENG FUEL FILTER - PARTLY CLOGGED) |
 | `failures.eng.fuelFilterPartly2` | bool | failure | write | `0` | Engine 2 fuel filter partly clogged, impending bypass (LEAP-1A: ENG FUEL FILTER - PARTLY CLOGGED) |
-| `failures.eng.fuelLeak1` | bool | failure | write | `0` | Engine 1 fuel leak downstream of the fuel metering valve: metered fuel flow, F.USED and the tank burn higher (Value: kg/h, default 1000; LEAP-1A: ENG FUEL LEAK) |
-| `failures.eng.fuelLeak2` | bool | failure | write | `0` | Engine 2 fuel leak downstream of the fuel metering valve: metered fuel flow, F.USED and the tank burn higher (Value: kg/h, default 1000; LEAP-1A: ENG FUEL LEAK) |
+| `failures.eng.fuelLeak1` | bool | failure | write | `0` | Engine 1 fuel leak downstream of the fuel metering valve: metered fuel flow, F.USED and the tank burn higher (LEAP-1A: ENG FUEL LEAK) |
+| `failures.eng.fuelLeak1.level` | float | failure | write | `1000` | Leak rate (kg/h, 100 to 8000, default 1000) of: Engine 1 fuel leak downstream of the fuel metering valve: metered fuel flow, F.USED and the tank burn higher (LEAP-1A: ENG FUEL LEAK) |
+| `failures.eng.fuelLeak2` | bool | failure | write | `0` | Engine 2 fuel leak downstream of the fuel metering valve: metered fuel flow, F.USED and the tank burn higher (LEAP-1A: ENG FUEL LEAK) |
+| `failures.eng.fuelLeak2.level` | float | failure | write | `1000` | Leak rate (kg/h, 100 to 8000, default 1000) of: Engine 2 fuel leak downstream of the fuel metering valve: metered fuel flow, F.USED and the tank burn higher (LEAP-1A: ENG FUEL LEAK) |
 | `failures.eng.fuelReturnValveSensor1` | bool | failure | write | `0` | Engine 1 fuel return valve position signal invalid on both FADEC channels (LEAP-1A: ENG FUEL RETURN VALVE, SENSOR FAULT) |
 | `failures.eng.fuelReturnValveSensor2` | bool | failure | write | `0` | Engine 2 fuel return valve position signal invalid on both FADEC channels (LEAP-1A: ENG FUEL RETURN VALVE, SENSOR FAULT) |
 | `failures.eng.fuelSensorFilter1` | bool | failure | write | `0` | Engine 1 fuel filter clogging sensor failure: FUEL FILTER CLOG no longer detected (LEAP-1A: ENG FUEL SENSOR FAULT, FUEL FILTER SENSOR) |
@@ -2553,6 +2629,11 @@ for texts, else what a running Systems reported when the list was made (cold and
 | Dataref | Type | Kind | Access | Sample value | Description |
 | --- | --- | --- | --- | --- | --- |
 | `failures.fire.apu` | bool | failure | write | `0` | APU fire, out after the agent |
+| `failures.fire.apu.clearAll` | bool | failure | momentary | `0` | APU fire: clears the fire and every failure it caused |
+| `failures.fire.apu.damage` | string | failure | write | `"fireOnly"` | APU fire, what it damages while it burns: "fireOnly" (default) or "damage", "randomLight", "randomHeavy"; reads "custom" for any other damageItems |
+| `failures.fire.apu.damageDone` | string | failure | read | `""` | APU fire, the damage items that have happened, separated by commas |
+| `failures.fire.apu.damageItems` | string | failure | write | `""` | APU fire, the damage item by item, separated by commas: ecb, generator, bleedLeak, loopA, loopB, loops, squib |
+| `failures.fire.apu.damagePace` | string | failure | write | `"normal"` | APU fire, how fast the damage comes: "slow", "normal" (default), "fast" |
 | `failures.fire.apuBottleDischarged` | bool | failure | write | `0` | APU AGENT discharged (bottle empty, DISCH light; clear = bottle refilled) |
 | `failures.fire.apuBottleLeak` | bool | failure | write | `0` | APU bottle leaking: loses its agent (DISCH light) |
 | `failures.fire.apuBottleSquib` | bool | failure | write | `0` | APU bottle squib failed (no discharge, no SQUIB light at the test) |
@@ -2574,6 +2655,11 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `failures.fire.cargoSquibAft` | bool | failure | write | `0` | Cargo bottle AFT discharge head squib failed (SMOKE AFT CRG BTL FAULT) |
 | `failures.fire.cargoSquibFwd` | bool | failure | write | `0` | Cargo bottle FWD discharge head squib failed (SMOKE FWD CRG BTL FAULT) |
 | `failures.fire.eng1` | bool | failure | write | `0` | Engine 1 fire, out after one agent |
+| `failures.fire.eng1.clearAll` | bool | failure | momentary | `0` | ENG 1 fire: clears the fire and every failure it caused |
+| `failures.fire.eng1.damage` | string | failure | write | `"fireOnly"` | ENG 1 fire, what it damages while it burns: "fireOnly" (default) or "engineDamage", "severe", "randomLight", "randomMedium", "randomHeavy"; reads "custom" for any other damageItems |
+| `failures.fire.eng1.damageDone` | string | failure | read | `""` | ENG 1 fire, the damage items that have happened, separated by commas |
+| `failures.fire.eng1.damageItems` | string | failure | write | `""` | ENG 1 fire, the damage item by item, separated by commas: flameout, seizure, fadecA, fadecB, fadec, loopA, loopB, loops, squib1, squib2, eiu, oil, bleed, generator, hydraulic, reverser |
+| `failures.fire.eng1.damagePace` | string | failure | write | `"normal"` | ENG 1 fire, how fast the damage comes: "slow", "normal" (default), "fast" |
 | `failures.fire.eng1Bottle1Discharged` | bool | failure | write | `0` | ENG 1 AGENT 1 discharged (bottle empty, DISCH light; clear = bottle refilled) |
 | `failures.fire.eng1Bottle1Leak` | bool | failure | write | `0` | Engine 1 bottle 1 leaking: loses its agent (DISCH light) |
 | `failures.fire.eng1Bottle1Squib` | bool | failure | write | `0` | Engine 1 bottle 1 squib failed (no discharge, no SQUIB light at the test) |
@@ -2586,6 +2672,11 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `failures.fire.eng1TwoAgents` | bool | failure | write | `0` | Engine 1 fire, out only after both agents |
 | `failures.fire.eng1Unextinguishable` | bool | failure | write | `0` | Engine 1 fire, not extinguishable (still burning after both agents) |
 | `failures.fire.eng2` | bool | failure | write | `0` | Engine 2 fire, out after one agent |
+| `failures.fire.eng2.clearAll` | bool | failure | momentary | `0` | ENG 2 fire: clears the fire and every failure it caused |
+| `failures.fire.eng2.damage` | string | failure | write | `"fireOnly"` | ENG 2 fire, what it damages while it burns: "fireOnly" (default) or "engineDamage", "severe", "randomLight", "randomMedium", "randomHeavy"; reads "custom" for any other damageItems |
+| `failures.fire.eng2.damageDone` | string | failure | read | `""` | ENG 2 fire, the damage items that have happened, separated by commas |
+| `failures.fire.eng2.damageItems` | string | failure | write | `""` | ENG 2 fire, the damage item by item, separated by commas: flameout, seizure, fadecA, fadecB, fadec, loopA, loopB, loops, squib1, squib2, eiu, oil, bleed, generator, hydraulic, reverser |
+| `failures.fire.eng2.damagePace` | string | failure | write | `"normal"` | ENG 2 fire, how fast the damage comes: "slow", "normal" (default), "fast" |
 | `failures.fire.eng2Bottle1Discharged` | bool | failure | write | `0` | ENG 2 AGENT 1 discharged (bottle empty, DISCH light; clear = bottle refilled) |
 | `failures.fire.eng2Bottle1Leak` | bool | failure | write | `0` | Engine 2 bottle 1 leaking: loses its agent (DISCH light) |
 | `failures.fire.eng2Bottle1Squib` | bool | failure | write | `0` | Engine 2 bottle 1 squib failed (no discharge, no SQUIB light at the test) |
@@ -2685,6 +2776,10 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `failures.fctl.splr5R` | bool | failure | write | `0` | Right spoiler 5 servo failed |
 | `failures.fctl.splr5RRunaway` | bool | failure | write | `0` | Right spoiler 5 runaway: jammed fully extended (F/CTL SPLR FAULT) |
 | `failures.fctl.thsJam` | bool | failure | write | `0` | Stabilizer jammed (STABILIZER JAM) |
+| `failures.fctl.thsRunawayDn` | bool | failure | write | `0` | Pitch trim runaway nose down; electric trim then lost, trim wheel works (STABILIZER JAM) |
+| `failures.fctl.thsRunawayDn.level` | float | failure | write | `1` | Rate (°/s, 0.1 to 2, default 1) of: Pitch trim runaway nose down; electric trim then lost, trim wheel works (STABILIZER JAM) |
+| `failures.fctl.thsRunawayUp` | bool | failure | write | `0` | Pitch trim runaway nose up; electric trim then lost, trim wheel works (STABILIZER JAM) |
+| `failures.fctl.thsRunawayUp.level` | float | failure | write | `1` | Rate (°/s, 0.1 to 2, default 1) of: Pitch trim runaway nose up; electric trim then lost, trim wheel works (STABILIZER JAM) |
 | `failures.fctl.yawDamper` | bool | failure | write | `0` | Yaw damper servo actuator failed (YAW DAMPER SYS) |
 
 ## Failures / FMGC
@@ -2722,10 +2817,14 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `failures.fuel.inertingIggs` | bool | failure | write | `0` | Fuel tank inerting: inert gas generation system (IGGS, air separation module) failure (FUEL INERTING SYS FAULT; with fuel.inerting.installed) |
 | `failures.fuel.lTkPump1` | bool | failure | write | `0` | Left tank pump 1 failure |
 | `failures.fuel.lTkPump2` | bool | failure | write | `0` | Left tank pump 2 failure |
-| `failures.fuel.leakEng1` | bool | failure | write | `0` | Fuel leak on engine 1, downstream of its LP valve (2000 kg/h) |
-| `failures.fuel.leakEng2` | bool | failure | write | `0` | Fuel leak on engine 2, downstream of its LP valve (2000 kg/h) |
-| `failures.fuel.leakLWing` | bool | failure | write | `0` | Fuel leak in the left wing feed line while pressurized (2000 kg/h) |
-| `failures.fuel.leakRWing` | bool | failure | write | `0` | Fuel leak in the right wing feed line while pressurized (2000 kg/h) |
+| `failures.fuel.leakEng1` | bool | failure | write | `0` | Fuel leak on engine 1, downstream of its LP valve |
+| `failures.fuel.leakEng1.level` | float | failure | write | `2000` | Leak rate (kg/h, 100 to 12000, default 2000) of: Fuel leak on engine 1, downstream of its LP valve |
+| `failures.fuel.leakEng2` | bool | failure | write | `0` | Fuel leak on engine 2, downstream of its LP valve |
+| `failures.fuel.leakEng2.level` | float | failure | write | `2000` | Leak rate (kg/h, 100 to 12000, default 2000) of: Fuel leak on engine 2, downstream of its LP valve |
+| `failures.fuel.leakLWing` | bool | failure | write | `0` | Fuel leak in the left wing feed line while pressurized |
+| `failures.fuel.leakLWing.level` | float | failure | write | `2000` | Leak rate (kg/h, 100 to 12000, default 2000) of: Fuel leak in the left wing feed line while pressurized |
+| `failures.fuel.leakRWing` | bool | failure | write | `0` | Fuel leak in the right wing feed line while pressurized |
+| `failures.fuel.leakRWing.level` | float | failure | write | `2000` | Leak rate (kg/h, 100 to 12000, default 2000) of: Fuel leak in the right wing feed line while pressurized |
 | `failures.fuel.loLvlDet` | bool | failure | write | `0` | Both wing tank low level sensors failed (A320neo: FUEL LO LVL DET FAULT; no effect on the A320ceo) |
 | `failures.fuel.overflowSensorL` | bool | failure | write | `0` | Left surge tank overflow sensor failure (FUEL OVERFLOW PROT FAULT) |
 | `failures.fuel.overflowSensorR` | bool | failure | write | `0` | Right surge tank overflow sensor failure (FUEL OVERFLOW PROT FAULT) |
@@ -2753,19 +2852,23 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `failures.hyd.bElecPump` | bool | failure | write | `0` | Blue electric pump failure |
 | `failures.hyd.bElecPumpOvht` | bool | failure | write | `0` | Blue electric pump overheat |
 | `failures.hyd.bLeak` | bool | failure | write | `0` | Blue system external leak |
+| `failures.hyd.bLeak.level` | float | failure | write | `2` | Leak rate (L/min, 0.1 to 20, default 2) of: Blue system external leak |
 | `failures.hyd.bRsvrAir` | bool | failure | write | `0` | Blue reservoir air pressure loss |
 | `failures.hyd.bRsvrOvht` | bool | failure | write | `0` | Blue fluid overheat |
 | `failures.hyd.gEdp` | bool | failure | write | `0` | Engine 1 pump (green) failure |
 | `failures.hyd.gLeak` | bool | failure | write | `0` | Green system external leak |
+| `failures.hyd.gLeak.level` | float | failure | write | `2` | Leak rate (L/min, 0.1 to 20, default 2) of: Green system external leak |
 | `failures.hyd.gRsvrAir` | bool | failure | write | `0` | Green reservoir air pressure loss |
 | `failures.hyd.gRsvrOvht` | bool | failure | write | `0` | Green fluid overheat |
 | `failures.hyd.ptu` | bool | failure | write | `0` | PTU failure (does not run) |
 | `failures.hyd.rat` | bool | failure | write | `0` | RAT pump failure |
 | `failures.hyd.ratExtended` | bool | failure | write | `0` | RAT extended (AC BUS 1 + 2 lost in flight, RAT MAN ON or EMER ELEC MAN ON; clear = stowed, in flight too) |
+| `failures.hyd.ratSolenoid1` | bool | failure | write | `0` | RAT deploy solenoid 1 failure: no automatic extension nor RAT MAN ON (EMER ELEC PWR MAN ON extends it) |
 | `failures.hyd.yEdp` | bool | failure | write | `0` | Engine 2 pump (yellow) failure |
 | `failures.hyd.yElecPump` | bool | failure | write | `0` | Yellow electric pump failure |
 | `failures.hyd.yElecPumpOvht` | bool | failure | write | `0` | Yellow electric pump overheat |
 | `failures.hyd.yLeak` | bool | failure | write | `0` | Yellow system external leak |
+| `failures.hyd.yLeak.level` | float | failure | write | `2` | Leak rate (L/min, 0.1 to 20, default 2) of: Yellow system external leak |
 | `failures.hyd.yRsvrAir` | bool | failure | write | `0` | Yellow reservoir air pressure loss |
 | `failures.hyd.yRsvrOvht` | bool | failure | write | `0` | Yellow fluid overheat |
 
@@ -2801,11 +2904,19 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `failures.brakes.accuPrechargeLow` | bool | failure | write | `0` | Yellow brake accumulator nitrogen precharge lost (few brake applications) |
 | `failures.brakes.altnReleasedL` | bool | failure | write | `0` | Left gear brakes released in alternate braking (BRAKES ALTN L RELEASED) |
 | `failures.brakes.altnReleasedR` | bool | failure | write | `0` | Right gear brakes released in alternate braking (BRAKES ALTN R RELEASED) |
-| `failures.brakes.antiSkid` | bool | failure | write | `0` | Anti-skid failure (detected by the BSCU) |
+| `failures.brakes.antiSkid` | bool | failure | write | `0` | Anti-skid and nose wheel steering control lost on both BSCU channels (BRAKES A/SKID N/WS FAULT) |
 | `failures.brakes.autoBrk` | bool | failure | write | `0` | Autobrake failure |
 | `failures.brakes.bscuCh1` | bool | failure | write | `0` | BSCU channel 1 failure (BRAKES SYS 1 FAULT) |
 | `failures.brakes.bscuCh2` | bool | failure | write | `0` | BSCU channel 2 failure (BRAKES SYS 2 FAULT) |
 | `failures.brakes.bscuMinor` | bool | failure | write | `0` | BSCU minor brake / steering fault, no operational effect (BRAKES-N/WS MINOR FAULT) |
+| `failures.brakes.dragging1` | bool | failure | write | `0` | Brake 1 dragging: heats up while rolling (BRAKES HOT), pulls to its side |
+| `failures.brakes.dragging1.level` | float | failure | write | `300` | Drag as brake pressure (psi, 50 to 1500, default 300) of: Brake 1 dragging: heats up while rolling (BRAKES HOT), pulls to its side |
+| `failures.brakes.dragging2` | bool | failure | write | `0` | Brake 2 dragging: heats up while rolling (BRAKES HOT), pulls to its side |
+| `failures.brakes.dragging2.level` | float | failure | write | `300` | Drag as brake pressure (psi, 50 to 1500, default 300) of: Brake 2 dragging: heats up while rolling (BRAKES HOT), pulls to its side |
+| `failures.brakes.dragging3` | bool | failure | write | `0` | Brake 3 dragging: heats up while rolling (BRAKES HOT), pulls to its side |
+| `failures.brakes.dragging3.level` | float | failure | write | `300` | Drag as brake pressure (psi, 50 to 1500, default 300) of: Brake 3 dragging: heats up while rolling (BRAKES HOT), pulls to its side |
+| `failures.brakes.dragging4` | bool | failure | write | `0` | Brake 4 dragging: heats up while rolling (BRAKES HOT), pulls to its side |
+| `failures.brakes.dragging4.level` | float | failure | write | `300` | Drag as brake pressure (psi, 50 to 1500, default 300) of: Brake 4 dragging: heats up while rolling (BRAKES HOT), pulls to its side |
 | `failures.brakes.normSelValveClosed` | bool | failure | write | `0` | Brake normal selector valve failed closed: normal braking lost (WHEEL HYD SEL FAULT) |
 | `failures.brakes.normSelValveOpen` | bool | failure | write | `0` | Brake normal selector valve failed open (WHEEL HYD SEL FAULT) |
 | `failures.brakes.parkBrkValve` | bool | failure | write | `0` | Parking brake control valve jammed where it is (BRAKES PARK BRK FAULT) |
@@ -2813,6 +2924,9 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `failures.brakes.released2` | bool | failure | write | `0` | Brake 2 released in normal braking (BRAKES RELEASED) |
 | `failures.brakes.released3` | bool | failure | write | `0` | Brake 3 released in normal braking (BRAKES RELEASED) |
 | `failures.brakes.released4` | bool | failure | write | `0` | Brake 4 released in normal braking (BRAKES RELEASED) |
+| `failures.lg.downlockLeft` | bool | failure | write | `0` | Left gear does not lock down; the gravity extension locks it (L/G GEAR NOT DOWNLOCKED) |
+| `failures.lg.downlockNose` | bool | failure | write | `0` | Nose gear does not lock down; the gravity extension locks it (L/G GEAR NOT DOWNLOCKED) |
+| `failures.lg.downlockRight` | bool | failure | write | `0` | Right gear does not lock down; the gravity extension locks it (L/G GEAR NOT DOWNLOCKED) |
 | `failures.lg.lgciu1` | bool | failure | write | `0` | LGCIU 1 failure |
 | `failures.lg.lgciu2` | bool | failure | write | `0` | LGCIU 2 failure |
 | `failures.lg.uplockLeft` | bool | failure | write | `0` | left gear uplock stays in the locked position after extension (L/G GEAR UPLOCK FAULT) |
@@ -2924,6 +3038,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `failures.bleed.rWingLeakLoopB` | bool | failure | write | `0` | Right wing leak detection loop B inoperative |
 | `failures.bleed.wingAntiIce1Closed` | bool | failure | write | `0` | Left wing anti-ice valve failed closed |
 | `failures.bleed.wingAntiIce2Closed` | bool | failure | write | `0` | Right wing anti-ice valve failed closed |
+| `failures.bleed.xbleedAuto` | bool | failure | write | `0` | Crossbleed valve automatic control failed (manual control works) |
 | `failures.bleed.xbleedJammed` | bool | failure | write | `0` | Crossbleed valve jammed in its present position |
 
 ## Failures / Pressurization
@@ -2933,6 +3048,8 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `failures.press.cpc1` | bool | failure | write | `0` | Cabin pressure controller 1 failure |
 | `failures.press.cpc2` | bool | failure | write | `0` | Cabin pressure controller 2 failure |
 | `failures.press.doorSealLeak` | bool | failure | write | `0` | Excessive cabin leakage (door seal) |
+| `failures.press.doorSealLeak.level` | float | failure | write | `5600` | Cabin climb (ft/min, 300 to 6000, default "Rapid") of: Excessive cabin leakage (door seal) |
+| `failures.press.doorSealLeak.useLevel` | bool | failure | write | `0` | 0: "Rapid" (default), 1: the level (failures.press.doorSealLeak.level; writing it sets 1) of: Excessive cabin leakage (door seal) |
 | `failures.press.outflowValveJammed` | bool | failure | write | `0` | Outflow valve jammed in its present position (all motors) |
 | `failures.press.safetyValve1Open` | bool | failure | write | `0` | Cabin safety valve 1 failed open |
 | `failures.press.safetyValve2Open` | bool | failure | write | `0` | Cabin safety valve 2 failed open |
@@ -2952,8 +3069,8 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `failures.antiIce.foPitotHeat` | bool | failure | write | `0` | F/O pitot probe heater failed (ANTI ICE caution) |
 | `failures.antiIce.foRStatHeat` | bool | failure | write | `0` | F/O right static port heater failed (ANTI ICE caution) |
 | `failures.antiIce.foTatHeat` | bool | failure | write | `0` | F/O TAT probe heater failed (ANTI ICE caution) |
-| `failures.antiIce.iceDetector1` | bool | failure | write | `0` | Ice detector 1 failed (A320neo: both failed = ANTI ICE DETECT FAULT) |
-| `failures.antiIce.iceDetector2` | bool | failure | write | `0` | Ice detector 2 failed (A320neo: both failed = ANTI ICE DETECT FAULT) |
+| `failures.antiIce.iceDetector1` | bool | failure | write | `0` | Ice detector 1 failed (ice detection option: both failed = ANTI ICE DETECT FAULT) |
+| `failures.antiIce.iceDetector2` | bool | failure | write | `0` | Ice detector 2 failed (ice detection option: both failed = ANTI ICE DETECT FAULT) |
 | `failures.antiIce.lWndwHeat` | bool | failure | write | `0` | Left side window heater failed (ANTI ICE caution) |
 | `failures.antiIce.lWshldHeat` | bool | failure | write | `0` | Left windshield heater failed (ANTI ICE caution) |
 | `failures.antiIce.phc1` | bool | failure | write | `0` | Probe heat computer 1 failed: CAPT probes not heated (ANTI ICE CAPT PROBES) |
@@ -2972,9 +3089,11 @@ for texts, else what a running Systems reported when the list was made (cold and
 | --- | --- | --- | --- | --- | --- |
 | `failures.nav.ddrmiFault` | bool | failure | write | `0` | DDRMI internal failure (every flag in view, DME windows blank) |
 | `failures.nav.gps1Fault` | bool | failure | write | `0` | GPS 1 receiver failed (detected: NAV GPS 1 FAULT, the ADIRUs use the other GPS) |
-| `failures.nav.gps1PosError` | bool | failure | write | `0` | GPS 1 position error, undetected (Value: NM, default 1): GPIRS / FM position wrong, NAV FM/GPS POS DISAGREE |
+| `failures.nav.gps1PosError` | bool | failure | write | `0` | GPS 1 position error, undetected: GPIRS / FM position wrong, NAV FM/GPS POS DISAGREE |
+| `failures.nav.gps1PosError.level` | float | failure | write | `1` | Error (NM, 0.1 to 50, default 1) of: GPS 1 position error, undetected: GPIRS / FM position wrong, NAV FM/GPS POS DISAGREE |
 | `failures.nav.gps2Fault` | bool | failure | write | `0` | GPS 2 receiver failed (detected: NAV GPS 2 FAULT, the ADIRUs use the other GPS) |
-| `failures.nav.gps2PosError` | bool | failure | write | `0` | GPS 2 position error, undetected (Value: NM, default 1): GPIRS / FM position wrong, NAV FM/GPS POS DISAGREE |
+| `failures.nav.gps2PosError` | bool | failure | write | `0` | GPS 2 position error, undetected: GPIRS / FM position wrong, NAV FM/GPS POS DISAGREE |
+| `failures.nav.gps2PosError.level` | float | failure | write | `1` | Error (NM, 0.1 to 50, default 1) of: GPS 2 position error, undetected: GPIRS / FM position wrong, NAV FM/GPS POS DISAGREE |
 | `failures.nav.gpsIntegrityLost` | bool | failure | write | `0` | GPS integrity lost (satellite constellation degraded, HIL too high): GPS PRIMARY LOST, IRS only navigation |
 | `failures.nav.gpsJamming` | bool | failure | write | `0` | GPS jamming: both GPS receivers lose the satellites (no position, no GPS time; GPS PRIMARY LOST); after a long jamming the receivers go to FAULT (NAV GPS 1(2) FAULT), cleared with the jamming |
 | `failures.nav.gpsSpoofingFast` | bool | failure | write | `0` | GPS spoofing, fast: false position walking off the track up to 120 kt (rejected by the ADIRUs), GPS time 3 h ahead, GPS altitude falling to the ground (undue TAWS alerts) |
@@ -2989,12 +3108,17 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `failures.radio.gls2` | bool | failure | write | `0` | GLS 2 failure (GLS option): MMR 2 computes no GLS deviation (NAV GLS 2 FAULT) |
 | `failures.radio.hf1` | bool | failure | write | `0` | HF 1 transceiver failure |
 | `failures.radio.hf2` | bool | failure | write | `0` | HF 2 transceiver failure |
+| `failures.radio.ilsGnd` | bool | failure | write | `0` | ILS in use off the air: localizer and glide slope (ground station, not a receiver) |
+| `failures.radio.ilsGndGs` | bool | failure | write | `0` | Glide slope of the ILS in use off the air (ground station, not a receiver) |
+| `failures.radio.ilsGndLoc` | bool | failure | write | `0` | Localizer of the ILS in use off the air (ground station, not a receiver) |
 | `failures.radio.mmr1` | bool | failure | write | `0` | MMR 1 failure |
 | `failures.radio.mmr2` | bool | failure | write | `0` | MMR 2 failure |
 | `failures.radio.ra1` | bool | failure | write | `0` | Radio altimeter 1 failure |
-| `failures.radio.ra1Bias` | bool | failure | write | `0` | Radio altimeter 1 erroneous: reads 800 ft high (NAV RA DEGRADED) |
+| `failures.radio.ra1Bias` | bool | failure | write | `0` | Radio altimeter 1 erroneous: reads too high or too low (NAV RA DEGRADED) |
+| `failures.radio.ra1Bias.level` | float | failure | write | `800` | Error (ft, -2500 to 2500, default 800) of: Radio altimeter 1 erroneous: reads too high or too low (NAV RA DEGRADED) |
 | `failures.radio.ra2` | bool | failure | write | `0` | Radio altimeter 2 failure |
-| `failures.radio.ra2Bias` | bool | failure | write | `0` | Radio altimeter 2 erroneous: reads 800 ft high (NAV RA DEGRADED) |
+| `failures.radio.ra2Bias` | bool | failure | write | `0` | Radio altimeter 2 erroneous: reads too high or too low (NAV RA DEGRADED) |
+| `failures.radio.ra2Bias.level` | float | failure | write | `800` | Error (ft, -2500 to 2500, default 800) of: Radio altimeter 2 erroneous: reads too high or too low (NAV RA DEGRADED) |
 | `failures.radio.rmp1` | bool | failure | write | `0` | RMP 1 failure |
 | `failures.radio.rmp1AmuLink` | bool | failure | write | `0` | DRAIMS 1 (RMP 1) - AMU link failure (DRAIMS only) |
 | `failures.radio.rmp2` | bool | failure | write | `0` | RMP 2 failure |
@@ -3609,10 +3733,10 @@ for texts, else what a running Systems reported when the list was made (cold and
 | --- | --- | --- | --- | --- | --- |
 | `gpws.alert` | bool | output | read | `0` | A GPWS aural alert is active |
 | `gpws.obstacleAlert` | bool | output | read | `0` | The predictive alert (gpws.tad) is an obstacle's: OBSTACLE AHEAD (PULL UP), OBST AHEAD on the NDs |
-| `gpws.obstacleDatabase` | string | output | read | `"READY (<folder>)"` | Obstacle database (OpenStreetMap, ODbL): folder and state (READY, MISSING: none installed, no obstacle function; OFF: option off) |
-| `gpws.obstacles` | int | output | read | `1102701` | Obstacles in the loaded obstacle database |
+| `gpws.obstacleDatabase` | string | output | read | `"MISSING (<folder>)"` | Obstacle database (OpenStreetMap, ODbL): folder and state (READY, MISSING: none installed, no obstacle function; OFF: option off) |
+| `gpws.obstacles` | int | output | read | `0` | Obstacles in the loaded obstacle database |
 | `gpws.tad` | int | output | read | `0` | Predictive terrain alert: 0 none, 1 caution (TERRAIN AHEAD), 2 warning (PULL UP) |
-| `gpws.terrainDatabase` | string | output | read | `"READY (<folder>)"` | Terrain database: folder and state (READY, MISSING: no terrain data installed → TERR FAULT) |
+| `gpws.terrainDatabase` | string | output | read | `"MISSING (<folder>)"` | Terrain database: folder and state (READY, MISSING: no terrain data installed → TERR FAULT) |
 | `gpws.terrainTiles` | int | output | read | `0` | Terrain database tiles (1°) loaded around the aircraft |
 
 ## GPWS / RAAS
@@ -3649,7 +3773,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `ground.extPwrPanel.extPwrAvail` | bool | light | read | `1` | EXT PWR AVAIL light (amber, 108VU; DSC-24-20 P8): GPU plugged in and within the GPCU limits, EXT PWR ON or not |
 | `ground.extPwrPanel.extPwrNotInUse` | bool | light | read | `1` | EXT PWR NOT IN USE light (white, 108VU; DSC-24-20 P8): GPU plugged in but not supplying the aircraft (EXT PWR contactor open, MAINT BUS switch not ON) |
 | `ground.extPwrPanel.horn` | bool | light | read | `0` | External horn (nose gear bay): an ADIRU on battery on the ground (after 15 s), the avionics ventilation low pressure on the ground with the engines stopped (after 30 s), the cockpit MECH call, an APU fire on the ground |
-| `ground.extPwrPanel.lightTest` | bool | service | momentary | `0` | LIGHT TEST pb (108VU; ground crew; ASM 33-14-01): lights NOT IN USE, COCKPIT CALL, APU FIRE and ADIRU & AVNCS VENT, GPU plugged in (1 = pressed) |
+| `ground.extPwrPanel.lightTest` | bool | service | momentary | `0` | LIGHT TEST pb (108VU; ground crew): lights NOT IN USE, COCKPIT CALL, APU FIRE and ADIRU & AVNCS VENT, GPU plugged in (1 = pressed) |
 
 ## Ground / Refuel panel 800VU
 
@@ -5824,7 +5948,7 @@ for texts, else what a running Systems reported when the list was made (cold and
 | `perf.calc.landing.result.lwKg` | float | output | read |  | Landing calculator: landing weight computed for (kg) |
 | `perf.calc.landing.result.marginM` | float | output | read |  | Landing calculator: LDA − factored distance (m) |
 | `perf.calc.landing.result.message` | string | output | read | `""` | Landing calculator: why not computed, or the first error's text ("" none) |
-| `perf.calc.landing.result.rldM` | float | output | read |  | Landing calculator: dispatch required landing distance (m; NaN no FCOM column) |
+| `perf.calc.landing.result.rldM` | float | output | read |  | Landing calculator: dispatch required landing distance (m; NaN when there is none) |
 | `perf.calc.landing.result.rldMarginM` | float | output | read |  | Landing calculator: LDA − RLD (m) |
 | `perf.calc.landing.result.runway` | string | output | read | `""` | Landing calculator: runway of the result |
 | `perf.calc.landing.result.runwayLevel` | string | output | read | `"DRY"` | Landing calculator: landing performance level of the code ("DRY", "GOOD", ...) |

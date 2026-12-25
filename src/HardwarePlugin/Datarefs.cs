@@ -160,7 +160,8 @@ public enum DatarefKind
     Light = 5,
     /// <summary>Ground service or simulator convenience.</summary>
     Service = 6,
-    /// <summary>Failure trigger.</summary>
+    /// <summary>Failure trigger (bool, 1 = failed), or since Plugin API 1.4.0 one of a failure's attributes (e.g. the float
+    /// <c>failures.hyd.gLeak.level</c>, its unit, range and default in the description).</summary>
     Failure = 7,
     /// <summary>State computed by Systems (exterior lights, displays as text...).</summary>
     Output = 8,

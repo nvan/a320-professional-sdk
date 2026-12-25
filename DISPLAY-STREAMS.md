@@ -127,8 +127,7 @@ After the merge the copy equals the full message of that frame.
 ## 4. Fields of `data` (format 1)
 
 The table lists every field of format 1. `{a|b}` stands for one
-field per alternative. Types: `float`, `int`, `bool`, `string`, `enum` (a name, listed). "P n" is the page of FCOM
-DSC-31-40 "Indications on PFD" (A318/A319/A320/A321 FCOM, 15 FEB 2019, EIS2).
+field per alternative. Types: `float`, `int`, `bool`, `string`, `enum` (a name, listed).
 
 ### 4.1 Frame and display units
 
@@ -143,11 +142,11 @@ DSC-31-40 "Indications on PFD" (A318/A319/A320/A321 FCOM, 15 FEB 2019, EIS2).
 | `displayUnits.{pfd\|nd}.dmc` | int | 0–3 | DMC driving that DU (0 = none) |
 | `displayUnits.{pfd\|nd}.dmcStatus` | enum | as `status` | `failureWarning`: the DMC output is lost (EIS2 "INVALID DATA"); `noComputedData`: the DMC initializes (EIS2 green "WAITING FOR DATA") |
 | `displayUnits.{pfd\|nd}.brightness` | float | 0–1 | Brightness of the whole image (DU knob, automatic adjustment); apply as a final dimming |
-| `displayUnits.{pfd\|nd}.feedback` | enum | `none`, `checkCaptPfd`, `checkFoPfd`, `checkCaptNd`, `checkFoNd`, `checkEwd`, `checkSd` | Amber "CHECK CAPT PFD" ... message on that DU: the DMC found a discrepancy between what it sent and what the DU shows (DSC-31-05-60) |
+| `displayUnits.{pfd\|nd}.feedback` | enum | `none`, `checkCaptPfd`, `checkFoPfd`, `checkCaptNd`, `checkFoNd`, `checkEwd`, `checkSd` | Amber "CHECK CAPT PFD" ... message on that DU: the DMC found a discrepancy between what it sent and what the DU shows |
 | `displayUnits.{pfd\|nd}.notMonitored` | bool | | Amber "DU NOT MONITORED" (on ground, the DU monitored by one DMC instead of two) |
 | `displayUnits.{pfd\|nd}.imageBrightness` | float | 0–1 | ND formats only: weather radar / terrain image brightness (outer ring of the ND knob) |
 
-### 4.2 Flags (P26–P29)
+### 4.2 Flags
 
 `flags.X` true: the flag is shown. `flagsFlashOff.X` true: shown, but in the off phase of its 9 s flashing (EIS2;
 then steady). The windshear items are messages (not flashing). The ROW / ROP messages (Runway Overrun Prevention, an
@@ -164,7 +163,7 @@ aircraft symbol.
 | `{flags\|flagsFlashOff}.mach` | bool | Red MACH below the speed scale: Mach data failed |
 | `{flags\|flagsFlashOff}.si` | bool | Red SI: sideslip lost, the sideslip index removed (EIS2 flashes 9 s; EIS1 steady) |
 | `{flags\|flagsFlashOff}.ra` | bool | Red RA: both radio altimeters failed |
-| `{flags\|flagsFlashOff}.checkAtt` | bool | Amber CHECK ATT: the two PFDs' attitudes differ by 5° or more (DSC-31-05-60) |
+| `{flags\|flagsFlashOff}.checkAtt` | bool | Amber CHECK ATT: the two PFDs' attitudes differ by 5° or more |
 | `{flags\|flagsFlashOff}.checkAlt` | bool | Amber CHECK ALT: the altitudes differ (250 ft QNH / 500 ft STD) with the same baro reference |
 | `{flags\|flagsFlashOff}.checkHdg` | bool | Amber CHECK HDG: the headings differ by 5° or more |
 | `{flags\|flagsFlashOff}.fd` | bool | Red FD: both FMGCs failed, or the FD pb ON with the FD not engaged |
@@ -176,9 +175,11 @@ aircraft symbol.
 | `{flags\|flagsFlashOff}.rwyTooShort` | bool | Red "RWY TOO SHORT": ROW, the dry landing distance beyond the LDA (replaces IF WET) |
 | `{flags\|flagsFlashOff}.maxBraking` | bool | Red "MAX BRAKING": ROP, the predicted stop point beyond the end of the runway |
 | `{flags\|flagsFlashOff}.maxReverse` | bool | Red "MAX REVERSE": ROP, shown with MAX BRAKING (below it) |
-| `{flags\|flagsFlashOff}.rwyTooShortAmber` | bool | ROW / ROP Step 2+ (`rops.standard` 1): amber "RWY TOO SHORT", the selected runway condition's landing distance beyond the LDA between 400 and 200 ft (below 200 ft the red `rwyTooShort`); flashes 9 s, then steady |
+| `{flags\|flagsFlashOff}.rwyAhead` | bool | Yellow boxed "RWY AHEAD": the OANS runway approaching advisory; pulses (`flagsFlashOff`: the dimmed phase) |
+| `{flags\|flagsFlashOff}.stopRudderInput` | bool | Red "STOP RUDDER INPUT": the FAC's excessive rudder pedal inputs warning in cruise, with the PFD message standard (fleet option `fac.stopRudderInputPfd.installed`, required on the A320neo); steady |
+| `{flags\|flagsFlashOff}.rwyTooShortAmber` | bool | ROW / ROP Step 2+ or MCDU (`rops.standard` 1 / 2): amber "RWY TOO SHORT", the selected runway condition's landing distance beyond the LDA between 400 and 200 ft (below 200 ft the red `rwyTooShort`); flashes 9 s, then steady |
 
-### 4.3 Attitude (P3–P4)
+### 4.3 Attitude
 
 | Field | Type | Unit / range | Meaning (PFD element) |
 |---|---|---|---|
@@ -189,10 +190,11 @@ aircraft symbol.
 | `attitude.sideslipG` | float | g, ±0.3 (stop) | Sideslip index displacement under the roll index (+ = index to the right) |
 | `attitude.sideslipColor` | enum | `yellow`, `cyan` | Yellow; cyan (blue) = β target (engine-out asymmetric thrust, FAC) |
 | `attitude.protections` | enum | `none`, `normal`, `lost` | Protection symbols on the roll and pitch scales: green "=" (normal law), amber X (alternate / direct law), none (no flight control data) |
-| `attitude.sidestick.shown` | bool | | Sidestick order indication (white cross), on ground after the first engine start (DSC-27-20-30) |
+| `attitude.sidestick.shown` | bool | | Sidestick order indication (white cross), on ground after the first engine start |
 | `attitude.sidestick.{pitchRatio\|rollRatio}` | float | -1..1 (+ nose up / roll right) | Sidestick order as a fraction of full deflection |
+| `attitude.tailstrikeLimit.shown` / `.pitchDeg` | bool / float | ° (+ nose up) | Amber tailstrike pitch limit chevron on the pitch scale, its tip at `pitchDeg` (A320 11.7°): landing below 400 ft RA |
 
-### 4.4 Speed scale (P5–P9). Speeds are CAS in knots.
+### 4.4 Speed scale. Speeds are CAS in knots.
 
 | Field | Type | Unit / range | Meaning (PFD element) |
 |---|---|---|---|
@@ -208,7 +210,7 @@ aircraft symbol.
 | `speed.buss.target` | float | V / VS1G | BUSS green target triangle (green dot clean, VAPP in approach) |
 | `speed.decel` | bool | | Green "DECEL" below the scale: autobrake deceleration achieved |
 | `speed.target.shown` / `.managed` / `.kt` | bool / bool / float | kt | Speed target triangle (digits above / below the scale when off it): magenta when `managed`, cyan otherwise; a Mach target converted to CAS |
-| `speed.econMargins.shown` / `.lowKt` / `.highKt` | bool / float / float | kt | Magenta ECON speed range marks (P6 (6)) |
+| `speed.econMargins.shown` / `.lowKt` / `.highKt` | bool / float / float | kt | Magenta ECON speed range marks |
 | `speed.v1.shown` / `.kt` | bool / float | kt | Cyan "1" (V1) on the scale, its digits at the top when off it |
 | `speed.vr.shown` / `.kt` | bool / float | kt | Cyan VR circle |
 | `speed.vls.shown` / `.kt` | bool / float | kt | Amber VLS strip (top of the low speed band) |
@@ -223,7 +225,7 @@ aircraft symbol.
 
 (Each `x.shown` / `x.kt` row is two fields, `speed.x.shown` and `speed.x.kt`.)
 
-### 4.5 Altitude scale, baro reference, radio height (P9–P12)
+### 4.5 Altitude scale, baro reference, radio height
 
 | Field | Type | Unit / range | Meaning (PFD element) |
 |---|---|---|---|
@@ -236,9 +238,9 @@ aircraft symbol.
 | `altitude.window.pulseDim` | bool | | Altitude alert "approaching": the yellow outline pulses, now in its dim phase |
 | `altitude.window.flashOff` | bool | | Altitude alert "deviation": the amber outline flashes, now in its off phase |
 | `altitude.target.shown` / `.constraint` / `.ft` | bool / bool / int | ft | Altitude target symbol (digits above / below when off the scale): magenta when `constraint` (constraint of a managed vertical mode), cyan = the FCU altitude |
-| `altitude.baro.mode` | enum | `none`, `std`, `qnhHpa`, `qnhInHg` | Baro reference under the scale: nothing, "STD" (boxed), "QNH" + setting |
+| `altitude.baro.mode` | enum | `none`, `std`, `qnhHpa`, `qnhInHg`, `qfeHpa`, `qfeInHg` | Baro reference under the scale: nothing, "STD" (boxed), "QNH" + setting, "QFE" (boxed white, QFE option) + setting |
 | `altitude.baro.value` | int | hPa, or inHg × 100 | QNH setting (1013 = "1013"; 2992 = "29.92") |
-| `altitude.baro.flashOff` | bool | | Wrong setting for the transition altitude / level (P10 (4)): the STD box or QNH + setting flash, now off |
+| `altitude.baro.flashOff` | bool | | Wrong setting for the transition altitude / level: the STD box or QNH + setting flash, now off |
 | `altitude.radioHeight.shown` | bool | | Radio height digits (below 2500 ft) |
 | `altitude.radioHeight.ft` | float | ft | Radio height, continuous: positions the ground reference ribbon |
 | `altitude.radioHeight.digitsFt` | int | ft | Radio height digits as displayed (10 / 5 / 1 ft steps; negative on ground possible) |
@@ -249,7 +251,7 @@ aircraft symbol.
 | `altitude.verticalDeviation.scaleShown` | bool | | FINAL: ±200 ft VDEV scale and index in place of the G/S scale |
 | `altitude.verticalDeviation.messageShown` / `.messageFlashOff` | bool / bool | | Amber "V/DEV" above the G/S scale (FINAL with the LS pb pressed), flashing |
 
-### 4.6 Vertical speed and TCAS RA (P12–P13; DSC-34-SURV-60-20 P4)
+### 4.6 Vertical speed and TCAS RA
 
 | Field | Type | Unit / range | Meaning (PFD element) |
 |---|---|---|---|
@@ -264,7 +266,7 @@ aircraft symbol.
 | `tcas.message` | bool | | Amber vertical "TCAS" in the V/S scale (no RA data while not in STBY) |
 | `tcas.digitsColor` | enum | color | During an RA: the V/S digits in the color of the zone the V/S is in |
 
-### 4.7 Heading scale (P13–P14)
+### 4.7 Heading scale
 
 | Field | Type | Unit / range | Meaning (PFD element) |
 |---|---|---|---|
@@ -272,9 +274,9 @@ aircraft symbol.
 | `heading.trueReference` | bool | | Cyan "TRUE" above the scale (EIS1 "TRU"); every heading and course of the PFD is then true |
 | `heading.track.shown` / `.deg` | bool / float | ° | Green track diamond |
 | `heading.target.shown` / `.deg` | bool / float | ° | Cyan selected heading / track index (FCU), digits at the side when off the scale |
-| `heading.target.horizon` | bool | | With `heading.target.shown`: a second cyan index on the horizon line at `heading.target.deg` (this side's FD pb OFF, FCOM DSC-31-40); a short vertical line above the horizon, placed against `heading.deg` on the horizon's heading marks |
+| `heading.target.horizon` | bool | | With `heading.target.shown`: a second cyan index on the horizon line at `heading.target.deg` (this side's FD pb OFF); a short vertical line above the horizon, placed against `heading.deg` on the horizon's heading marks |
 
-### 4.8 Guidance (FD, FPV / FPD; DSC-22_30-20)
+### 4.8 Guidance (FD, FPV / FPD)
 
 | Field | Type | Unit / range | Meaning (PFD element) |
 |---|---|---|---|
@@ -284,7 +286,7 @@ aircraft symbol.
 | `guidance.flightPathDirector` | bool | | The flight path director (green) replaces the FD bars (TRK FPA with the FD on) |
 | `guidance.flightPathVector.shown` / `.fpaDeg` / `.driftDeg` | bool / float / float | ° | Flight path vector ("bird", TRK FPA): flight path angle (vertical) and drift = track − heading (lateral) |
 
-### 4.9 FMA (DSC-22_30-100; P23)
+### 4.9 FMA
 
 Five columns × three lines. Columns: `thrust` (1: A/THR mode), `vertical` (2: AP/FD vertical modes), `lateral`
 (3: AP/FD lateral modes), `approachCapability` (4: approach capability, DH / MDA), `engagement` (5: AP, FD, A/THR
@@ -304,14 +306,14 @@ engagement status). Lines `line1` (top) to `line3`. Every cell
 | `fma.{thrust\|vertical\|lateral\|approachCapability\|engagement}.{line1\|line2\|line3}.spanNext` | bool | | The text is centered over this column and the next one (LAND, messages across columns 2–3) |
 | `fma.{thrust\|vertical\|lateral\|approachCapability\|engagement}.{line1\|line2\|line3}.boxTwoLines` | bool | | The box also takes the cell below (MAN / TOGA on two lines) |
 
-### 4.10 Flight control message (DSC-27-20-20; P29)
+### 4.10 Flight control message
 
 | Field | Type | Unit / range | Meaning (PFD element) |
 |---|---|---|---|
 | `fctlMessage.message` | enum | `none`, `useManPitchTrim`, `manPitchTrimOnly` | Below the FMA: amber "USE MAN PITCH TRIM" (direct law) or red "MAN PITCH TRIM ONLY" (mechanical back-up) |
 | `fctlMessage.flashOff` | bool | | First 9 s: the red text flashing (hidden now), the amber one pulsing (dim now); then steady |
 
-### 4.11 Landing system (P19–P21, P26–P29)
+### 4.11 Landing system
 
 | Field | Type | Unit / range | Meaning (PFD element) |
 |---|---|---|---|
@@ -331,20 +333,21 @@ engagement status). Lines `line1` (top) to `line3`. Every cell
 | `landingSystem.{flags\|flagsFlashOff}.gs` | bool | | Red "G/S" on the G/S scale |
 | `landingSystem.{flags\|flagsFlashOff}.ils` | bool | | Red "ILS1" / "ILS2" in place of the ILS frequency |
 | `landingSystem.{flags\|flagsFlashOff}.dme` | bool | | Red "DME1" / "DME2" in place of the DME distance |
+| `landingSystem.{flags\|flagsFlashOff}.fLoc` | bool | | FLS option: red "F-LOC" on the LOC scale (the pseudo localizer deviation invalid) |
+| `landingSystem.{flags\|flagsFlashOff}.fGs` | bool | | FLS option: red "F-G/S" on the G/S scale (the pseudo glide slope deviation invalid) |
+| `landingSystem.{flags\|flagsFlashOff}.fls` | bool | | FLS option: red "FLS1" / "FLS2" in place of the FLS data |
 
 (Rows with `a` / `.b` list several fields of one item: `landingSystem.loc.shown`, `landingSystem.loc.flashOff`,
 `landingSystem.loc.dots`.)
 
-350 fields in format 1.
+373 fields in format 1.
 
 ## 5. What the PFD shows that the stream does not carry
 
-Not computed by our DMC yet (and so neither in the stream nor drawn by our Displays): the STALL message; the SPD SEL,
-SPD LIM, V1 INOP, ALT SEL and DH flags; the approach minimum mark and the amber altitude digits below the MDA (the
-FMGC has the MDA / DH: the FMA column 4 shows them); the DH-based radio height color (a fixed 400 ft rule instead);
-the landing elevation (brown); the tailstrike pitch limit indicator; the ground roll bar; the selected heading
-symbol on the horizon with both FDs off; GLS / MLS and RNP L/DEV scales; the BUSS (option); the gray background
-removal on avionics ventilation failure. Adding any of them adds fields (the format stays 1).
+Not computed yet: the SPD SEL, V1 INOP and ALT SEL flags. Shown on our Displays but not in the stream yet: SPD LIM, the STALL
+STALL message, the DH flag, the approach minimum mark, the landing elevation (brown), the metric altitude and target. Their
+colors are already in the stream: `radioHeight.color` follows the DH rule and `altitude.digitsColor` turns amber below the
+MDA. Adding any of them adds fields (the format stays 1).
 
 ## 6. Example session
 

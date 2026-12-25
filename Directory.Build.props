@@ -7,11 +7,11 @@
     <LangVersion>latest</LangVersion>
     <InvariantGlobalization>true</InvariantGlobalization>
     <IsAotCompatible>true</IsAotCompatible>
-    <Version>1.3.9</Version>
-    <Authors>NVAN</Authors>
-    <Company>NVAN</Company>
+    <Version>1.4.0</Version>
+    <Authors>NVAN SIMULATION SL</Authors>
+    <Company>NVAN SIMULATION SL</Company>
     <Product>NVAN A320 Professional SDK</Product>
-    <Copyright>Copyright (c) 2026 NVAN</Copyright>
+    <Copyright>Copyright (c) 2026 NVAN SIMULATION SL</Copyright>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
   </PropertyGroup>
 </Project>

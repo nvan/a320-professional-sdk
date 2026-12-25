@@ -103,7 +103,8 @@ extern "C" {
                                     (glare.fcu.hdgValue, glare.efis*.baroHpa: Encoder before Plugin API 1.1.13) */
 #define NVAN_HW_KIND_LIGHT 5
 #define NVAN_HW_KIND_SERVICE 6
-#define NVAN_HW_KIND_FAILURE 7
+#define NVAN_HW_KIND_FAILURE 7   /* a failure (bool, 1 = failed), or since Plugin API 1.4.0 one of its attributes (e.g. the
+                                  * float "failures.hyd.gLeak.level": unit, range and default in the description) */
 #define NVAN_HW_KIND_OUTPUT 8
 #define NVAN_HW_KIND_GATE 9
 

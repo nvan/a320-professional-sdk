@@ -88,7 +88,26 @@ internal static class Protocol
     // One element of the "datarefs" array of the catalog op and of GET /api/datarefs.
     public static DatarefInfo Info(JsonElement e) => new(
         Text(e, "path"), Text(e, "panel"), DatarefInfo.ParseType(Text(e, "type")), DatarefInfo.ParseKind(Text(e, "kind")),
-        Bool(e, "writable"), Bool(e, "momentary"), Text(e, "description"));
+        Bool(e, "writable"), Bool(e, "momentary"), Text(e, "description"))
+    {
+        Attributes = e.TryGetProperty("attributes", out var a) && a.ValueKind == JsonValueKind.Array ? List(e, "attributes", Attribute) : null,
+    };
+
+    private static DatarefAttribute Attribute(JsonElement e) => new(
+        Text(e, "name"), Text(e, "label"), Text(e, "path"), DatarefAttribute.ParseType(Text(e, "type")), Bool(e, "writable"))
+    {
+        Unit = Text(e, "unit"), Min = Number(e, "min"), Max = Number(e, "max"), Step = Number(e, "step"),
+        Default = e.TryGetProperty("default", out var d) && TryValue(d, out var value) ? value : null,
+        Presets = List(e, "presets", p => new DatarefPreset(Text(p, "label"), Number(p, "value"))),
+        Options = List(e, "options", o => new DatarefOption(Text(o, "value"), Text(o, "label"), Text(o, "group"), Bool(o, "exclusive"))),
+    };
+
+    private static IReadOnlyList<T> List<T>(JsonElement e, string name, Func<JsonElement, T> item) =>
+        e.TryGetProperty(name, out var p) && p.ValueKind == JsonValueKind.Array
+            ? p.EnumerateArray().Where(i => i.ValueKind == JsonValueKind.Object).Select(item).ToList().AsReadOnly() : [];
+
+    private static double Number(JsonElement e, string name) =>
+        e.TryGetProperty(name, out var p) && p.ValueKind == JsonValueKind.Number ? p.GetDouble() : 0;
 
     public static List<DatarefInfo> Catalog(JsonElement root)
     {

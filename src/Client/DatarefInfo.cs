@@ -53,7 +53,8 @@ public enum DatarefKind
     /// <summary>Ground services and other external conditions handled by Systems (e.g. ground power).</summary>
     Service,
 
-    /// <summary>Failure trigger (1 = failed).</summary>
+    /// <summary>Failure trigger (1 = failed; it has <see cref="DatarefInfo.Attributes"/>), or one of a failure's attributes
+    /// (e.g. <c>failures.hyd.gLeak.level</c>).</summary>
     Failure,
 
     /// <summary>State computed by Systems for the simulator model and third parties (exterior lights, cabin signs...).</summary>
@@ -76,6 +77,10 @@ public sealed record DatarefInfo(
 {
     /// <summary>A signal (<see cref="DatarefType.Signal"/>): sent with <see cref="SystemsClient.SignalAsync"/>, never read or written.</summary>
     public bool Signal => Type == DatarefType.Signal;
+
+    /// <summary>What else can be set about it (Plugin API 1.4.0): the failures list how much of them can be set and what a fire
+    /// damages; empty for a failure that is only on or off. Null: not a failure, or an older Systems.</summary>
+    public IReadOnlyList<DatarefAttribute>? Attributes { get; init; }
 
     internal static DatarefType ParseType(string? text) => text switch
     {
