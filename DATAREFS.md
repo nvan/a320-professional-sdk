@@ -3496,12 +3496,168 @@ or what a fire damages. The catalog lists them as its `attributes`: see the READ
 | `fwc.aural.cavalryCharge` | bool | output | read | `0` | Cavalry charge sounding (AP disconnection): loop while true |
 | `fwc.aural.crc` | bool | output | read | `0` | Continuous repetitive chime of a level 3 warning sounding (false when silenced or when the warning ends) |
 | `fwc.aural.cricket` | bool | output | read | `0` | Cricket sounding (stall warning; the STALL words come through fwc.aural.voice): loop while true |
-| `fwc.aural.raas` | string | output | read | `""` | Phrase of the voice message started (RAAS, FWC intermediate callout; sequence:level:word ids, RaasPhrase): the words Audio says one after the other when fwc.aural.voice has that sequence |
+| `fwc.aural.raas` | string | output | read | `"12:M:8,48"` | Words of the voice message started when it is a phrase (RAAS, intermediate height callout): sequence:level:word ids, e.g. "12:M:8,48" = TWO HUNDRED SEVENTY, said one after the other when fwc.aural.voice has that sequence; same ids as fwc.aural.voice: [Voice messages](#voice-messages) |
 | `fwc.aural.singleChime` | int | output | read | `0` | Single chime requests of level 2 cautions (counter, +1 per chime, wraps at 65536) |
 | `fwc.aural.tripleClick` | int | output | read | `0` | Triple click requests (counter, +1 per triple click, wraps at 65536) |
-| `fwc.aural.voice` | int | output | read | `0` | Synthetic voice: sequence * 128 + AuralVoice id of the last message started (a change: say it now) |
+| `fwc.aural.voice` | int | output | read | `0` | Synthetic voice: sequence * 128 + id of the last message started (a change: say it now); how to read it and the words of every id: [Voice messages](#voice-messages) |
 | `fwc.callouts` | int | service | write | `262137` | Automatic callouts (FWC pin programming, setting saved in systems.json): bit mask 0 TWO THOUSAND FIVE HUNDRED, 1 retired (former TWENTY FIVE HUNDRED, read as bit 0), 2 2000, 3 1000, 4 500, 5 400, 6 300, 7 200, 8 100, 9 50, 10 40, 11 30, 12 20, 13 10, 14 5, 15 HUNDRED ABOVE, 16 MINIMUM, 17 intermediate callout |
 | `fwc.flightPhase` | int | output | read | `0` | FWC flight phase (1-10, 0 = FWCs lost) |
+
+### Voice messages
+
+How to read `fwc.aural.voice`, a single number:
+
+- Message id = value % 128, sequence = value / 128 (whole number, 0 to 8191, then 0 again).
+- The first value you get after connecting (or reconnecting) is only the starting point: do not say it.
+- After that, every change of the value is a new message: say it at once and stop the one being said. The same message twice
+  in a row has the same id and a new sequence.
+- Id 0 with a new sequence: stop the voice, there is nothing to say.
+
+Some messages are a phrase of one or more words: id 28, and every id from 90 to 127 (runway advisories, RAAS). Then the words are
+in `fwc.aural.raas`, as `sequence:level:ids`:
+
+- Use it only when its sequence is the one of `fwc.aural.voice`. It may arrive a moment later: wait up to half a second. If it does
+  not come, say nothing for id 28, or only the word of the id for 90 to 127. For any other id, ignore it: it still holds an older phrase.
+- Level is the volume: `L` low (half, -6 dB), `M` normal, `H` high (+3 dB).
+- Say the ids, separated by commas, one after the other. A 0 is a short pause (0.3 s).
+
+Examples: `fwc.aural.voice` 1537 is sequence 12, id 1: RETARD. 1564 is sequence 12, id 28, and `fwc.aural.raas` `12:M:8,48` gives the
+words: TWO HUNDRED, SEVENTY.
+
+Ids 128 and above are only used as words in `fwc.aural.raas`. The ids never change; new ones may be added. Reserved ids are not sent.
+
+| Id | Spoken words |
+| --- | --- |
+| 0 | No message: stop the voice. In a phrase: a short pause |
+| 1 | RETARD |
+| 2 | Reserved |
+| 3 | TWO THOUSAND FIVE HUNDRED |
+| 4 | ONE THOUSAND |
+| 5 | FIVE HUNDRED |
+| 6 | FOUR HUNDRED |
+| 7 | THREE HUNDRED |
+| 8 | TWO HUNDRED |
+| 9 | ONE HUNDRED |
+| 10 | FIFTY |
+| 11 | FORTY |
+| 12 | THIRTY |
+| 13 | TWENTY |
+| 14 | TEN |
+| 15 | FIVE |
+| 16 | HUNDRED ABOVE |
+| 17 | MINIMUM |
+| 18 | PRIORITY LEFT |
+| 19 | PRIORITY RIGHT |
+| 20 | DUAL INPUT |
+| 21 | STALL |
+| 22 | SPEED, SPEED, SPEED |
+| 23 | WINDSHEAR |
+| 24 | GO AROUND, WINDSHEAR AHEAD |
+| 25 | WINDSHEAR AHEAD |
+| 26 | MONITOR RADAR DISPLAY |
+| 27 | NINETY |
+| 28 | No words of its own: say the phrase in `fwc.aural.raas` |
+| 29 | V ONE |
+| 30 | SINK RATE |
+| 31 | PULL UP |
+| 32 | TERRAIN |
+| 33 | TOO LOW GEAR |
+| 34 | TOO LOW FLAPS |
+| 35 | TOO LOW TERRAIN |
+| 36 | DON'T SINK |
+| 37 | GLIDE SLOPE |
+| 38 | TERRAIN AHEAD |
+| 39 | TERRAIN AHEAD, PULL UP |
+| 40 | OBSTACLE AHEAD |
+| 41 | OBSTACLE AHEAD, PULL UP |
+| 42 | Reserved |
+| 43 | Reserved |
+| 44 | Reserved |
+| 45 | EIGHTEEN |
+| 46 | NINETEEN |
+| 47 | SIXTY |
+| 48 | SEVENTY |
+| 49 | EIGHTY |
+| 50 | TRAFFIC, TRAFFIC |
+| 51 | CLIMB, CLIMB |
+| 52 | DESCEND, DESCEND |
+| 53 | CLIMB, CROSSING CLIMB |
+| 54 | DESCEND, CROSSING DESCEND |
+| 55 | INCREASE CLIMB |
+| 56 | INCREASE DESCENT |
+| 57 | CLIMB, CLIMB NOW |
+| 58 | DESCEND, DESCEND NOW |
+| 59 | MONITOR VERTICAL SPEED |
+| 60 | LEVEL OFF |
+| 61 | MAINTAIN VERTICAL SPEED, MAINTAIN |
+| 62 | MAINTAIN VERTICAL SPEED, CROSSING MAINTAIN |
+| 63 | CLEAR OF CONFLICT |
+| 64 | Reserved |
+| 65 | TCAS TEST |
+| 66 | TCAS TEST PASS |
+| 67 | TCAS TEST FAIL |
+| 68 | PITCH, PITCH |
+| 69 | AUTOBRAKE OFF |
+| 70 | RUNWAY TOO SHORT |
+| 71 | BRAKE, MAX BRAKING |
+| 72 | KEEP MAX REVERSE |
+| 73 | SET MAX REVERSE |
+| 74 | TWELVE |
+| 75 | THIRTEEN |
+| 76 | FOURTEEN |
+| 77 | FIFTEEN |
+| 78 | SIXTEEN |
+| 79 | SEVENTEEN |
+| 80 | TWO THOUSAND |
+| 81 | ONE |
+| 82 | TWO |
+| 83 | THREE |
+| 84 | FOUR |
+| 85 | SIX |
+| 86 | SEVEN |
+| 87 | EIGHT |
+| 88 | NINE |
+| 89 | ELEVEN |
+| 90 | APPROACHING |
+| 91 | ON RUNWAY |
+| 92 | RUNWAYS |
+| 93 | ZERO |
+| 94 | ONE |
+| 95 | TWO |
+| 96 | THREE |
+| 97 | FOUR |
+| 98 | FIVE |
+| 99 | SIX |
+| 100 | SEVEN |
+| 101 | EIGHT |
+| 102 | NINE |
+| 103 | LEFT |
+| 104 | RIGHT |
+| 105 | CENTER |
+| 106 | THOUSAND |
+| 107 | HUNDRED |
+| 108 | REMAINING |
+| 109 | AVAILABLE |
+| 110 | FEET |
+| 111 | METERS |
+| 112 | ON TAXIWAY |
+| 113 | CAUTION |
+| 114 | TAXIWAY |
+| 115 | SHORT RUNWAY |
+| 116 | FLAPS |
+| 117 | LONG LANDING |
+| 118 | THIRTY |
+| 119 | RUNWAY AWARENESS |
+| 120 | OK |
+| 121 | NOT AVAILABLE |
+| 122 | TEN |
+| 123 | ELEVEN |
+| 124 | TWELVE |
+| 125 | THIRTEEN |
+| 126 | FOURTEEN |
+| 127 | FIFTEEN |
+| 128 | STOP RUDDER INPUT |
+| 129 | WEATHER AHEAD |
 
 ## Gates
 
@@ -6101,7 +6257,7 @@ or what a fire damages. The catalog lists them as its `attributes`: see the READ
 | --- | --- | --- | --- | --- | --- |
 | `radio.sim.com1Vhf` | int | output | read | `1` | VHF carried by the simulator's COM 1 (1..3; network clients such as xPilot see it) |
 | `radio.sim.com2Vhf` | int | output | read | `2` | VHF carried by the simulator's COM 2 (1..3; VHF 3 when the captain's ACP needs it more than VHF 2 / VHF 1) |
-| `radio.sim.transmitCom` | int | output | read | `0` | Simulator COM selected to transmit (0 none / unchanged, 1 COM 1, 2 COM 2): the captain's ACP transmission key |
+| `radio.sim.transmitCom` | int | output | read | `0` | Simulator COM selected to transmit (0 none / unchanged, 1 COM 1, 2 COM 2): the COM of the VHF selected with the captain's ACP transmission key; while the F/O or the third occupant transmits on another VHF, the COM of that VHF (the captain has priority if both transmit) |
 | `radio.sim.voiceThroughAmu` | bool | service | write | `0` | The radio client's voice (xPilot, SayIntentions...) is captured by the Audio program into the AMU VHF channels: the simulator's COM 1 / 2 always receive at full volume and the AMU applies each crew station's ACP knobs (Audio writes it: 1 with a VHF source on a capture device, its own or another Audio instance's) |
 
 ## Radio (transmission)
