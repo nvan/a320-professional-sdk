@@ -76,7 +76,7 @@ Context.OnSyncRequested(reason => WriteAllSwitches());   // SyncReason.Connected
 
 The counter `instructor.stateRestored` (read only, +1 per restore) is there too for clients of the WebSocket API. Systems can turn the resync off (Settings: "Sync hardware after a state load"; read-only `instructor.syncAfterRestore` = 0): then nothing is written again and the StateRestored callback is not called, but `instructor.stateRestored` still increments.
 
-### Device panel, live text and analog datarefs (Plugin API 1.3.0)
+### Device panel, live text and analog datarefs (Plugin API 1.3.0, buttons and live elements 1.5.0)
 
 The example's second device type, "Example AIR COND panel", lays out its own page in Hardware. A device type lists
 **blocks**, shown in order under the device's status: Markdown text, images, section headings, separators, its
@@ -91,7 +91,20 @@ overhead
     .AddBlock(PanelBlock.Setting("port"))
     .AddBlock(PanelBlock.Markdown("*Waiting for the panel...*", key: "state"))   // replaced at run time
     .AddBlock(PanelBlock.Separator())
-    .AddBlock(PanelBlock.Axis("COCKPIT knob"));
+    .AddBlock(PanelBlock.Axis("COCKPIT knob"))
+    .AddBlock(PanelBlock.Card(                                                    // since 1.5.0
+        header: new PanelHeader
+        {
+            Left = [new PanelLabel("Trim wheel"), new PanelBadge("motor")],
+            Right = [PanelButton.Danger("stop", "STOP MOTOR")],
+        },
+        blocks:
+        [
+            PanelBlock.Gauge("wheel", "Wheel", -4, 13.5, "°", target: "Aircraft"),
+            PanelBlock.Switch("follow", "Follow the aircraft's trim"),
+            PanelBlock.Axis("THROTTLE 1"),                                        // with its "Calibrate in Hardware"
+        ],
+        buttons: [PanelButton.Primary("center", "Center")]));
 info.Details = new PluginDetails("Long **Markdown** description", Website: "https://...", Support: "mailto:...", Logo: "res:knob.svg");
 info.Resources["knob.svg"] = bytes;                                               // images named "res:<name>"
 ```
@@ -105,6 +118,34 @@ info.Resources["knob.svg"] = bytes;                                             
   groups and transforms. A `themed` image is drawn in the theme's text color (a monochrome icon).
 - **Live text**: `Context.SetText("state", "**Connected** · firmware 2.3")` replaces the Markdown block with that key
   until the device closes (`""` shows the manifest's text again). Only the newest text travels.
+- **Groups** (1.5.0): `Card` (a header, blocks, buttons at its bottom), `Row` (columns, one under the other in a narrow
+  window) and `Tabs`. They hold any block: settings, axes, Markdown and images work inside them exactly as outside. Blocks
+  outside a card look as before.
+- **Card header** (1.5.0): `Left` and `Right` hold any number of labels, badges and buttons, up to 8 each. With only a title:
+  `PanelBlock.Card("Calibration", blocks: [...])`. A label with an id (`new PanelLabel("Trim wheel", "title")`) can be
+  changed: `Context.Set("title", "text", "Trim wheel, moving")`. A narrow window shortens the labels, never a button.
+- **Buttons** (1.5.0): `PanelButton.Normal`, `Primary` and `Danger`, in a card, a notice, the rows of a table or
+  `PanelBlock.Buttons`. `confirm: "..."` asks first. `hold: true` tells you when it goes down and when it comes up, also
+  if the window loses the focus or the device closes.
+- **Inputs** (1.5.0): `Switch`, `Choice`, `Number`, `TextInput` and `Dataref` (picked from the catalog). Your plugin keeps their
+  values. Hardware still keeps the settings; one with `Live: true` no longer opens the device again when it changes.
+- **Live elements** (1.5.0): `Value`, `Status`, `Gauge` (with a target and marks), `Progress` (or a countdown), `Notice`,
+  `Steps` and `Table`. `Context.Set("wheel", "value", 4.2)` changes one: `value`, `target`, `text`, `state` (off, info, ok,
+  warning, fault), `enabled`, `visible`, `busy`, `current` (step), `seconds` (countdown), `rows`. Only changes travel: call
+  it on every `Update`.
+- **Events** (1.5.0): `Context.OnPanelEvent` gets each press and each new value once, on the plugin thread, before the next
+  `Update`. A danger button goes ahead of the rest. Any other press the plugin could not take within 2 seconds is
+  dropped, so nothing moves long after the click:
+
+```csharp
+Context.OnPanelEvent(e =>
+{
+    if (e.Id == "stop") motor.Stop();
+    else if (e.Id == "center") motor.MoveTo(0);
+    else if (e.Id == "follow") motor.Follow = e.IsOn;      // e.Number, e.Text; e.Row in a table
+});
+```
+
 - **Plugin card**: `PluginInfo.Details` (long Markdown description, website, support address, logo) is shown in
   Hardware's Plugins tab.
 
@@ -119,11 +160,24 @@ if (!Context.ReportRemoteAxis("COCKPIT knob", "overhead.airCond.cockpitTemp", ra
     Datarefs.Write("overhead.airCond.cockpitTemp", 18 + raw * 12.0 / 1023);   // an older Hardware: write it yourself
 ```
 
+Since 1.5.0 an axis may also be for the plugin itself, so that you do not have to write a calibration of your own. Give the
+block marks and report the axis with an empty function. The user calibrates it in Hardware (its end stops and where
+each mark is), nothing is sent to the aircraft, and the calibrated value comes as an event:
+
+```csharp
+PanelBlock.Axis("TRIM WHEEL", unit: "°", marks: [new(-4, "4° down"), new(0, "0°"), new(13.5, "13.5° up")])
+
+Context.ReportRemoteAxis("TRIM WHEEL", "", raw, 0, 1023);   // e.Id "TRIM WHEEL", e.Number in degrees
+```
+
 On a Hardware older than 1.3.0 the blocks, the details and the resources are ignored, `SetText` and
 `ReportRemoteAxis` on a dataref return false, and the device keeps working with the default panel
 (`DeviceContext.PanelsSupported`, `DeviceContext.DatarefAxesSupported`). In C, check `NVAN_HW_HOST_HAS_SET_TEXT(host)`
 and `NVAN_HW_HOST_HAS_DATAREF_AXES(host)`; the manifest's `"layout"` and `"info"` are described in
-`include/nvan_hardware_plugin.h`.
+`include/nvan_hardware_plugin.h`. On a Hardware older than 1.5.0 the new blocks are skipped (the settings and axes inside
+them follow at the end), and `Set` and `OnPanelEvent` return false (`DeviceContext.PanelEventsSupported`; in C,
+`NVAN_HW_HOST_HAS_PANEL_SET(host)`): a plugin that needs them, for example to stop a motor, declares
+`MinPluginApi = "1.5.0"`.
 
 Build it as a native library:
 
@@ -333,6 +387,7 @@ The **Plugin API** has its own version, `MAJOR.MINOR.PATCH`, starting at **1.0.0
 | 1.3.8 | `overhead.rcdr.gndCtl.pressed` is now a momentary pushbutton (as the real RCDR GND CTL): each press alternates ON / AUTO, the state is `overhead.rcdr.gndCtl.on` (it was a latched pb-sw written 1 / 0); map it as hold / momentary. Cabin effects for home cockpit smoke machines and foggers: read only `cabin.effects.smoke` (0 none, 1 medium, 2 high: dense smoke) and `cabin.effects.fog` (1 during the fog of a rapid decompression). New failure `failures.fire.cabinSmokeDense` (dense smoke filling the cockpit and the cabin). `ground.wheelChange` now changes every wheel, intact ones too |
 | 1.3.9 | Weather radar WEATHER AHEAD: the aircraft option `wxr.weatherAhead.installed` (writable; off on the A320ceo by default, always on on the A320neo) and read only `wxr.weatherAhead` (the amber WEATHER AHEAD message on both NDs); `fwc.aural.raas` word 129 = the WEATHER AHEAD aural. FAP CABIN PROGRAMMING: writable `cids.fap.nonSmokerAircraft` (non smoker A/C mode, on by default: the cabin NO SMOKING signs stay on with the switch at AUTO) and `cids.fap.nonSmokerBoundaryRow` (last non smoker seat row, 0-29) |
 | 1.4.0 | **Adjustable failures** (see [Failures](#failures)): `failures.<x>.level` (writable float, how much of the failure in its own unit) for the 71 failures that have one, `failures.<x>.useLevel` for the four whose default is not a number; what an engine or APU fire damages: `failures.fire.eng1` / `eng2` / `apu` `.damage`, `.damageItems`, `.damagePace`, `.damageDone`, `.clearAll`. The catalog (`catalog` op, `GET /api/datarefs`, C# `DatarefInfo.Attributes`) lists each failure's `"attributes"`. Aircraft option `antiIce.iceDetection.installed` (writable; ice detection system, fitted by default); `failures.antiIce.iceDetector1` / `2` now act on every aircraft with it. New failures (writable `failures.*`): `eis.duCaptPfdBrightness` / `duCaptNdBrightness` / `duUpperEcamBrightness` / `duLowerEcamBrightness` / `duFoNdBrightness` / `duFoPfdBrightness` (a display unit too dim), `radio.ilsGndLoc` / `ilsGndGs` / `ilsGnd` (the ILS ground station in use off the air), `lg.downlockNose` / `downlockLeft` / `downlockRight`, `brakes.dragging1` .. `dragging4`, `eng.hungStart<n>`, `eng.hotStart<n>`, `eng.oilLeak<n>`, `eng.seized<n>`, `eng.fadecDead<n>`, `fctl.thsRunawayUp` / `thsRunawayDn`, `hyd.ratSolenoid1`, `bleed.xbleedAuto`. `failures.brakes.antiSkid` now also loses the nose wheel steering. [DISPLAY-STREAMS.md](DISPLAY-STREAMS.md) lists every field of the PFD stream |
+| 1.5.0 | More device panel blocks: `Card`, `Row`, `Tabs`, `Buttons`, `Switch`, `Choice`, `Number`, `TextInput`, `Dataref`, `Value`, `Status`, `Gauge`, `Progress`, `Notice`, `Steps`, `Table` (C#: `PanelBlock`, `PanelButton`), axes with marks whose calibrated value goes to the plugin, `label` on axes, settings with `live` that do not open the device again. Host functions `panel_set_number` / `panel_set_text` (`NVAN_HW_HOST_HAS_PANEL_SET(host)`; C#: `DeviceContext.Set`) and `on_panel_event` at the end of the plugin table (C#: `DeviceContext.OnPanelEvent`). A320neo with PW1100G-JM: `aircraft.engineType` 4. ENG DUAL COOLING pushbutton (this engine only, no effect with the others): `overhead.eng.dualCooling.pressed` (writable) and its light `overhead.eng.dualCooling.on`. New failures of this engine (writable, engine 1 and 2): `failures.eng.bufferAirClosed` / `bufferAirOpen` / `bufferCheckValve` / `fuelHeating` / `heatExchgrClog` / `heatSys` / `heatSysDegraded` / `oilSys` / `shaft` / `stage6Bleed` / `startBleedValve` / `turbCool` + `1` / `2`. `ground.fuel.instant` now also works in flight. Everything of 1.4.0 works unchanged |
 
 Each plugin declares the **minimum** Plugin API it needs (and a maximum only after a drastic change). It works on every
 product version that provides that API or later within the same MAJOR. NVAN may also mark specific versions compatible

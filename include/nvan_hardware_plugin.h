@@ -43,12 +43,15 @@
  *    112 bytes): check NVAN_HW_HOST_HAS_REGISTER_SYNC(host), and with Plugin API 1.3.0 (set_text, 120 bytes): check
  *    NVAN_HW_HOST_HAS_SET_TEXT(host). The plugin table grew with Plugin API 1.3.0 too (resource, at its end: 88 bytes);
  *    an older Hardware reads only the first 80 bytes and never calls it. A plugin built with an older header loads
- *    unchanged.
+ *    unchanged. Plugin API 1.5.0: panel_set_number and panel_set_text (136 bytes; NVAN_HW_HOST_HAS_PANEL_SET(host)) and, in the
+ *    plugin table, on_panel_event (96 bytes).
  *  - Device panel (Plugin API 1.3.0): a device type may lay out its panel in Hardware with "layout" blocks in the
  *    manifest (Markdown, images, sections, separators, its settings and remote axes where it wants them), update the
  *    text of a Markdown block at run time with set_text(), and show its own images (resource()). The plugin's card in
  *    Hardware's Plugins tab shows the manifest's "info" (long Markdown description, website, support, logo). An older
- *    Hardware ignores "layout" and "info" and shows the panel of before (status, settings, remote axes).
+ *    Hardware ignores "layout" and "info" and shows the panel of before (status, settings, remote axes). Plugin API 1.5.0 adds
+ *    cards, buttons, inputs and live elements: what the user does comes to on_panel_event, panel_set_number() and
+ *    panel_set_text() change what they show.
  *  - Sync (Plugin API 1.2.0): register a callback with register_sync() to be told when to write the physical state of
  *    your switches again: when Systems (re)connects and after Systems restored a state (an IOS situation, preset,
  *    reposition...). After a restore Hardware has already written again the last value your plugin wrote to each
@@ -75,6 +78,10 @@ extern "C" {
 #else
 #define NVAN_HW_EXPORT __attribute__((visibility("default")))
 #endif
+
+/* The manifest and other JSON in C without escaping the quotes: NVAN_HW_JSON({"id": "com.example.panels", ...}). Macros inside
+ * are not expanded. (Microsoft's compiler limits one string to 16 KB: embed a longer manifest as a file.) */
+#define NVAN_HW_JSON(...) #__VA_ARGS__
 
 /* Log levels for nvan_hw_host_api.log. */
 #define NVAN_HW_LOG_DEBUG 0
@@ -209,6 +216,17 @@ typedef struct nvan_hw_host_api {
      * up to 1 MB). Images in it are "res:<name>" resources of the plugin or data URIs. Ignored for a key no block of
      * the type has. */
     void (*set_text)(void *context, uint32_t device, const char *key, const char *markdown);
+
+    /* (Plugin API 1.5.0; check NVAN_HW_HOST_HAS_PANEL_SET(host) first.) Changes one property of a block of device `device`'s
+     * panel: `id` the block's (or the label's, button's, badge's, tab's), `property` "value", "target", "current", "seconds" (NaN = none),
+     * "enabled", "visible", "busy" (0 / 1). Everything set during one call of the plugin shows together; only changes
+     * travel, the newest value: call it on every update. It never causes an event. */
+    void (*panel_set_number)(void *context, uint32_t device, const char *id, const char *property, double value);
+
+    /* (Plugin API 1.5.0.) The same for texts: "text", "title", "state" ("off", "info", "ok", "warning", "fault"), "value" (a text,
+     * choice or dataref), "choices" (JSON array of strings) and "rows" (JSON: [{"id": "1", "cells": ["BAT 1", "On"],
+     * "state": "ok"}]). Plain text up to 4 KB, rows up to 256 KB. */
+    void (*panel_set_text)(void *context, uint32_t device, const char *id, const char *property, const char *text);
 } nvan_hw_host_api;
 
 /* Whether the host table has remote_axis (Hardware from 2026-11-16 on). */
@@ -226,6 +244,21 @@ typedef struct nvan_hw_host_api {
 
 /* Whether remote_axis takes a writable analog dataref as its function (Plugin API 1.3.0 on). */
 #define NVAN_HW_HOST_HAS_DATAREF_AXES(host) (NVAN_HW_HOST_HAS_REMOTE_AXIS(host) && NVAN_HW_HOST_HAS_SET_TEXT(host))
+
+/* Whether the host table has panel_set_number and panel_set_text (Plugin API 1.5.0 on): that Hardware also draws the blocks of
+ * 1.5.0, calls on_panel_event and does not open the device again when a "live" setting changes. */
+#define NVAN_HW_HOST_HAS_PANEL_SET(host) \
+    ((host)->struct_size >= (uint32_t)(offsetof(nvan_hw_host_api, panel_set_text) + sizeof(void *)) && (host)->panel_set_text != 0)
+
+/* What the user did on a device's panel (on_panel_event). Strings are never NULL and valid only during the call. */
+typedef struct nvan_hw_panel_event {
+    uint32_t struct_size;   /* of the host: it only grows at the end */
+    uint32_t device;
+    const char *id;         /* the button, the input, the live setting's key or the axis' name */
+    const char *row;        /* the row's id for a button of a table, else "" */
+    double number;          /* a button: 1 pressed (a "hold" button: 0 released); switch 0 / 1, number, calibrated axis; else NaN */
+    const char *text;       /* the new text, choice or dataref path; a number formatted invariantly */
+} nvan_hw_panel_event;
 
 /* Provided by the plugin (returned by nvan_hw_plugin_entry). */
 typedef struct nvan_hw_plugin_api {
@@ -258,6 +291,24 @@ typedef struct nvan_hw_plugin_api {
      *   {"type": "separator"}
      *   {"type": "setting", "key": "port"}          one of this type's settings, placed here
      *   {"type": "axis", "name": "PACK TEMP"}       the remote axis of that name (remote_axis), placed here
+     *        since 1.5.0: "label" (shown instead of the name); "unit" and "marks" [{"value": -4, "name": "4 down"}, ...] = the
+     *        axis is the plugin's (remote_axis with function ""): calibrated in Hardware, its value comes to on_panel_event
+     * Since Plugin API 1.5.0 (ids: 1..64 of A-Z a-z 0-9 . _ -, unique in the device type; card, row and tabs hold any block):
+     *   {"type": "card", "header": {"left": [...], "right": [...]}, "id": "", "text": "", "blocks": [...], "buttons": [...]}
+     *        in the header, up to 8 on each side, any order: {"type": "label", "text": "Trim wheel", "id": ""} (the title; an id only to
+     *        change it), {"type": "badge", "id": "state"}, {"type": "button", ...as below}. A narrow window shortens the labels
+     *   {"type": "row", "columns": [[blocks], [blocks]]}
+     *   {"type": "tabs", "tabs": [{"id": "wheel", "title": "Trim wheel", "blocks": [...]}]}
+     *   {"type": "buttons", "buttons": [...]}       a button: {"id": "stop", "text": "STOP", "style": "primary" | "danger",
+     *                                               "hold": false, "confirm": "Erase it?"}
+     *   {"type": "switch" | "choice" ("choices") | "number" ("min", "max", "step", "unit") | "text" | "dataref" ("writable"),
+     *        "id": "...", "label": "...", "value": ..., "help": "..."}
+     *   {"type": "value" ("label", "unit", "decimals") | "status" ("text") | "progress" ("text", "{s}" = seconds left), "id": "..."}
+     *   {"type": "gauge", "id": "...", "label": "...", "min": 0, "max": 1, "unit": "", "decimals": 0, "target": "its label", "marks": [...]}
+     *   {"type": "notice", "id": "...", "state": "warning", "title": "...", "text": "...", "buttons": [...]}
+     *   {"type": "steps", "id": "...", "steps": [{"title": "...", "text": "..."}]}
+     *   {"type": "table", "id": "...", "columns": ["Input", "State"], "rowButtons": [...]}
+     * A setting may have "live": true (1.5.0): its change comes to on_panel_event and the device stays open.
      * Markdown: headings, emphasis, lists, links (opened in the browser: http, https, mailto only), code, quotes,
      * tables, rules and images ("res:<name>" or data URIs; PNG or SVG, up to 3 MB each). No HTML. A block of a type this
      * Hardware does not know is skipped (newer plugins on older Hardware); a malformed one refuses the manifest.
@@ -323,6 +374,14 @@ typedef struct nvan_hw_plugin_api {
      * after start (and when a set_text names a new one): do not block. Up to 3 MB each, 16 MB in all. An older Hardware
      * never calls it. */
     const void *(*resource)(const char *name, uint32_t *size);
+
+    /* Optional (Plugin API 1.5.0). A press, a new value of an input or live setting, or the calibrated value of an axis with
+     * marks. Plugin thread, each once, before the next update(); a "danger" button goes ahead of the others. Any other
+     * press the plugin could not take within 2 s is dropped. A "danger" press it did not take because it hung goes to the
+     * restarted plugin, after open_device(). A "hold" button always comes up again: when it is released or left, the window
+     * loses the focus, the device closes or Hardware stops answering. Stop your motors in close_device() too. An older
+     * Hardware never calls it. */
+    void (*on_panel_event)(const nvan_hw_panel_event *event);
 } nvan_hw_plugin_api;
 
 /* The only export. Called once on the plugin thread. Keep `host` (it stays valid until shutdown returns) and return

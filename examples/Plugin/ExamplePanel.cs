@@ -44,7 +44,21 @@ public sealed class ExamplePanelPlugin : HardwarePlugin
                 .AddBlock(PanelBlock.Setting("port"))
                 .AddBlock(PanelBlock.Markdown("*Waiting for the panel...*", key: "state"))
                 .AddBlock(PanelBlock.Separator())
-                .AddBlock(PanelBlock.Axis("COCKPIT knob"));
+                // Plugin API 1.5.0: a card with a live position, a switch, a button and a red one that is always there; the axis
+                // block works inside it as outside, with Hardware's calibration.
+                .AddBlock(PanelBlock.Card(
+                    header: new PanelHeader
+                    {
+                        Left = [new PanelLabel("Fan"), new PanelBadge("fan")],
+                        Right = [PanelButton.Danger("stop", "STOP FAN")],
+                    },
+                    blocks:
+                    [
+                        PanelBlock.Gauge("speed", "Speed", 0, 100, "%", target: "Asked"),
+                        PanelBlock.Switch("auto", "Follow the COCKPIT knob"),
+                        PanelBlock.Axis("COCKPIT knob"),
+                    ],
+                    buttons: [PanelButton.Primary("full", "Full speed")]));
             var info = new PluginInfo("com.example.panel", "Example panel", "2.1.0")
             {
                 Vendor = "Example",
@@ -77,17 +91,39 @@ public sealed class ExamplePanelPlugin : HardwarePlugin
     };
 }
 
-// The air conditioning panel (Plugin API 1.3.0). No real hardware: the knob turns slowly by itself. Replace Read() with
-// your device's analog input.
+// The air conditioning panel (Plugin API 1.3.0) and its fan (Plugin API 1.5.0). No real hardware: the knob turns slowly by
+// itself and the fan is a number. Replace Read() with your device's analog input and _speed with its motor.
 public sealed class ExampleOverheadDevice : HardwareDevice
 {
     private const string Dataref = "overhead.airCond.cockpitTemp";   // writable analog, 18 .. 30 °C
     private readonly Stopwatch _clock = Stopwatch.StartNew();
     private int _lastRaw = -1;
+    private double _speed, _asked;
+    private bool _auto;
 
     public ExampleOverheadDevice(DeviceContext context) : base(context)
     {
         Context.SetStatus(true, "Connected (simulated)");
+        // What the user does on the panel, on the plugin thread (never called by a Hardware older than 1.5.0).
+        Context.OnPanelEvent(e =>
+        {
+            if (e.Id == "auto") _auto = e.IsOn;
+            else if (e.Id == "full") (_auto, _asked) = (false, 100);
+            else if (e.Id == "stop") (_auto, _asked, _speed) = (false, 0, 0);
+        });
+    }
+
+    // The fan goes to the speed asked for; the panel shows it. Only changes travel, so this may run on every update.
+    private void Fan(int raw)
+    {
+        if (_auto) _asked = raw * 100.0 / 1023;
+        _speed += Math.Clamp(_asked - _speed, -0.5, 0.5);
+        Context.Set("speed", "value", _speed);
+        Context.Set("speed", "target", _asked);
+        Context.Set("auto", "value", _auto);
+        Context.Set("stop", "enabled", _speed > 0 || _auto);
+        Context.Set("fan", "text", _speed > 0 ? "Running" : "Off");
+        Context.Set("fan", _speed > 0 ? PanelState.Ok : PanelState.Off);
     }
 
     // The knob's raw reading, 0..1023.
@@ -96,6 +132,7 @@ public sealed class ExampleOverheadDevice : HardwareDevice
     public override void Update()
     {
         var raw = Read();
+        Fan(raw);
         if (raw == _lastRaw) return;
         _lastRaw = raw;
         // Hardware 1.3.0 calibrates the knob and writes the dataref in its range; an older one returns false: write it

@@ -1,6 +1,6 @@
 # Datarefs
 
-Every dataref of NVAN A320 Professional (5270), grouped by panel or system. Generated from Systems' catalog;
+Every dataref of NVAN A320 Professional (5296), grouped by panel or system. Generated from Systems' catalog;
 a running Systems lists the same at `http://<address>:8080/api` and over the WebSocket (`{"op":"catalog"}`).
 
 Access: **read** (only Systems writes it), **write** (a plugin or client may write it), **momentary** (a
@@ -68,6 +68,7 @@ or what a fire damages. The catalog lists them as its `attributes`: see the READ
 - [Failures / Engines (CFM)](#failures--engines-cfm) (4)
 - [Failures / Engines (IAE)](#failures--engines-iae) (32)
 - [Failures / Engines (LEAP)](#failures--engines-leap) (55)
+- [Failures / Engines (PW)](#failures--engines-pw) (24)
 - [Failures / FCU](#failures--fcu) (2)
 - [Failures / Fire](#failures--fire) (68)
 - [Failures / Flight controls](#failures--flight-controls) (80)
@@ -163,7 +164,7 @@ or what a fire damages. The catalog lists them as its `attributes`: see the READ
 - [Overhead / COCKPIT DOOR VIDEO 27VU](#overhead--cockpit-door-video-27vu) (2)
 - [Overhead / ELEC 35VU](#overhead--elec-35vu) (34)
 - [Overhead / EMER ELEC PWR](#overhead--emer-elec-pwr) (6)
-- [Overhead / ENG 22VU](#overhead--eng-22vu) (8)
+- [Overhead / ENG 22VU](#overhead--eng-22vu) (10)
 - [Overhead / EVAC 21VU](#overhead--evac-21vu) (5)
 - [Overhead / EXT LT 25VU](#overhead--ext-lt-25vu) (8)
 - [Overhead / FIRE 20VU](#overhead--fire-20vu) (24)
@@ -395,8 +396,8 @@ or what a fire damages. The catalog lists them as its `attributes`: see the READ
 | `aircraft.catalogCount` | int | output | read | `0` | Installed variant / livery combinations the simulator reported |
 | `aircraft.catalogRevision` | int | output | read | `0` | Raised by every new catalog of installed variants and liveries from the simulator (the IOS fetches it again) |
 | `aircraft.changing` | bool | output | read | `0` | An aircraft variant / livery change is under way (until the simulator shows it loaded or refuses it) |
-| `aircraft.draims` | bool | output | read | `0` | Cockpit radio / audio equipment of the loaded variant: 1 = DRAIMS (aural alerts in the headsets too; Displays shows the DRAIMS panels), 0 = classic RMPs, ACPs and ATC/TCAS panel (aural alerts on the loudspeakers only) |
-| `aircraft.engineType` | int | output | read | `1` | Engine type of the loaded variant (1 = CFM56-5B, 2 = IAE V2500-A5, 3 = CFM LEAP-1A), from the simulator model |
+| `aircraft.draims` | bool | output | read | `0` | Cockpit radio / audio equipment: 1 = DRAIMS (aural alerts in the headsets too; Displays shows the DRAIMS panels), 0 = classic RMPs, ACPs and ATC/TCAS panel (aural alerts on the loudspeakers only) |
+| `aircraft.engineType` | int | output | read | `1` | Engine type of the loaded variant (1 = CFM56-5B, 2 = IAE V2500-A5, 3 = CFM LEAP-1A, 4 = PW1100G-JM), from the simulator model |
 | `aircraft.livery` | string | output | read | `""` | Livery the simulator has loaded (its folder in the aircraft's liveries/; empty: the variant's own paint) |
 | `aircraft.liveryName` | string | output | read | `""` | Name of the loaded livery (its nvan-livery.json name, else the folder name; Default: the variant's own paint) |
 | `aircraft.passengerSeats` | int | output | read | `180` | Passenger seats of the loaded variant's cabin (A320ceo 180, A320neo 186) |
@@ -513,7 +514,7 @@ or what a fire damages. The catalog lists them as its `attributes`: see the READ
 
 | Dataref | Type | Kind | Access | Sample value | Description |
 | --- | --- | --- | --- | --- | --- |
-| `amu.auralsInHeadset` | bool | output | read | `0` | Aural alerts also in the crew headsets (the loaded variant has DRAIMS, aircraft.draims; classic RMP / ACP aircraft: loudspeakers only) |
+| `amu.auralsInHeadset` | bool | output | read | `0` | Aural alerts also in the crew headsets (DRAIMS fitted, aircraft.draims; classic RMPs / ACPs: loudspeakers only) |
 | `amu.capt.acp` | int | output | read | `1` | Captain: ACP in use (1..3; 0 = none: ACP 3 taken by AUDIO SWITCHING) |
 | `amu.capt.adf1` | float | output | read | `0` | Captain headset: ADF 1 reception gain (0..1; 0 = not selected, lost or not received) |
 | `amu.capt.adf2` | float | output | read | `0` | Captain headset: ADF 2 reception gain (0..1; 0 = not selected, lost or not received) |
@@ -2617,6 +2618,35 @@ or what a fire damages. The catalog lists them as its `attributes`: see the READ
 | `failures.eng.tipCtl2` | bool | failure | write | `0` | Engine 2 HP turbine active clearance control failure (LEAP-1A: ENG TIP CTL FAULT) |
 | `failures.fg.softGa` | bool | failure | write | `0` | A320neo soft go-around function lost (ENG GA SOFT FAULT: GA THR TOGA ONLY) |
 
+## Failures / Engines (PW)
+
+| Dataref | Type | Kind | Access | Sample value | Description |
+| --- | --- | --- | --- | --- | --- |
+| `failures.eng.bufferAirClosed1` | bool | failure | write | `0` | Engine 1 buffer air shutoff valve failed closed: no buffer air to the bearings, oil smell in the bleed air (PW1100G: ENG AIR SYS FAULT) |
+| `failures.eng.bufferAirClosed2` | bool | failure | write | `0` | Engine 2 buffer air shutoff valve failed closed: no buffer air to the bearings, oil smell in the bleed air (PW1100G: ENG AIR SYS FAULT) |
+| `failures.eng.bufferAirOpen1` | bool | failure | write | `0` | Engine 1 buffer air shutoff valve failed open (PW1100G: ENG AIR SYS FAULT) |
+| `failures.eng.bufferAirOpen2` | bool | failure | write | `0` | Engine 2 buffer air shutoff valve failed open (PW1100G: ENG AIR SYS FAULT) |
+| `failures.eng.bufferCheckValve1` | bool | failure | write | `0` | Engine 1 buffer air check valve failed open (PW1100G: ENG AIR MINOR FAULT) |
+| `failures.eng.bufferCheckValve2` | bool | failure | write | `0` | Engine 2 buffer air check valve failed open (PW1100G: ENG AIR MINOR FAULT) |
+| `failures.eng.fuelHeating1` | bool | failure | write | `0` | Engine 1 fuel heating lost: the fuel reaches the engine at the outside temperature (PW1100G: ENG COLD FUEL, below 0 °C) |
+| `failures.eng.fuelHeating2` | bool | failure | write | `0` | Engine 2 fuel heating lost: the fuel reaches the engine at the outside temperature (PW1100G: ENG COLD FUEL, below 0 °C) |
+| `failures.eng.heatExchgrClog1` | bool | failure | write | `0` | Engine 1 IDG oil / fuel heat exchanger clogged (PW1100G: ENG HEAT EXCHGR CLOG) |
+| `failures.eng.heatExchgrClog2` | bool | failure | write | `0` | Engine 2 IDG oil / fuel heat exchanger clogged (PW1100G: ENG HEAT EXCHGR CLOG) |
+| `failures.eng.heatSys1` | bool | failure | write | `0` | Engine 1 fuel / oil heat management system failure: cooling bypass valve (PW1100G: ENG HEAT SYS FAULT) |
+| `failures.eng.heatSys2` | bool | failure | write | `0` | Engine 2 fuel / oil heat management system failure: cooling bypass valve (PW1100G: ENG HEAT SYS FAULT) |
+| `failures.eng.heatSysDegraded1` | bool | failure | write | `0` | Engine 1 minor failure of the fuel / oil heat management system (PW1100G: ENG HEAT SYS DEGRADED) |
+| `failures.eng.heatSysDegraded2` | bool | failure | write | `0` | Engine 2 minor failure of the fuel / oil heat management system (PW1100G: ENG HEAT SYS DEGRADED) |
+| `failures.eng.oilSys1` | bool | failure | write | `0` | Engine 1 oil system failure detected by the FADEC (PW1100G: ENG OIL SYS FAULT) |
+| `failures.eng.oilSys2` | bool | failure | write | `0` | Engine 2 oil system failure detected by the FADEC (PW1100G: ENG OIL SYS FAULT) |
+| `failures.eng.shaft1` | bool | failure | write | `0` | Engine 1 shaft failure: the FADEC shuts the engine down, no relight (PW1100G: ENG FAIL, SHAFT FAILURE) |
+| `failures.eng.shaft2` | bool | failure | write | `0` | Engine 2 shaft failure: the FADEC shuts the engine down, no relight (PW1100G: ENG FAIL, SHAFT FAILURE) |
+| `failures.eng.stage6Bleed1` | bool | failure | write | `0` | Engine 1 6th stage bleed valves not closed: risk of high EGT (PW1100G: ENG SYSTEM FAULT) |
+| `failures.eng.stage6Bleed2` | bool | failure | write | `0` | Engine 2 6th stage bleed valves not closed: risk of high EGT (PW1100G: ENG SYSTEM FAULT) |
+| `failures.eng.startBleedValve1` | bool | failure | write | `0` | Engine 1 start bleed valve failure (PW1100G: ENG AIR VALVE) |
+| `failures.eng.startBleedValve2` | bool | failure | write | `0` | Engine 2 start bleed valve failure (PW1100G: ENG AIR VALVE) |
+| `failures.eng.turbCool1` | bool | failure | write | `0` | Engine 1 turbine active clearance control valve failed closed (PW1100G: ENG TURB COOL FAULT) |
+| `failures.eng.turbCool2` | bool | failure | write | `0` | Engine 2 turbine active clearance control valve failed closed (PW1100G: ENG TURB COOL FAULT) |
+
 ## Failures / FCU
 
 | Dataref | Type | Kind | Access | Sample value | Description |
@@ -4033,7 +4063,7 @@ Ids 128 and above are only used as words in `fwc.aural.raas`. The ids never chan
 
 | Dataref | Type | Kind | Access | Sample value | Description |
 | --- | --- | --- | --- | --- | --- |
-| `ground.fuel.instant` | bool | service | write | `0` | Set the targets at once (simulator convenience; back to 0 when done) |
+| `ground.fuel.instant` | bool | service | write | `0` | Set the targets at once, on ground or in flight (simulator convenience; back to 0 when done) |
 | `ground.fuel.perTank` | bool | service | write | `0` | Use the per-tank targets instead of the total |
 | `ground.fuel.refuel` | bool | service | write | `0` | Refuel / defuel to the targets at the normal rate (on ground; back to 0 when done) |
 | `ground.fuel.target.centerKg` | float | service | write | `0` | Per-tank target (kg, 0 to 6474) |
@@ -4790,6 +4820,8 @@ Ids 128 and above are only used as words in `fwc.aural.raas`. The ids never chan
 
 | Dataref | Type | Kind | Access | Sample value | Description |
 | --- | --- | --- | --- | --- | --- |
+| `overhead.eng.dualCooling.on` | bool | light | read | `0` | ENG DUAL COOLING ON light |
+| `overhead.eng.dualCooling.pressed` | bool | pushbutton | write | `0` | ENG DUAL COOLING pushbutton (1 = in) |
 | `overhead.eng.manStart1.on` | bool | light | read | `0` | ENG 1 MAN START ON light |
 | `overhead.eng.manStart1.pressed` | bool | pushbutton | write | `0` | ENG 1 MAN START pushbutton (1 = in) |
 | `overhead.eng.manStart2.on` | bool | light | read | `0` | ENG 2 MAN START ON light |

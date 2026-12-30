@@ -36,6 +36,8 @@ public static unsafe class PluginExports
         public delegate* unmanaged<void*, uint, byte*, byte*, double, double, double, void> RemoteAxis;   // since 2026-11-16 (grown table)
         public delegate* unmanaged<void*, delegate* unmanaged<void*, int, void>, void*, void> RegisterSync;   // Plugin API 1.2.0 (grown table)
         public delegate* unmanaged<void*, uint, byte*, byte*, void> SetText;   // Plugin API 1.3.0 (grown table)
+        public delegate* unmanaged<void*, uint, byte*, byte*, double, void> PanelSetNumber;   // Plugin API 1.5.0 (grown table)
+        public delegate* unmanaged<void*, uint, byte*, byte*, byte*, void> PanelSetText;
     }
 
     // The host table of the first ABI 2 Hardware (up to SystemsConnected): 2 × u32 + context + 10 functions; with
@@ -44,6 +46,7 @@ public static unsafe class PluginExports
     private const uint HostApiBaseSize = 96;
     private const uint HostApiRemoteAxisSize = 104;
     private const uint HostApiRegisterSyncSize = 112;
+    private const uint HostApiPanelSetSize = 136;   // Plugin API 1.5.0: panel_set_number / panel_set_text, on_panel_event
     private const uint HostApiSetTextSize = 120;   // Plugin API 1.3.0: set_text, panel blocks, resources, axes on datarefs
 
     [StructLayout(LayoutKind.Sequential)]
@@ -61,6 +64,18 @@ public static unsafe class PluginExports
         public delegate* unmanaged<void> OnCatalogChanged;
         public delegate* unmanaged<int, void> OnSystemsChanged;
         public delegate* unmanaged<byte*, uint*, void*> Resource;   // Plugin API 1.3.0 (grown table; an older Hardware reads 80 bytes)
+        public delegate* unmanaged<NativePanelEvent*, void> OnPanelEvent;   // Plugin API 1.5.0 (grown table)
+    }
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct NativePanelEvent
+    {
+        public uint StructSize;
+        public uint Device;
+        public byte* Id;
+        public byte* Row;
+        public double Number;
+        public byte* Text;
     }
 
     [StructLayout(LayoutKind.Sequential)]
@@ -134,6 +149,7 @@ public static unsafe class PluginExports
             api->OnDataref = &OnDataref;
             api->OnCatalogChanged = &OnCatalogChanged;
             api->OnSystemsChanged = &OnSystemsChanged;
+            api->OnPanelEvent = &OnPanelEvent;
             // Resources (images "res:<name>"): native copies kept for the life of the process.
             foreach (var (name, bytes) in _info.Resources)
             {
@@ -327,6 +343,29 @@ public static unsafe class PluginExports
         catch (Exception e)
         {
             Log(LogLevel.Error, $"SystemsConnectionChanged threw: {e}");
+        }
+    }
+
+    // Plugin thread: something the user did on a device's panel.
+    [UnmanagedCallersOnly]
+    private static void OnPanelEvent(NativePanelEvent* e)
+    {
+        try
+        {
+            DeliverFirstValues();
+            if (!Devices.TryGetValue(e->Device, out var slot) || slot.Device is null || slot.Context?.PanelCallback is not { } callback) return;
+            try
+            {
+                callback(new PanelEvent(Utf8(e->Id), Utf8(e->Row), e->Number, Utf8(e->Text)));
+            }
+            catch (Exception x)
+            {
+                Fail(e->Device, slot, "The panel callback", x);
+            }
+        }
+        catch (Exception x)
+        {
+            Log(LogLevel.Error, $"on_panel_event failed: {x}");
         }
     }
 
@@ -564,6 +603,33 @@ public static unsafe class PluginExports
         }
     }
 
+    // Whether this Hardware has panel_set_number / panel_set_text (Plugin API 1.5.0 on): it also draws the blocks added then,
+    // calls on_panel_event and keeps the device open when a "live" setting changes.
+    internal static bool HostHasPanelSet
+    {
+        get
+        {
+            var host = _host;
+            return host is not null && host->StructSize >= HostApiPanelSetSize && host->PanelSetNumber is not null && host->PanelSetText is not null;
+        }
+    }
+
+    internal static bool PanelSet(uint device, string id, string property, double value)
+    {
+        var host = _host;
+        if (host is null || !HostHasPanelSet || string.IsNullOrEmpty(id)) return false;
+        fixed (byte* i = Utf8Z(id), p = Utf8Z(property)) host->PanelSetNumber(host->Context, device, i, p, value);
+        return true;
+    }
+
+    internal static bool PanelSet(uint device, string id, string property, string text)
+    {
+        var host = _host;
+        if (host is null || !HostHasPanelSet || string.IsNullOrEmpty(id)) return false;
+        fixed (byte* i = Utf8Z(id), p = Utf8Z(property), t = Utf8Z(text ?? "")) host->PanelSetText(host->Context, device, i, p, t);
+        return true;
+    }
+
     internal static bool SetText(uint device, string key, string markdown)
     {
         var host = _host;
@@ -578,9 +644,10 @@ public static unsafe class PluginExports
     {
         var host = _host;
         if (host is null || host->StructSize < HostApiRemoteAxisSize || host->RemoteAxis is null
-            || string.IsNullOrEmpty(name) || string.IsNullOrEmpty(function)) return false;
+            || string.IsNullOrEmpty(name) || string.IsNullOrEmpty(function) && !HostHasPanelSet) return false;
         // An older Hardware ignores an axis on a dataref (not ctl.axis.*): the caller writes the dataref itself.
-        if (!function.StartsWith("ctl.axis.", StringComparison.Ordinal) && !HostHasSetText) return false;
+        function ??= "";   // empty: an axis of the plugin's own (Plugin API 1.5.0)
+        if (function.Length > 0 && !function.StartsWith("ctl.axis.", StringComparison.Ordinal) && !HostHasSetText) return false;
         var n = Utf8Z(name);
         var f = Utf8Z(function);
         fixed (byte* nn = n, ff = f) host->RemoteAxis(host->Context, device, nn, ff, value, min, max);

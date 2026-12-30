@@ -7,7 +7,7 @@
     <LangVersion>latest</LangVersion>
     <InvariantGlobalization>true</InvariantGlobalization>
     <IsAotCompatible>true</IsAotCompatible>
-    <Version>1.4.0</Version>
+    <Version>1.5.0</Version>
     <Authors>NVAN SIMULATION SL</Authors>
     <Company>NVAN SIMULATION SL</Company>
     <Product>NVAN A320 Professional SDK</Product>

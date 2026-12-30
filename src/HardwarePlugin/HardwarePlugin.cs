@@ -218,7 +218,10 @@ public sealed class DeviceContext
     /// (<c>"overhead.airCond.cockpitTemp"</c>, <c>"glare.intLt.integLt"</c>...): flat by default onto the dataref's range
     /// (from its description, else 0..1); the user may calibrate it (end stops, curve, output range) and pick another
     /// writable analog dataref. Hardware writes the dataref when the value changes. Returns false on an older Hardware
-    /// (<see cref="DatarefAxesSupported"/>): then write the dataref yourself.</para></summary>
+    /// (<see cref="DatarefAxesSupported"/>): then write the dataref yourself.</para>
+    /// <para>Plugin API 1.5.0: an empty <paramref name="function"/> for an axis whose block has marks
+    /// (<see cref="PanelBlock.Axis"/>): nothing is sent to the aircraft, the calibrated value comes to
+    /// <see cref="OnPanelEvent"/>.</para></summary>
     public bool ReportRemoteAxis(string name, string function, double value, double min, double max) =>
         !Closed && PluginExports.RemoteAxis(Handle, name, function, value, min, max);
 
@@ -238,6 +241,44 @@ public sealed class DeviceContext
     /// shows the manifest's text again. Thread-safe; only the newest text travels, so calling it often is harmless.
     /// Returns false on an older Hardware (show the state in <see cref="SetStatus"/> instead).</summary>
     public bool SetText(string key, string markdown) => !Closed && PluginExports.SetText(Handle, key, markdown);
+
+    /// <summary>Whether this Hardware shows the panel blocks of Plugin API 1.5.0 (cards, buttons, inputs, live elements), takes
+    /// <see cref="Set(string, string, double)"/> and calls <see cref="OnPanelEvent"/>. An older one skips those blocks.</summary>
+    public static bool PanelEventsSupported => PluginExports.HostHasPanelSet;
+
+    /// <summary>Changes a number of the element <paramref name="id"/> of this device's panel (Plugin API 1.5.0): "value",
+    /// "target", "current" (step), "seconds" (countdown); NaN for none. Thread-safe; only changes travel, so call it on every
+    /// <see cref="HardwareDevice.Update"/>. It never causes an event. Returns false on an older Hardware.</summary>
+    public bool Set(string id, string property, double value) => !Closed && PluginExports.PanelSet(Handle, id, property, value);
+
+    /// <summary>The same for "enabled", "visible", "busy", and the "value" of a switch.</summary>
+    public bool Set(string id, string property, bool value) => Set(id, property, value ? 1.0 : 0.0);
+
+    /// <summary>The same for a text: "text", "title", and the "value" of a text, a choice or a dataref.</summary>
+    public bool Set(string id, string property, string value) => !Closed && PluginExports.PanelSet(Handle, id, property, value);
+
+    /// <summary>The same for the "state": <c>Context.Set("motor", PanelState.Fault)</c>.</summary>
+    public bool Set(string id, PanelState state) => Set(id, "state", PluginInfo.StateName(state));
+
+    /// <summary>Gives a table its rows, all of them each time.</summary>
+    public bool Set(string id, IReadOnlyList<PanelRow> rows) => Set(id, "rows", PluginInfo.RowsJson(rows));
+
+    /// <summary>Gives a choice its texts.</summary>
+    public bool Set(string id, IReadOnlyList<string> choices) => Set(id, "choices", PluginInfo.ChoicesJson(choices));
+
+    /// <summary><paramref name="callback"/> gets what the user does on this device's panel (Plugin API 1.5.0): each press and
+    /// each new value once, on the plugin thread, before the next <see cref="HardwareDevice.Update"/>. A danger button goes ahead
+    /// of the rest; any other press the plugin could not take within 2 seconds is dropped. A hold button always comes up again:
+    /// also when the window loses the focus, the device closes or Hardware stops answering. One callback per device: a new one
+    /// replaces it. If it throws, the device fails as in Update. Returns false on an older Hardware.</summary>
+    public bool OnPanelEvent(Action<PanelEvent> callback)
+    {
+        ArgumentNullException.ThrowIfNull(callback);
+        PanelCallback = callback;
+        return !Closed && PanelEventsSupported;
+    }
+
+    internal Action<PanelEvent>? PanelCallback { get; private set; }
 
     /// <summary>Registers <paramref name="callback"/> for "write the physical state of this device's switches again"
     /// (Plugin API 1.2.0, see <see cref="Datarefs.OnSyncRequested"/>): called on the plugin thread when Systems
