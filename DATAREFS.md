@@ -392,7 +392,7 @@ or what a fire damages. The catalog lists them as its `attributes`: see the READ
 
 | Dataref | Type | Kind | Access | Sample value | Description |
 | --- | --- | --- | --- | --- | --- |
-| `aircraft.airframe` | int | output | read | `1` | Airframe of the loaded variant (1 = A320ceo, 2 = A320neo), from the simulator model |
+| `aircraft.airframe` | int | output | read | `1` | Airframe of the loaded variant (1 = A320ceo, 2 = A320neo, 3 = A319ceo, 4 = A321ceo, 5 = A321neo), from the simulator model |
 | `aircraft.catalogCount` | int | output | read | `0` | Installed variant / livery combinations the simulator reported |
 | `aircraft.catalogRevision` | int | output | read | `0` | Raised by every new catalog of installed variants and liveries from the simulator (the IOS fetches it again) |
 | `aircraft.changing` | bool | output | read | `0` | An aircraft variant / livery change is under way (until the simulator shows it loaded or refuses it) |
@@ -400,7 +400,7 @@ or what a fire damages. The catalog lists them as its `attributes`: see the READ
 | `aircraft.engineType` | int | output | read | `1` | Engine type of the loaded variant (1 = CFM56-5B, 2 = IAE V2500-A5, 3 = CFM LEAP-1A, 4 = PW1100G-JM), from the simulator model |
 | `aircraft.livery` | string | output | read | `""` | Livery the simulator has loaded (its folder in the aircraft's liveries/; empty: the variant's own paint) |
 | `aircraft.liveryName` | string | output | read | `""` | Name of the loaded livery (its nvan-livery.json name, else the folder name; Default: the variant's own paint) |
-| `aircraft.passengerSeats` | int | output | read | `180` | Passenger seats of the loaded variant's cabin (A320ceo 180, A320neo 186) |
+| `aircraft.passengerSeats` | int | output | read | `180` | Passenger seats of the loaded variant's cabin (A320ceo 180, A320neo 186, A319ceo 141, A321ceo 217, A321neo 198) |
 | `aircraft.registration` | string | output | read | `""` | Registration of the loaded model (its .model.json next to the .acf; empty: not given) |
 | `aircraft.selcal` | string | output | read | `""` | SELCAL code of the loaded model (four tone letters A..S without I, N, O, e.g. ABCD; empty: no SELCAL) |
 | `aircraft.variant` | string | output | read | `""` | Variant the simulator has loaded (its .acf name without .acf, e.g. A320ceo_CFM; empty: not known yet) |
@@ -649,7 +649,7 @@ or what a fire damages. The catalog lists them as its `attributes`: see the READ
 | `cids.fap.lightsMain` | bool | pushbutton | momentary | `0` | FAP LIGHTS MAIN ON/OFF key: every cabin lighting zone (cabin, FWD / AFT ENTRY) OFF when one is lit, else all BRT (1 = pressed) |
 | `cids.fap.mainLights` | int | rotary | write | `0` | FAP CABIN LIGHTING, main cabin zone (0 OFF, 1 DIM 2, 2 DIM 1, 3 BRT) |
 | `cids.fap.nonSmokerAircraft` | bool | switch | write | `1` | FAP CABIN PROGRAMMING NON SMOKER A/C (saved): the cabin is programmed for a non smoking flight, the NO SMOKING signs always on with the NO SMOKING switch at AUTO (not with the NO PED option) |
-| `cids.fap.nonSmokerBoundaryRow` | int | rotary | write | `29` | FAP CABIN PROGRAMMING NON SMOKER AREAS boundary (saved): last non smoker seat row (0..29, 29 = every row non smoker; stored only) |
+| `cids.fap.nonSmokerBoundaryRow` | int | rotary | write | `29` | FAP CABIN PROGRAMMING NON SMOKER AREAS boundary (saved): last non smoker seat row (0 to the cabin's last row, the last row = every row non smoker; stored only) |
 | `cids.fap.operative` | bool | output | read | `0` | CIDS working (a director active): the FAP shows its data |
 | `cids.fap.paInUse` | bool | switch | write | `0` | A cabin crew member uses the PA from the cabin (PA IN USE) |
 | `cids.fap.readingLights` | bool | switch | write | `0` | FAP R/L Set / Reset: passenger reading lights enabled |
@@ -3077,9 +3077,9 @@ or what a fire damages. The catalog lists them as its `attributes`: see the READ
 | --- | --- | --- | --- | --- | --- |
 | `failures.press.cpc1` | bool | failure | write | `0` | Cabin pressure controller 1 failure |
 | `failures.press.cpc2` | bool | failure | write | `0` | Cabin pressure controller 2 failure |
-| `failures.press.doorSealLeak` | bool | failure | write | `0` | Excessive cabin leakage (door seal) |
-| `failures.press.doorSealLeak.level` | float | failure | write | `5600` | Cabin climb (ft/min, 300 to 6000, default "Rapid") of: Excessive cabin leakage (door seal) |
-| `failures.press.doorSealLeak.useLevel` | bool | failure | write | `0` | 0: "Rapid" (default), 1: the level (failures.press.doorSealLeak.level; writing it sets 1) of: Excessive cabin leakage (door seal) |
+| `failures.press.doorSealLeak` | bool | failure | write | `0` | Excessive cabin leakage |
+| `failures.press.doorSealLeak.level` | float | failure | write | `5600` | Cabin climb (ft/min, 300 to 6000, default "Rapid") of: Excessive cabin leakage |
+| `failures.press.doorSealLeak.useLevel` | bool | failure | write | `0` | 0: "Rapid" (default), 1: the level (failures.press.doorSealLeak.level; writing it sets 1) of: Excessive cabin leakage |
 | `failures.press.outflowValveJammed` | bool | failure | write | `0` | Outflow valve jammed in its present position (all motors) |
 | `failures.press.safetyValve1Open` | bool | failure | write | `0` | Cabin safety valve 1 failed open |
 | `failures.press.safetyValve2Open` | bool | failure | write | `0` | Cabin safety valve 2 failed open |
@@ -4079,16 +4079,16 @@ Ids 128 and above are only used as words in `fwc.aural.raas`. The ids never chan
 | --- | --- | --- | --- | --- | --- |
 | `ground.load.bagMassKg` | float | service | write | `13` | Checked bags per passenger (kg, 0 to 50), loaded in the forward and aft holds |
 | `ground.load.board` | bool | service | write | `0` | Board / load to the targets at the normal rate (on ground; back to 0 when done) |
-| `ground.load.cargo.target.aftKg` | float | service | write | `0` | Cargo in the aft hold (kg, without the bags; up to 4536 kg with them) |
-| `ground.load.cargo.target.bulkKg` | float | service | write | `0` | Cargo in the bulk hold (kg, without the bags; up to 1497 kg with them) |
-| `ground.load.cargo.target.fwdKg` | float | service | write | `0` | Cargo in the fwd hold (kg, without the bags; up to 3402 kg with them) |
+| `ground.load.cargo.target.aftKg` | float | service | write | `0` | Cargo in the aft hold (kg, without the bags; up to A320ceo 4536, A320neo 4536, A319ceo 3021, A321ceo 5670, A321neo 5670 kg with them) |
+| `ground.load.cargo.target.bulkKg` | float | service | write | `0` | Cargo in the bulk hold (kg, without the bags; up to A320ceo 1497, A320neo 1497, A319ceo 1497, A321ceo 1497, A321neo 1497 kg with them) |
+| `ground.load.cargo.target.fwdKg` | float | service | write | `0` | Cargo in the fwd hold (kg, without the bags; up to A320ceo 3402, A320neo 3402, A319ceo 2268, A321ceo 5670, A321neo 5670 kg with them) |
 | `ground.load.instant` | bool | service | write | `0` | Set the targets at once (simulator convenience; back to 0 when done) |
-| `ground.load.pax.target.oa` | int | service | write | `0` | Passengers to board in cabin zone OA (0 to its seats: A320ceo 60, rows 1-10, A320neo 42, rows 1-7) |
-| `ground.load.pax.target.ob` | int | service | write | `0` | Passengers to board in cabin zone OB (0 to its seats: A320ceo 60, rows 11-21, A320neo 48, rows 8-16) |
-| `ground.load.pax.target.oc` | int | service | write | `0` | Passengers to board in cabin zone OC (0 to its seats: A320ceo 60, rows 22-31, A320neo 48, rows 17-24) |
-| `ground.load.pax.target.od` | int | service | write | `0` | Passengers to board in cabin zone OD (0 to its seats: A320ceo no such zone, none boards, A320neo 48, rows 25-32) |
+| `ground.load.pax.target.oa` | int | service | write | `0` | Passengers to board in cabin zone OA (0 to its seats: A320ceo 60, rows 1-10, A320neo 42, rows 1-7, A319ceo 33, rows 1-6, A321ceo 58, rows 1-10, A321neo 48, rows 1-8) |
+| `ground.load.pax.target.ob` | int | service | write | `0` | Passengers to board in cabin zone OB (0 to its seats: A320ceo 60, rows 11-21, A320neo 48, rows 8-16, A319ceo 36, rows 7-12, A321ceo 54, rows 11-20, A321neo 48, rows 9-17) |
+| `ground.load.pax.target.oc` | int | service | write | `0` | Passengers to board in cabin zone OC (0 to its seats: A320ceo 60, rows 22-31, A320neo 48, rows 17-24, A319ceo 36, rows 14-19, A321ceo 51, rows 21-29, A321neo 54, rows 18-26) |
+| `ground.load.pax.target.od` | int | service | write | `0` | Passengers to board in cabin zone OD (0 to its seats: A320ceo no such zone, none boards, A320neo 48, rows 25-32, A319ceo 36, rows 20-25, A321ceo 54, rows 30-38, A321neo 48, rows 27-34) |
 | `ground.load.paxMassKg` | float | service | write | `84` | Standard mass per passenger with hand baggage (kg, 50 to 150) |
-| `ground.load.paxTarget` | int | service | write | `0` | Passengers to board (0 to the cabin's seats: A320ceo 180, A320neo 186), spread over the cabin zones in proportion to their seats (A320ceo OA, OB, OC, A320neo OA, OB, OC, OD) |
+| `ground.load.paxTarget` | int | service | write | `0` | Passengers to board (0 to the cabin's seats: A320ceo 180, A320neo 186, A319ceo 141, A321ceo 217, A321neo 198), spread over the cabin zones in proportion to their seats (A320ceo OA, OB, OC, A320neo OA, OB, OC, OD, A319ceo OA, OB, OC, OD, A321ceo OA, OB, OC, OD, A321neo OA, OB, OC, OD) |
 | `ground.load.perZone` | bool | service | write | `0` | Use the per-zone passenger targets instead of the total |
 
 ## Hydraulic (parameters)
@@ -4284,15 +4284,15 @@ Ids 128 and above are only used as words in `fwc.aural.raas`. The ids never chan
 | Dataref | Type | Kind | Access | Sample value | Description |
 | --- | --- | --- | --- | --- | --- |
 | `load.boarding` | bool | output | read | `0` | Boarding / loading in progress |
-| `load.cgOutOfLimits` | bool | output | read | `0` | ZFW or GW CG outside the airframe's CG envelope (A320ceo: WBM WV 008 by weight, ZFW against the flight limits, GW against the takeoff limits; A320neo: WBM WV 051 by weight, the same way) |
+| `load.cgOutOfLimits` | bool | output | read | `0` | ZFW or GW CG outside the airframe's CG envelope (each by weight: ZFW against the flight limits, GW against the takeoff limits) |
 | `load.fuelKg` | float | output | read | `12494` | Fuel on board (kg, the fuel system's tanks) |
 | `load.gwCgMac` | float | output | read | `25.954` | Gross weight CG (% MAC, with the fuel) |
 | `load.gwKg` | float | output | read | `54994` | Gross weight (kg: ZFW + fuel) |
 | `load.hold.aftKg` | float | output | read | `0` | Load in the aft hold (kg, cargo + bags) |
 | `load.hold.bulkKg` | float | output | read | `0` | Load in the bulk hold (kg, cargo + bags) |
 | `load.hold.fwdKg` | float | output | read | `0` | Load in the fwd hold (kg, cargo + bags) |
-| `load.overMtow` | bool | output | read | `0` | Gross weight above the airframe's MTOW (A320ceo 73500 kg, A320neo 73500 kg) |
-| `load.overMzfw` | bool | output | read | `0` | Zero fuel weight above the airframe's MZFW (A320ceo 61000 kg, A320neo 64300 kg): cargo is limited to it, passengers are not |
+| `load.overMtow` | bool | output | read | `0` | Gross weight above the airframe's MTOW (A320ceo 73500 kg, A320neo 73500 kg, A319ceo 64000 kg, A321ceo 89000 kg, A321neo 89000 kg) |
+| `load.overMzfw` | bool | output | read | `0` | Zero fuel weight above the airframe's MZFW (A320ceo 61000 kg, A320neo 64300 kg, A319ceo 57000 kg, A321ceo 71500 kg, A321neo 75600 kg): cargo is limited to it, passengers are not |
 | `load.pax.oa` | int | output | read | `0` | Passengers on board in cabin zone OA (0 on a cabin without it) |
 | `load.pax.ob` | int | output | read | `0` | Passengers on board in cabin zone OB (0 on a cabin without it) |
 | `load.pax.oc` | int | output | read | `0` | Passengers on board in cabin zone OC (0 on a cabin without it) |
